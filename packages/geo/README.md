@@ -1,6 +1,6 @@
 # @mark1russell7/geo
 
-Places on the Earth, as plain functions. The package has points on WGS84, great-circle distances, bearings and destinations, geodesics on the WGS84 ellipsoid, and bounding boxes that can cross the antimeridian. It gives the distance from a point to a GeoJSON geometry. It gives a circle around a point and the buffer of a geometry as GeoJSON polygons. It also has point-in-polygon and overlap tests for GeoJSON on exact predicates, geohashes, and the GeoJSON types of RFC 7946. The entry `@mark1russell7/geo/projection` has map projections to a plane in metres. The entry `@mark1russell7/geo/shapefile` reads the shapes and the attributes of a shapefile from its bytes.
+Places on the Earth, as plain functions. The package has points on WGS84, great-circle distances, bearings and destinations, geodesics on the WGS84 ellipsoid, and bounding boxes that can cross the antimeridian. It gives the distance from a point to a GeoJSON geometry. It gives a circle around a point and the buffer of a geometry as GeoJSON polygons. It also has point-in-polygon and overlap tests for GeoJSON on exact predicates, geohashes, and the GeoJSON types of RFC 7946. The entry `@mark1russell7/geo/projection` has map projections to a plane in metres. The entry `@mark1russell7/geo/shapefile` reads the shapes and the attributes of a shapefile from its bytes. The entry `@mark1russell7/geo/admin1` has the first-level divisions of each country, with their GeoNames ids and their ISO 3166-2 codes.
 
 - The functions are pure. They read no files, no network and no clock.
 - Each angle is in degrees, in and out. A point is `{ lat, lon }`, and a GeoJSON position is `[lon, lat]`.
@@ -219,6 +219,28 @@ The entry `@mark1russell7/geo/projection` has the map projections. A projection 
 | `fromStatePlane(zone, point, unit?)`, `toStatePlane(zone, point, unit?)` | Change a point of a zone plane to NAD83, and back. The unit is `meter`, `us-survey-foot` or `international-foot`. |
 | `PLANE_UNIT_METERS` | The length of each `PlaneUnit` in metres. A US survey foot is 1200/3937 m. |
 | `TransverseMercatorDefinition`, `LambertConformalConicDefinition`, `ConformalDefinition`, `StatePlaneZone`, `PlaneUnit` | The types of the definitions, the zones and the units. |
+
+### First-level divisions
+
+The entry `@mark1russell7/geo/admin1` has the first-level divisions of each country (states, provinces, regions) of GeoNames, with the ISO 3166-2 code of each division. A data set can name a division by one of the two codes. The crosswalk joins them.
+
+| Name | What it does |
+| --- | --- |
+| `ADMIN1` | The 3,865 divisions. Each has its GeoNames id, its country, its admin1 code of GeoNames, its name and, for 3,364 of them, its ISO 3166-2 code. |
+| `admin1OfGeonameId(id)` | The division of a GeoNames id, or `undefined`. |
+| `admin1OfIso3166(code)` | The divisions of an ISO 3166-2 code. The case is not significant. Usually there is one. |
+| `ADMIN1_SOURCES` | The two sources, with their links, their licenses and the date of the read. |
+
+```ts
+import { admin1OfGeonameId, admin1OfIso3166 } from "@mark1russell7/geo/admin1";
+
+admin1OfGeonameId("4273857")?.iso3166;     // "US-KS"
+admin1OfIso3166("US-KS")[0]?.geonameId;    // "4273857"
+```
+
+- A division has an ISO 3166-2 code only when Wikidata gives exactly one code of its country for its GeoNames id. Some divisions have no code, for example the municipalities of Puerto Rico.
+- The divisions, their ids and their names come from [GeoNames](https://www.geonames.org/), with the license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The ISO 3166-2 codes come from [Wikidata](https://www.wikidata.org/), with the license CC0. A copy of the data must give the attribution of GeoNames.
+- The script `scripts/admin1.ts` writes the data from the two files. Its header gives the links and the query.
 
 ### Geohashes
 
@@ -536,3 +558,5 @@ The geohash tests use the vectors of `@procedures/geo`, of [geohash.org](http://
 MIT
 
 The geodesic functions are a port of [GeographicLib](https://geographiclib.sourceforge.io/) for JavaScript, Copyright (c) 2011-2022, Charles Karney, with the MIT license. The file `src/geodesic.ts` keeps its notice.
+
+The data of the entry `./admin1` (`src/admin1-data.ts`) comes from GeoNames, with the license CC BY 4.0, and from Wikidata, with the license CC0. The change to the GeoNames data: the ISO 3166-2 column.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.21
+
+- The new entry `@mark1russell7/geo/admin1` has the first-level divisions of each country from GeoNames (3,865), with the ISO 3166-2 code of 3,364 of them from Wikidata.
+- `admin1OfGeonameId` and `admin1OfIso3166` are the crosswalk between the two codes. A source that names a region by its GeoNames id thus matches a place that has an ISO 3166-2 code.
+- `ADMIN1_SOURCES` gives the two sources, their licenses (CC BY 4.0 and CC0) and the date of the read. The script `scripts/admin1.ts` writes the data from the two files.
+- PATCH: before 1.0.0, a feature raises PATCH. The root entry does not change.
+
 ## 0.5.20
 
 An automated dependency update changes the shipped files, so this PATCH ships them.
