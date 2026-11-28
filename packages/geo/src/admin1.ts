@@ -2,7 +2,7 @@
  * The first-level divisions of each country (states, provinces, regions), as GeoNames gives them, with the ISO 3166-2
  * code of each division. Data sets name a division by one of the two codes: a crosswalk joins them.
  *
- * - `admin1OfGeonameId` gives the division of a GeoNames id. A source such as Cloudflare Radar names a region by this id.
+ * - `admin1OfGeonameId` gives the division of a GeoNames id. Some sources name a region by this id, for example Cloudflare Radar.
  * - `admin1OfIso3166` gives the divisions of an ISO 3166-2 code, for example `US-KS`.
  * - A division has an ISO 3166-2 code only when Wikidata gives exactly one code of its country for its id. Some divisions
  *   have no code, for example the municipalities of Puerto Rico.
