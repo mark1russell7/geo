@@ -205,7 +205,46 @@ shapeGeometry: dist/shapefile.d.ts#shapeGeometry
 shapeKind: dist/shapefile.d.ts#shapeKind
 shpRecordBytes: dist/shapefile.d.ts#shpRecordBytes
 
+## ./admin1 (dist/admin1.d.ts): names
+
+ADMIN1: dist/admin1.d.ts#ADMIN1
+ADMIN1_SOURCES: dist/admin1.d.ts#ADMIN1_SOURCES
+Admin1: dist/admin1.d.ts#Admin1
+Admin1Source: dist/admin1.d.ts#Admin1Source
+admin1OfGeonameId: dist/admin1.d.ts#admin1OfGeonameId
+admin1OfIso3166: dist/admin1.d.ts#admin1OfIso3166
+
 ## Declarations
+
+### dist/admin1.d.ts#ADMIN1
+export declare const ADMIN1: readonly Admin1[];
+
+### dist/admin1.d.ts#ADMIN1_SOURCES
+export declare const ADMIN1_SOURCES: readonly Admin1Source[];
+
+### dist/admin1.d.ts#Admin1
+export interface Admin1 {
+  readonly geonameId: string;
+  readonly country: string;
+  readonly code: string;
+  readonly iso3166?: string;
+  readonly name: string;
+}
+
+### dist/admin1.d.ts#Admin1Source
+export interface Admin1Source {
+  readonly name: string;
+  readonly url: string;
+  readonly license: string;
+  readonly licenseUrl: string;
+  readonly read: string;
+}
+
+### dist/admin1.d.ts#admin1OfGeonameId
+export declare function admin1OfGeonameId(geonameId: string): Admin1 | undefined;
+
+### dist/admin1.d.ts#admin1OfIso3166
+export declare function admin1OfIso3166(code: string): readonly Admin1[];
 
 ### dist/geojson.chunk.d.ts#Feature
 interface Feature<G extends Geometry | null = Geometry | null, P extends GeoJsonProperties = GeoJsonProperties> extends GeoJsonObject {
