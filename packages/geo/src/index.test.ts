@@ -6,6 +6,9 @@ describe("the entry", () => {
     expect(Object.keys(entry).sort()).toEqual(
       [
         "DEFAULT_CIRCLE_VERTICES",
+        "DEFAULT_REFRACTION",
+        "lineOfSight",
+        "viewshed",
         "DRIVE",
         "SUNRISE_ALTITUDE_DEG",
         "ONEWAY_BACKWARD",

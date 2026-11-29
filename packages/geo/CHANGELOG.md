@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.24
+
+- `lineOfSight(grid, eye, target, options?)` gives `visible`, `hidden` or `unknown` for the line from an eye to a target over a grid of heights. The grid is a `ValueGrid`.
+- `viewshed(grid, eyes, targets, options?)` gives the sight of each target from a set of eyes, with the counts and the visible share.
+- The options set the heights of the eye and of the target, and a value of no data. They also set the curve of the Earth and its refraction (`DEFAULT_REFRACTION`, 0.13).
+- A missing height on the path gives `unknown`, not `visible`. The README gives the rules.
+- PATCH: before 1.0.0, a feature raises PATCH. The change adds functions, and it changes no function.
+
 ## 0.5.23
 
 - `groupsWithinKm(points, km, radiusKm?)` puts points in groups. Two points are in one group when a chain of points joins them, with a great-circle distance of `km` or less at each step.

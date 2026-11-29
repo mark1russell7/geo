@@ -6,6 +6,8 @@
  *
  * It has geohashes and the types of GeoJSON (RFC 7946). It simplifies regions that share borders, and it gives
  * a circle and the buffer of a geometry as polygons, for maps. It gives the region of a grid of values at a level. The README gives the limits of the exact results.
+ *
+ * Over a grid of heights, it gives the line of sight between two points and the viewshed of eye points.
  * For a globe, it gives a point as a unit vector, the points along a great circle, and a geometry with short edges.
  * For lines, it joins lines at common ends, and it gives the nearest point of a line and a point along a line.
  * It gives the place of the sun at an instant, and the sunrise and the sunset at a point on a date.
@@ -78,6 +80,7 @@ export { areaSquareMeters, commonAreaSquareMeters, overlapAreaSquareMeters } fro
 export { bufferKm, bufferMeters, DEFAULT_MAX_BUFFER_CELLS, type BufferOptions } from "./buffer.ts";
 export { densify, MAX_DENSIFY_POSITIONS } from "./densify.ts";
 export { gridRegion, type GridAxis, type GridRegionOptions, type ValueGrid } from "./grid.ts";
+export { DEFAULT_REFRACTION, lineOfSight, viewshed, type Sight, type SightOptions, type Viewshed } from "./sight.ts";
 export {
   joinLines,
   lengthNearLines,
