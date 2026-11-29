@@ -2,7 +2,7 @@
 
 Places on the Earth, as plain functions. The package has points on WGS84, great-circle distances, bearings and destinations, geodesics on the WGS84 ellipsoid, and bounding boxes that can cross the antimeridian. It gives the distance from a point to a GeoJSON geometry. It gives a circle around a point and the buffer of a geometry as GeoJSON polygons. It also has point-in-polygon and overlap tests for GeoJSON on exact predicates, geohashes, and the GeoJSON types of RFC 7946.
 
-The entry `@mark1russell7/geo/projection` has map projections to a plane in metres. The entry `@mark1russell7/geo/shapefile` reads the shapes and the attributes of a shapefile from its bytes. The entry `@mark1russell7/geo/admin1` has the first-level divisions of each country, with their GeoNames ids and their ISO 3166-2 codes.
+The entry `@mark1russell7/geo/projection` has map projections to a plane in metres. The entry `@mark1russell7/geo/shapefile` reads the shapes and the attributes of a shapefile from its bytes. The entry `@mark1russell7/geo/admin1` has the first-level divisions of each country, with their GeoNames ids and their ISO 3166-2 codes. The entry `@mark1russell7/geo/fips` has the FIPS 10-4 country codes, with their ISO 3166-1 codes.
 
 - The functions are pure. They read no files, no network and no clock.
 - Each angle is in degrees, in and out. A point is `{ lat, lon }`, and a GeoJSON position is `[lon, lat]`.
@@ -243,6 +243,37 @@ admin1OfIso3166("US-KS")[0]?.geonameId;    // "4273857"
 - A division has an ISO 3166-2 code only when Wikidata gives exactly one code of its country for its GeoNames id. Some divisions have no code, for example the municipalities of Puerto Rico.
 - The divisions, their ids and their names come from [GeoNames](https://www.geonames.org/), with the license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The ISO 3166-2 codes come from [Wikidata](https://www.wikidata.org/), with the license CC0. A copy of the data must give the attribution of GeoNames.
 - The script `scripts/admin1.ts` writes the data from the two files. Its header gives the links and the query.
+
+### FIPS 10-4 country codes
+
+The entry `@mark1russell7/geo/fips` has the FIPS 10-4 country codes, each with its ISO 3166-1 code. GDELT and other data sets of the United States name a country by its FIPS 10-4 code. The two systems differ: `AU` is Austria in FIPS 10-4 and Australia in ISO 3166-1.
+
+| Name | What it does |
+| --- | --- |
+| `FIPS_COUNTRIES` | The 267 codes. Each has its FIPS 10-4 code, its ISO 3166-1 code, its name and the rule that gave the country. A territory of the rule `subdivision` also has its ISO 3166-2 code. |
+| `countryOfFips(code)` | The country of a FIPS 10-4 code, or `undefined`. The case is not significant. |
+| `fipsOfCountry(code)` | The FIPS 10-4 codes of an ISO 3166-1 code, for example `GZ` and `WE` for `PS`. |
+| `FIPS_SOURCES` | The two sources, with their links, their licenses and the date of the read. |
+
+```ts
+import { countryOfFips, fipsOfCountry } from "@mark1russell7/geo/fips";
+
+countryOfFips("AU")?.iso3166;               // "AT"
+countryOfFips("BQ")?.subdivision;           // "UM-76", Navassa Island (in ISO 3166-1, BQ is Bonaire)
+fipsOfCountry("PS").map((row) => row.fips); // ["GZ", "WE"]
+```
+
+The rules, in this order:
+
+1. `geonames` (247 codes): the column `fips` of the table of the countries of GeoNames.
+2. `subdivision` (11 codes): a territory with exactly one ISO 3166-2 code in Wikidata. The country is the prefix of the code, for example `UM` for Baker Island (`UM-81`).
+3. `country` (9 codes): a territory with exactly one country with an ISO 3166-1 code in Wikidata, for example `GB` for Akrotiri and `PS` for the Gaza Strip.
+
+- A code with no clear country has no row, for example `PG` (the Spratly Islands), `EU` (Europa Island) and `OS` (the oceans).
+- The codes of the countries that ISO 3166-1 withdrew have no row: `NT` (the Netherlands Antilles) and `YI` (Serbia and Montenegro).
+- Wikidata gives one country for `PJ` (the South Kuril Islands, `RU`) and `PF` (the Paracel Islands, `CN`). Other countries claim these islands. A user can filter the rows by their rule.
+- `KV` gives `XK` (Kosovo). XK is not an assigned code of ISO 3166-1, but many data sets use it.
+- The codes and the names of the rule `geonames` come from [GeoNames](https://www.geonames.org/), with the license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The other rows come from [Wikidata](https://www.wikidata.org/), with the license CC0. A copy of the data must give the attribution of GeoNames.
 
 ### Geohashes
 
@@ -562,3 +593,5 @@ MIT
 The geodesic functions are a port of [GeographicLib](https://geographiclib.sourceforge.io/) for JavaScript, Copyright (c) 2011-2022, Charles Karney, with the MIT license. The file `src/geodesic.ts` keeps its notice.
 
 The data of the entry `./admin1` (`src/admin1-data.ts`) comes from GeoNames, with the license CC BY 4.0, and from Wikidata, with the license CC0. The change to the GeoNames data: the ISO 3166-2 column.
+
+The data of the entry `./fips` (`src/fips-data.ts`) comes from GeoNames, with the license CC BY 4.0, and from Wikidata, with the license CC0. The change to the GeoNames data: the rows of the territories and the rule column.
