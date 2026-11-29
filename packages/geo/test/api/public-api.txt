@@ -617,6 +617,7 @@ interface SightOptions {
   readonly refraction?: number;
   readonly noData?: number;
   readonly radiusMeters?: number;
+  readonly cover?: ValueGrid;
 }
 
 ### dist/index.d.ts#SimplifySteps

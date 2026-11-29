@@ -209,7 +209,7 @@ A grid of heights is a `ValueGrid`: a regular grid in longitude and latitude, wi
 | --- | --- |
 | `lineOfSight(grid, eye, target, options?)` | Gives `visible`, `hidden` or `unknown` for the line from an eye to a target over the grid. |
 | `viewshed(grid, eyes, targets, options?)` | Gives the sight of each target from a set of eyes, the counts and the visible share. A target is `visible` when one or more eyes see it. |
-| `SightOptions` | The heights of the eye and of the target above the ground, the curve of the Earth, the refraction, the value of no data and the radius. |
+| `SightOptions` | The heights of the eye and of the target above the ground, the curve of the Earth, the refraction, the value of no data, the radius and a grid of cover. |
 | `DEFAULT_REFRACTION` | The default coefficient of refraction, 0.13. |
 | `Sight`, `Viewshed` | The result of `lineOfSight`, and the result of `viewshed` (`sights`, `visible`, `hidden`, `unknown` and `share`). |
 
@@ -505,7 +505,10 @@ An edge is a straight line in longitude and latitude, as for the polygon tests. 
 - A sample above the line from the eye to the target hides the target. A sample on the line does not hide it.
 - A sample that hides the target gives `hidden`, also when a different sample has no height. Else, a sample with no height gives `unknown`.
 - An eye or a target off the grid, or with no height, gives `unknown`.
-- The function reads only the grid. Trees and buildings are not in it. To add them, add their heights to the grid.
+- The option `cover` is a second grid on the same axes: the height of trees or buildings above the ground.
+- The cover adds to the ground at each sample between the eye and the target. It does not lift the eye or the target.
+- Thus a target under a cover sees only the eyes near it. To see the top of the cover, add the cover to the target height.
+- A sample with no cover value has no height. A cover with other axes or another count of values gives the code `geojson-member`.
 - For `viewshed`, a target is `visible` when one or more eyes see it. Else it is `unknown` when one or more lines are `unknown`, and else `hidden`.
 - The `share` of `viewshed` is the visible count divided by the count of the targets. An `unknown` target is not visible.
 

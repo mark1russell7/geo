@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.25
+
+- The new option `cover` of `lineOfSight` and `viewshed` is a second grid on the axes of the grid. It gives the height of trees or buildings above the ground.
+- The cover adds to the ground at each sample between the eye and the target. The eye and the target stay at their heights above the ground.
+- A sample with no cover value gives `unknown`. A cover with other axes gives the code `geojson-member`.
+- PATCH: before 1.0.0, a feature raises PATCH. The new option is optional, and with no cover each result stays the same.
+
 ## 0.5.24
 
 - `lineOfSight(grid, eye, target, options?)` gives `visible`, `hidden` or `unknown` for the line from an eye to a target over a grid of heights. The grid is a `ValueGrid`.

@@ -215,3 +215,77 @@ describe("the properties of the line of sight", () => {
     fc.assert(fc.property(point, point, (eye, target) => lineOfSight(flat, eye, target, { curvature: false }) === "visible"));
   });
 });
+
+describe("the cover", () => {
+  const flat = profile([0, 0, 0, 0, 0]);
+  /** This function makes a cover grid on the axes of `flat` from one profile of cover heights. */
+  const cover = (heights: readonly (number | null)[]): ValueGrid => profile(heights);
+
+  it("hides a target behind a band of trees, and changes nothing with no cover or a cover of 0", () => {
+    expect(lineOfSight(flat, at(0), at(4), PERSON)).toBe("visible");
+    expect(lineOfSight(flat, at(0), at(4), { ...PERSON, cover: cover([0, 0, 20, 0, 0]) })).toBe("hidden");
+    expect(lineOfSight(flat, at(0), at(4), { ...PERSON, cover: cover([0, 0, 0, 0, 0]) })).toBe("visible");
+  });
+
+  it("does not lift the eye or the target, so the cover near a target hides the ground under it", () => {
+    // Under a cover of 30 m at the target, the ground of the target is hidden. The same heights in the grid lift the target.
+    expect(lineOfSight(profile([0, 0]), at(0), at(1), { ...PERSON, cover: cover([0, 30]) })).toBe("hidden");
+    expect(lineOfSight(profile([0, 30]), at(0), at(1), PERSON)).toBe("visible");
+    // A target above the cover is visible again.
+    expect(lineOfSight(profile([0, 0]), at(0), at(1), { ...PERSON, targetHeightMeters: 31, cover: cover([0, 30]) })).toBe("visible");
+  });
+
+  it("has no effect beyond the target", () => {
+    expect(lineOfSight(flat, at(0), at(2), { ...PERSON, cover: cover([0, 0, 0, 0, 25]) })).toBe("visible");
+  });
+
+  it("gives unknown for a sample with no cover value, also with the value noData", () => {
+    expect(lineOfSight(flat, at(0), at(4), { ...PERSON, cover: cover([0, 0, null, 0, 0]) })).toBe("unknown");
+    expect(lineOfSight(flat, at(0), at(4), { ...PERSON, noData: -9999, cover: cover([0, 0, -9999, 0, 0]) })).toBe("unknown");
+  });
+
+  it("goes into viewshed", () => {
+    expect(viewshed(flat, [at(0)], [at(1), at(4)], { ...PERSON, cover: cover([0, 0, 0, 20, 0]) })).toEqual({ sights: ["visible", "hidden"], visible: 1, hidden: 1, unknown: 0, share: 0.5 });
+  });
+
+  it("refuses a cover grid with other axes or another count of values", () => {
+    const code = (f: () => unknown): string | undefined => {
+      try {
+        f();
+      } catch (error) {
+        return error instanceof GeoError ? error.code : "not a GeoError";
+      }
+      return undefined;
+    };
+    expect(code(() => lineOfSight(flat, at(0), at(4), { cover: profile([0, 0, 0, 0]) }))).toBe("geojson-member");
+    expect(code(() => lineOfSight(flat, at(0), at(4), { cover: { ...flat, values: [0, 0, 0] } }))).toBe("geojson-member");
+  });
+
+  describe("the properties of the cover", () => {
+    const SIZE = 5;
+    const values = fc.array(fc.integer({ min: 0, max: 50 }), { minLength: SIZE * SIZE, maxLength: SIZE * SIZE });
+    const coordinate = uniformDouble({ min: 0, max: (SIZE - 1) * STEP });
+    const point: fc.Arbitrary<LatLon> = fc.record({ lat: coordinate, lon: coordinate });
+    const gridFrom = (heights: readonly number[]): ValueGrid => ({
+      x: { start: 0, stop: (SIZE - 1) * STEP, num: SIZE },
+      y: { start: 0, stop: (SIZE - 1) * STEP, num: SIZE },
+      values: heights,
+    });
+
+    it("gives the result of no cover for a cover of 0", () => {
+      const zero = gridFrom(Array.from({ length: SIZE * SIZE }, () => 0));
+      fc.assert(fc.property(values, point, point, (ground, eye, target) => lineOfSight(gridFrom(ground), eye, target, { ...PERSON, cover: zero }) === lineOfSight(gridFrom(ground), eye, target, PERSON)));
+    });
+
+    it("does not make a hidden target visible when the cover goes up", () => {
+      fc.assert(
+        fc.property(values, values, values, point, point, (ground, low, extra, eye, target) => {
+          const grid = gridFrom(ground);
+          const before = lineOfSight(grid, eye, target, { ...PERSON, cover: gridFrom(low) });
+          const after = lineOfSight(grid, eye, target, { ...PERSON, cover: gridFrom(low.map((c, k) => c + extra[k]!)) });
+          return before !== "hidden" || after === "hidden";
+        }),
+      );
+    });
+  });
+});

@@ -12,6 +12,9 @@
  *   each cell. The distance of a sample is its fraction of the great-circle distance.
  * - The eye is at the height of the ground plus `eyeHeightMeters`. The target is at the height of the ground plus
  *   `targetHeightMeters`.
+ * - The option `cover` is a second grid on the same axes: the height of a cover above the ground, for example trees or
+ *   buildings. The cover adds to the ground at each sample between the eye and the target. It does not lift the eye or
+ *   the target. A sample with no cover value has no height.
  * - The curve of the Earth lifts each sample by `(1 - refraction) * d * (D - d) / (2 * R)`. `d` is its distance from
  *   the eye, `D` is the distance of the target and `R` is the radius.
  * - A sample above the line from the eye to the target hides the target. A sample on the line does not hide it.
@@ -52,6 +55,12 @@ export interface SightOptions {
   readonly noData?: number;
   /** The radius of the sphere in metres, more than 0. The default is `EARTH_MEAN_RADIUS_METERS`. */
   readonly radiusMeters?: number;
+  /**
+   * The height of a cover above the ground in metres, on the axes of the grid, for example trees or buildings. The cover
+   * adds to the ground between the eye and the target. The eye and the target stay at their heights above the ground.
+   * The value `noData` is no value in this grid too. The default is no cover.
+   */
+  readonly cover?: ValueGrid;
 }
 
 /** The result of `viewshed`. */
@@ -74,6 +83,8 @@ interface Terrain {
   readonly indexOf: (point: LatLon) => readonly [number, number];
   /** The height at a column and a row, as fractions. It is `NaN` off the grid or with no value. */
   readonly heightAt: (column: number, row: number) => number;
+  /** The height of the cover at a column and a row, as fractions. It is 0 with no cover, and `NaN` with no value. */
+  readonly coverAt: (column: number, row: number) => number;
   readonly eyeHeight: number;
   readonly targetHeight: number;
   /** The factor of the lift of the curve of the Earth: `(1 - refraction) / (2 * R)`, or 0. */
@@ -84,6 +95,46 @@ interface Terrain {
 /** This function refuses a number that is not finite. */
 function checkFinite(value: number, name: string): void {
   if (!Number.isFinite(value)) throw new GeoError("not-finite", `The ${name} ${value} is not a finite number`);
+}
+
+/**
+ * This function gives the bilinear sampler of the values of a grid. A point off the grid, or a corner with no value and a
+ * weight more than 0, gives `NaN`.
+ */
+function samplerOf(values: ValueGrid["values"], columns: number, rows: number, noData: number | undefined): (column: number, row: number) => number {
+  const value = (column: number, row: number): number => {
+    const height = values[row * columns + column];
+    if (height === null || height === undefined || height === noData) return Number.NaN;
+    return height;
+  };
+  return (column: number, row: number): number => {
+    if (!(column >= 0 && column <= columns - 1 && row >= 0 && row <= rows - 1)) return Number.NaN;
+    const i = Math.min(Math.floor(column), columns - 2);
+    const j = Math.min(Math.floor(row), rows - 2);
+    const u = column - i;
+    const v = row - j;
+    // The form `a + (b - a) * u` gives `a` exactly when `a` and `b` are equal, so a flat grid stays flat. A corner with
+    // the weight 0 is not read, and a corner with no value gives NaN.
+    const along = (r: number): number => {
+      if (u === 0) return value(i, r);
+      if (u === 1) return value(i + 1, r);
+      const a = value(i, r);
+      return a + (value(i + 1, r) - a) * u;
+    };
+    if (v === 0) return along(j);
+    if (v === 1) return along(j + 1);
+    const south = along(j);
+    return south + (along(j + 1) - south) * v;
+  };
+}
+
+/** This function refuses a cover grid with axes that are not the axes of the grid, or with a wrong count of values. */
+function checkCover(grid: ValueGrid, cover: ValueGrid): void {
+  const same = (a: ValueGrid["x"], b: ValueGrid["x"]): boolean => a.start === b.start && a.stop === b.stop && a.num === b.num;
+  if (!same(grid.x, cover.x) || !same(grid.y, cover.y)) throw new GeoError("geojson-member", "The cover grid does not have the axes of the grid");
+  if (cover.values.length !== grid.values.length) {
+    throw new GeoError("geojson-member", `The cover grid has ${cover.values.length} values. Its axes need ${grid.values.length}`);
+  }
 }
 
 /** This function examines the grid and the options, and gives the terrain. */
@@ -106,37 +157,17 @@ function terrainOf(grid: ValueGrid, options: SightOptions): Terrain {
   const lift = (options.curvature ?? true) ? (1 - refraction) / (2 * radius) : 0;
   const noData = options.noData;
 
-  const value = (column: number, row: number): number => {
-    const height = grid.values[row * columns + column];
-    if (height === null || height === undefined || height === noData) return Number.NaN;
-    return height;
-  };
-  const heightAt = (column: number, row: number): number => {
-    if (!(column >= 0 && column <= columns - 1 && row >= 0 && row <= rows - 1)) return Number.NaN;
-    const i = Math.min(Math.floor(column), columns - 2);
-    const j = Math.min(Math.floor(row), rows - 2);
-    const u = column - i;
-    const v = row - j;
-    // The form `a + (b - a) * u` gives `a` exactly when `a` and `b` are equal, so a flat grid stays flat. A corner with
-    // the weight 0 is not read, and a corner with no value gives NaN.
-    const along = (r: number): number => {
-      if (u === 0) return value(i, r);
-      if (u === 1) return value(i + 1, r);
-      const a = value(i, r);
-      return a + (value(i + 1, r) - a) * u;
-    };
-    if (v === 0) return along(j);
-    if (v === 1) return along(j + 1);
-    const south = along(j);
-    return south + (along(j + 1) - south) * v;
-  };
+  const heightAt = samplerOf(grid.values, columns, rows, noData);
+  const cover = options.cover;
+  if (cover !== undefined) checkCover(grid, cover);
+  const coverAt = cover === undefined ? () => 0 : samplerOf(cover.values, columns, rows, noData);
   // A point on the edge of the grid can get an index a little out of the range by rounding. The clamp keeps it on the grid.
   const clamp = (index: number, count: number): number => (index < 0 && index > -EDGE_GAP ? 0 : index > count - 1 && index < count - 1 + EDGE_GAP ? count - 1 : index);
   const indexOf = (point: LatLon): readonly [number, number] => [
     clamp(((point.lon - grid.x.start) / (grid.x.stop - grid.x.start)) * (columns - 1), columns),
     clamp(((point.lat - grid.y.start) / (grid.y.stop - grid.y.start)) * (rows - 1), rows),
   ];
-  return { indexOf, heightAt, eyeHeight, targetHeight, lift, radius };
+  return { indexOf, heightAt, coverAt, eyeHeight, targetHeight, lift, radius };
 }
 
 /** This function gives the line of sight over a terrain after the checks. */
@@ -153,7 +184,9 @@ function sightOver(terrain: Terrain, eye: LatLon, target: LatLon): Sight {
   let missing = false;
   for (let k = 1; k < samples; k += 1) {
     const t = k / samples;
-    const ground = terrain.heightAt(eyeColumn + t * dColumn, eyeRow + t * dRow);
+    const column = eyeColumn + t * dColumn;
+    const row = eyeRow + t * dRow;
+    const ground = terrain.heightAt(column, row) + terrain.coverAt(column, row);
     if (Number.isNaN(ground)) {
       missing = true;
       continue;
