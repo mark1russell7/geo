@@ -13,6 +13,7 @@ DEFAULT_CIRCLE_VERTICES: dist/index.d.ts#DEFAULT_CIRCLE_VERTICES
 DEFAULT_GEOHASH_PRECISION: dist/index.d.ts#DEFAULT_GEOHASH_PRECISION
 DEFAULT_MAX_BUFFER_CELLS: dist/index.d.ts#DEFAULT_MAX_BUFFER_CELLS
 DEFAULT_MAX_GEOHASH_CELLS: dist/index.d.ts#DEFAULT_MAX_GEOHASH_CELLS
+DEFAULT_REFRACTION: dist/index.d.ts#DEFAULT_REFRACTION
 DRIVE: dist/index.d.ts#DRIVE
 EARTH_MEAN_RADIUS_KM: dist/index.d.ts#EARTH_MEAN_RADIUS_KM
 EARTH_MEAN_RADIUS_METERS: dist/index.d.ts#EARTH_MEAN_RADIUS_METERS
@@ -73,6 +74,8 @@ type RouteStepsOptions: dist/index.d.ts#RouteStepsOptions
 type RouteTurn: dist/index.d.ts#RouteTurn
 SIMPLIFY_STEP_WORK: dist/index.d.ts#SIMPLIFY_STEP_WORK
 SUNRISE_ALTITUDE_DEG: dist/index.d.ts#SUNRISE_ALTITUDE_DEG
+type Sight: dist/index.d.ts#Sight
+type SightOptions: dist/index.d.ts#SightOptions
 type SimplifySteps: dist/index.d.ts#SimplifySteps
 type SnapOptions: dist/index.d.ts#SnapOptions
 type SunDay: dist/index.d.ts#SunDay
@@ -87,6 +90,7 @@ type UnitVector: dist/index.d.ts#UnitVector
 type UsState: dist/index.d.ts#UsState
 type UsStateKind: dist/index.d.ts#UsStateKind
 type ValueGrid: dist/index.d.ts#ValueGrid
+type Viewshed: dist/index.d.ts#Viewshed
 WALK: dist/index.d.ts#WALK
 WGS84: dist/projection.chunk.d.ts#WGS84
 type WayAccess: dist/index.d.ts#WayAccess
@@ -129,6 +133,7 @@ intermediatePoint: dist/index.d.ts#intermediatePoint
 joinLines: dist/index.d.ts#joinLines
 latLon: dist/point.chunk.d.ts#latLon
 lengthNearLines: dist/index.d.ts#lengthNearLines
+lineOfSight: dist/index.d.ts#lineOfSight
 lineReference: dist/index.d.ts#lineReference
 locatePoint: dist/index.d.ts#locatePoint
 nearestNode: dist/index.d.ts#nearestNode
@@ -158,6 +163,7 @@ toGeoJsonBBox: dist/index.d.ts#toGeoJsonBBox
 toPosition: dist/point.chunk.d.ts#toPosition
 toUnitVector: dist/index.d.ts#toUnitVector
 usState: dist/index.d.ts#usState
+viewshed: dist/index.d.ts#viewshed
 wayAccess: dist/index.d.ts#wayAccess
 
 ## ./projection (dist/projection.d.ts): names
@@ -405,6 +411,9 @@ export declare const DEFAULT_MAX_BUFFER_CELLS = 1e6;
 ### dist/index.d.ts#DEFAULT_MAX_GEOHASH_CELLS
 export declare const DEFAULT_MAX_GEOHASH_CELLS = 1e4;
 
+### dist/index.d.ts#DEFAULT_REFRACTION
+export declare const DEFAULT_REFRACTION = .13;
+
 ### dist/index.d.ts#DRIVE
 export declare const DRIVE: TravelMode;
 
@@ -597,6 +606,19 @@ export declare const SIMPLIFY_STEP_WORK = 4096;
 ### dist/index.d.ts#SUNRISE_ALTITUDE_DEG
 export declare const SUNRISE_ALTITUDE_DEG = -.833;
 
+### dist/index.d.ts#Sight
+type Sight = "visible" | "hidden" | "unknown";
+
+### dist/index.d.ts#SightOptions
+interface SightOptions {
+  readonly eyeHeightMeters?: number;
+  readonly targetHeightMeters?: number;
+  readonly curvature?: boolean;
+  readonly refraction?: number;
+  readonly noData?: number;
+  readonly radiusMeters?: number;
+}
+
 ### dist/index.d.ts#SimplifySteps
 type SimplifySteps<T> = Generator<undefined, T, undefined>;
 
@@ -685,6 +707,15 @@ interface ValueGrid {
   readonly x: GridAxis;
   readonly y: GridAxis;
   readonly values: ArrayLike<number | null>;
+}
+
+### dist/index.d.ts#Viewshed
+interface Viewshed {
+  readonly sights: readonly Sight[];
+  readonly visible: number;
+  readonly hidden: number;
+  readonly unknown: number;
+  readonly share: number | null;
 }
 
 ### dist/index.d.ts#WALK
@@ -798,6 +829,9 @@ export declare function joinLines(lines: readonly (readonly Position[])[]): Posi
 ### dist/index.d.ts#lengthNearLines
 export declare function lengthNearLines(line: readonly Position[], others: readonly (readonly Position[])[], withinMeters: number, options?: LineOptions): LengthNearLines;
 
+### dist/index.d.ts#lineOfSight
+export declare function lineOfSight(grid: ValueGrid, eye: LatLon, target: LatLon, options?: SightOptions): Sight;
+
 ### dist/index.d.ts#lineReference
 export declare function lineReference(line: readonly Position[], options?: LineOptions): LineReference;
 
@@ -869,6 +903,9 @@ export declare function toUnitVector(point: LatLon): UnitVector;
 
 ### dist/index.d.ts#usState
 export declare function usState(code: string): UsState | undefined;
+
+### dist/index.d.ts#viewshed
+export declare function viewshed(grid: ValueGrid, eyes: readonly LatLon[], targets: readonly LatLon[], options?: SightOptions): Viewshed;
 
 ### dist/index.d.ts#wayAccess
 export declare function wayAccess(tags: Readonly<Record<string, unknown>> | null | undefined, mode: TravelMode | "walk" | "drive"): WayAccess;

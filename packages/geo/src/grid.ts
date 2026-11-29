@@ -60,8 +60,8 @@ export interface GridRegionOptions {
 /** The value of the field at a point with no value. It is far outside, so the boundary goes near the other point. */
 const NO_VALUE = Number.MAX_VALUE;
 
-/** This function examines an axis and gives its ends in increasing order. */
-function checkAxis(axis: GridAxis, name: string, limit: number): { readonly low: number; readonly high: number; readonly reversed: boolean } {
+/** This function examines an axis and gives its ends in increasing order. `lineOfSight` uses it too. */
+export function checkAxis(axis: GridAxis, name: string, limit: number): { readonly low: number; readonly high: number; readonly reversed: boolean } {
   const { start, stop, num } = axis;
   if (!Number.isFinite(start) || !Number.isFinite(stop)) throw new GeoError("not-finite", `The axis ${name} has an end that is not a finite number`);
   if (!Number.isInteger(num) || num < 2) throw new GeoError("geojson-member", `The axis ${name} has the count ${num}. The count must be an integer of 2 or more`);

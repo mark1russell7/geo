@@ -201,6 +201,18 @@ if (path.kind === "path" && path.edges.length > 0) {
 | `simplifyRegionsSteps(regions, toleranceKm, radiusKm?)` | Gives the steps of `simplifyRegions` as a generator, with the same result. Each step does approximately `SIMPLIFY_STEP_WORK` of work. A server gives its event loop a turn between two steps. |
 | `Region` | A `Polygon` or a `MultiPolygon`. |
 
+### Line of sight
+
+A grid of heights is a `ValueGrid`: a regular grid in longitude and latitude, with a height in metres at each point. The section [Line of sight](#line-of-sight-1) gives the rules.
+
+| Name | What it does |
+| --- | --- |
+| `lineOfSight(grid, eye, target, options?)` | Gives `visible`, `hidden` or `unknown` for the line from an eye to a target over the grid. |
+| `viewshed(grid, eyes, targets, options?)` | Gives the sight of each target from a set of eyes, the counts and the visible share. A target is `visible` when one or more eyes see it. |
+| `SightOptions` | The heights of the eye and of the target above the ground, the curve of the Earth, the refraction, the value of no data and the radius. |
+| `DEFAULT_REFRACTION` | The default coefficient of refraction, 0.13. |
+| `Sight`, `Viewshed` | The result of `lineOfSight`, and the result of `viewshed` (`sights`, `visible`, `hidden`, `unknown` and `share`). |
+
 ### Projections
 
 The entry `@mark1russell7/geo/projection` has the map projections. A projection changes a point to a point on a plane in metres, with x to the east and y to the north.
@@ -481,6 +493,21 @@ An edge is a straight line in longitude and latitude, as for the polygon tests. 
 - The first leg has the turn `depart`. The last step has the turn `arrive`, 0 metres and the index of the last edge.
 - `startIndex` and `endIndex` are indices into the edge list of the route. The two limits are in the leg.
 - `minLegMeters` is 0 by default, so no leg joins. A leg shorter than it joins its two neighbors when they have the same name. The first and the last legs do not join.
+
+### Line of sight
+
+- Each value of the grid is a height in metres above one datum. `NaN`, `null` and the value of `noData` are no value.
+- Between the points of the grid, the height changes bilinearly in each cell. A sample with no value at a corner of its cell has no height.
+- The path goes straight in longitude and latitude. The function samples it two times in each cell. For a path of some kilometres, this line and the great circle are almost the same.
+- The eye and the target are at the height of the ground plus `eyeHeightMeters` and `targetHeightMeters`. The two defaults are 0.
+- The curve of the Earth lifts each sample by `(1 - refraction) * d * (D - d) / (2 * R)`. `d` is the distance from the eye, and `D` is the distance of the target.
+- The default of `curvature` is `true`, and the default of `refraction` is `DEFAULT_REFRACTION` (0.13). With `refraction: 0`, the lift is the full curve of the sphere.
+- A sample above the line from the eye to the target hides the target. A sample on the line does not hide it.
+- A sample that hides the target gives `hidden`, also when a different sample has no height. Else, a sample with no height gives `unknown`.
+- An eye or a target off the grid, or with no height, gives `unknown`.
+- The function reads only the grid. Trees and buildings are not in it. To add them, add their heights to the grid.
+- For `viewshed`, a target is `visible` when one or more eyes see it. Else it is `unknown` when one or more lines are `unknown`, and else `hidden`.
+- The `share` of `viewshed` is the visible count divided by the count of the targets. An `unknown` target is not visible.
 
 ### Exact results
 
