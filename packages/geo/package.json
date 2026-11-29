@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package",
   "name": "@mark1russell7/geo",
-  "version": "0.5.22",
+  "version": "0.5.23",
   "description": "Places on the Earth: WGS84 points, great-circle distance and bearing, boxes across the antimeridian, point-in-polygon and overlap for GeoJSON on exact predicates, the area of a polygon and of an overlap, geohashes, lines joined at common ends with the nearest point and a point along a line, map projections to a plane in metres, readers of shapefiles and dbf files, and road graphs for routes with no network.",
   "keywords": [
     "geo",
@@ -88,6 +88,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json"
   },
   "dependencies": {
+    "@mark1russell7/collections": "^0.12.1",
     "@mark1russell7/optional": "^1.2.0",
     "@mark1russell7/predicates": "^0.1.5"
   },
