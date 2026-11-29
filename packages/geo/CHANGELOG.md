@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.23
+
+- `groupsWithinKm(points, km, radiusKm?)` puts points in groups. Two points are in one group when a chain of points joins them, with a great-circle distance of `km` or less at each step.
+- The groups do not depend on the order of the points. The function uses the components of `@mark1russell7/collections`, a new dependency.
+- A distance less than 0 gives the code `tolerance`.
+- PATCH: before 1.0.0, a feature raises PATCH.
+
 ## 0.5.22
 
 - The new entry `@mark1russell7/geo/fips` has the FIPS 10-4 country codes (267), each with its ISO 3166-1 code. GDELT names a country by this code.

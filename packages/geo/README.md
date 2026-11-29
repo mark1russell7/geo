@@ -60,6 +60,7 @@ circleKm(paris, 50); // a Polygon of 64 vertices: the area of 50 km around Paris
 | --- | --- |
 | `EARTH_MEAN_RADIUS_KM`, `EARTH_MEAN_RADIUS_METERS` | The mean radius of the Earth of the IUGG, 6371.0088 km. |
 | `distanceKm(a, b, radiusKm?)`, `distanceMeters(a, b, radiusMeters?)` | The great-circle distance on a sphere, with the haversine formula. |
+| `groupsWithinKm(points, km, radiusKm?)` | The groups of points that chains of steps of `km` or less join (single linkage). An example is the regions of many providers in one metro area. |
 | `centralAngleRadians(a, b)` | The angle between two points at the center of the sphere. |
 | `initialBearing(from, to)` | The bearing at the start of the great circle, from 0 to 360 (360 not included), clockwise from north. |
 | `destinationKm(from, bearing, distance, radiusKm?)`, `destinationMeters(...)` | The point at a distance from a point, on an initial bearing. |

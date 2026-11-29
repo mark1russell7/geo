@@ -67,6 +67,7 @@ describe("the entry", () => {
         "geohashNeighbors",
         "geohashesInBBox",
         "gridRegion",
+        "groupsWithinKm",
         "initialBearing",
         "joinLines",
         "lengthNearLines",

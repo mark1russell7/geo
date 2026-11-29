@@ -44,6 +44,7 @@ export {
   toUnitVector,
   type UnitVector,
 } from "./sphere.ts";
+export { groupsWithinKm } from "./groups.ts";
 export {
   geodesicDirect,
   geodesicInverse,

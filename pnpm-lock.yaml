@@ -264,6 +264,9 @@ importers:
 
   packages/geo:
     dependencies:
+      '@mark1russell7/collections':
+        specifier: ^0.12.1
+        version: 0.12.1
       '@mark1russell7/optional':
         specifier: ^1.2.0
         version: 1.5.1
@@ -542,6 +545,15 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
+  '@mark1russell7/algebra@0.9.12':
+    resolution: {integrity: sha512-UDsDKAfvyRj/0IwI1N2dOzH5E6SgjXWbRiomuH3bWMDbENlgFOROvu+78RVQJgv2y5VZPNjS2ccfiCGjMyVpSQ==}
+    engines: {node: '>=22.19'}
+    peerDependencies:
+      zod: ^4.1.0
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
   '@mark1russell7/api-report@0.5.26':
     resolution: {integrity: sha512-PEHMCVg8gfaB8mB+PwMrGXAJnvra4n4m2C9b6EqjI08u4FA0pDh13CanHwXZQAOL3L8LLrCNA9bOR9fJaTvlnA==}
     engines: {node: '>=22'}
@@ -562,6 +574,10 @@ packages:
   '@mark1russell7/code-shape@0.0.2':
     resolution: {integrity: sha512-gUZF7TJ4cQRvh4V3jQNSIzRNzMpGcI8u9MdfGbrR7rE7pkiOB+xbM45b3EWwK0YXu2FQpDEHUx/JjIQIMDOIXg==}
     engines: {node: '>=22'}
+
+  '@mark1russell7/collections@0.12.1':
+    resolution: {integrity: sha512-PlARqGiGhl3710Fz4UIlHcr9TDKBAiQn/3HrWhq++9bLR/jeOkxKYlxFULTyhBUy/7lOSxkYr2s222GRD9D2qg==}
+    engines: {node: '>=22.12'}
 
   '@mark1russell7/conventions@0.57.0':
     resolution: {integrity: sha512-fhromWe1teUEXQLmWQzHFh4vDc5GgbrkkOW2J5z9OjmhoP7cZOYWawWnAValNLSHNVcqtO2rZ1WLbZiDQ8uiTg==}
@@ -591,6 +607,19 @@ packages:
 
   '@mark1russell7/predicates@0.1.6':
     resolution: {integrity: sha512-BSKFWxV4aSLLJ4cJgZ1jiDzV+LhbtNXaY0tf6WbL2tf4vICPBjb9r0Oxb1UNmR/Om+5Rn2vwyHy+/px4WhmpZg==}
+    engines: {node: '>=22'}
+
+  '@mark1russell7/quantity@0.5.1':
+    resolution: {integrity: sha512-TT4zOVA7xYTUW/A99IaqnkzscNgCwmsucf/tY6vrv6qEYUI2vlUK1FReUBEye/jiOFt8PtLkRnAJADKjyXbI+g==}
+    engines: {node: '>=22.19'}
+    peerDependencies:
+      zod: ^4.1.0
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
+  '@mark1russell7/rational@0.1.3':
+    resolution: {integrity: sha512-S28nfQFfRax40wbV9UTw711ZwnVB3rCW/SPpAuJtyKBh/zFbQx69+qnAeLF7u2B9GccaY75nIMZtN8mvgSRA1Q==}
     engines: {node: '>=22'}
 
   '@mark1russell7/rigor-bench@0.3.14':
@@ -1943,6 +1972,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  '@mark1russell7/algebra@0.9.12':
+    dependencies:
+      '@mark1russell7/quantity': 0.5.1
+      '@mark1russell7/rigor-statistics': 0.2.34
+
   '@mark1russell7/api-report@0.5.26':
     dependencies:
       '@mark1russell7/conventions': 0.57.0
@@ -1953,6 +1987,14 @@ snapshots:
       dependency-cruiser: 18.9.0
 
   '@mark1russell7/code-shape@0.0.2': {}
+
+  '@mark1russell7/collections@0.12.1':
+    dependencies:
+      '@mark1russell7/algebra': 0.9.12
+      '@mark1russell7/optional': 1.5.1
+      '@mark1russell7/rigor-statistics': 0.2.34
+    transitivePeerDependencies:
+      - zod
 
   '@mark1russell7/conventions@0.57.0':
     dependencies:
@@ -1977,6 +2019,12 @@ snapshots:
   '@mark1russell7/optional@1.5.1': {}
 
   '@mark1russell7/predicates@0.1.6': {}
+
+  '@mark1russell7/quantity@0.5.1':
+    dependencies:
+      '@mark1russell7/rational': 0.1.3
+
+  '@mark1russell7/rational@0.1.3': {}
 
   '@mark1russell7/rigor-bench@0.3.14(esbuild@0.28.2)':
     dependencies:

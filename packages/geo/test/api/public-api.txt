@@ -123,6 +123,7 @@ geohashNeighbor: dist/index.d.ts#geohashNeighbor
 geohashNeighbors: dist/index.d.ts#geohashNeighbors
 geohashesInBBox: dist/index.d.ts#geohashesInBBox
 gridRegion: dist/index.d.ts#gridRegion
+groupsWithinKm: dist/index.d.ts#groupsWithinKm
 initialBearing: dist/index.d.ts#initialBearing
 intermediatePoint: dist/index.d.ts#intermediatePoint
 joinLines: dist/index.d.ts#joinLines
@@ -781,6 +782,9 @@ export declare function geohashesInBBox(box: BBox, precision: number, maxCells?:
 
 ### dist/index.d.ts#gridRegion
 export declare function gridRegion(grid: ValueGrid, level: number, options?: GridRegionOptions): Polygon | MultiPolygon;
+
+### dist/index.d.ts#groupsWithinKm
+export declare function groupsWithinKm(points: readonly LatLon[], km: number, radiusKm?: number): number[][];
 
 ### dist/index.d.ts#initialBearing
 export declare function initialBearing(from: LatLon, to: LatLon): number;
