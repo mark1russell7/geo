@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.22
+
+- The new entry `@mark1russell7/geo/fips` has the FIPS 10-4 country codes (267), each with its ISO 3166-1 code. GDELT names a country by this code.
+- `countryOfFips` and `fipsOfCountry` are the crosswalk between the two systems. `AU` is Austria in FIPS 10-4 and Australia in ISO 3166-1.
+- Each row has the rule that gave its country: the table of GeoNames, an ISO 3166-2 code of Wikidata or a country of Wikidata. `FIPS_SOURCES` gives the two sources and their licenses (CC BY 4.0 and CC0). The script `scripts/fips.ts` writes the data.
+- PATCH: before 1.0.0, a feature raises PATCH. The other entries do not change.
+
 ## 0.5.21
 
 - The new entry `@mark1russell7/geo/admin1` has the first-level divisions of each country from GeoNames (3,865), with the ISO 3166-2 code of 3,364 of them from Wikidata.

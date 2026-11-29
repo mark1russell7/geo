@@ -214,6 +214,16 @@ Admin1Source: dist/admin1.d.ts#Admin1Source
 admin1OfGeonameId: dist/admin1.d.ts#admin1OfGeonameId
 admin1OfIso3166: dist/admin1.d.ts#admin1OfIso3166
 
+## ./fips (dist/fips.d.ts): names
+
+FIPS_COUNTRIES: dist/fips.d.ts#FIPS_COUNTRIES
+FIPS_SOURCES: dist/fips.d.ts#FIPS_SOURCES
+FipsCountry: dist/fips.d.ts#FipsCountry
+FipsRule: dist/fips.d.ts#FipsRule
+FipsSource: dist/fips.d.ts#FipsSource
+countryOfFips: dist/fips.d.ts#countryOfFips
+fipsOfCountry: dist/fips.d.ts#fipsOfCountry
+
 ## Declarations
 
 ### dist/admin1.d.ts#ADMIN1
@@ -245,6 +255,39 @@ export declare function admin1OfGeonameId(geonameId: string): Admin1 | undefined
 
 ### dist/admin1.d.ts#admin1OfIso3166
 export declare function admin1OfIso3166(code: string): readonly Admin1[];
+
+### dist/fips.d.ts#FIPS_COUNTRIES
+export declare const FIPS_COUNTRIES: readonly FipsCountry[];
+
+### dist/fips.d.ts#FIPS_SOURCES
+export declare const FIPS_SOURCES: readonly FipsSource[];
+
+### dist/fips.d.ts#FipsCountry
+export interface FipsCountry {
+  readonly fips: string;
+  readonly iso3166: string;
+  readonly subdivision?: string;
+  readonly rule: FipsRule;
+  readonly name: string;
+}
+
+### dist/fips.d.ts#FipsRule
+export type FipsRule = "geonames" | "subdivision" | "country";
+
+### dist/fips.d.ts#FipsSource
+export interface FipsSource {
+  readonly name: string;
+  readonly url: string;
+  readonly license: string;
+  readonly licenseUrl: string;
+  readonly read: string;
+}
+
+### dist/fips.d.ts#countryOfFips
+export declare function countryOfFips(code: string): FipsCountry | undefined;
+
+### dist/fips.d.ts#fipsOfCountry
+export declare function fipsOfCountry(code: string): readonly FipsCountry[];
 
 ### dist/geojson.chunk.d.ts#Feature
 interface Feature<G extends Geometry | null = Geometry | null, P extends GeoJsonProperties = GeoJsonProperties> extends GeoJsonObject {
