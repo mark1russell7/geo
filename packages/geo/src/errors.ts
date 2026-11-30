@@ -39,6 +39,7 @@
  * - `altitude`: the altitude of the sun is not a finite number from -90 to 90.
  * - `projection`: a projection definition is not correct. Examples are a scale factor that is not more than 0, and two
  *   standard parallels that give no cone. Or a point has no finite point on the plane of the projection.
+ * - `horizon`: a horizon has no angle, or a point of a ray has a distance that is not more than 0.
  * - `shapefile`: the bytes of a shapefile or of a dbf file are too short, or a header or a record is not correct.
  */
 export type GeoErrorCode =
@@ -68,6 +69,7 @@ export type GeoErrorCode =
   | "date"
   | "altitude"
   | "shapefile"
+  | "horizon"
   | "projection";
 
 /**

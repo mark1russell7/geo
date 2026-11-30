@@ -10,8 +10,11 @@
  * Over a grid of heights, it gives the line of sight between two points and the viewshed of eye points.
  * For a globe, it gives a point as a unit vector, the points along a great circle, and a geometry with short edges.
  * For lines, it joins lines at common ends, and it gives the nearest point of a line and a point along a line.
- * It gives the place of the sun at an instant, and the sunrise and the sunset at a point on a date.
  * The functions are pure, and each refuses an incorrect input with a `GeoError`.
+ *
+ * It gives the place of the sun at an instant, and the sunrise and the sunset at a point on a date.
+ * It gives the path of the sun over a day. For a terrain, it gives the slope and the aspect of a plane, and the direct sun on that plane.
+ * It also gives the horizon of a ray over a profile of heights. It gives the share of the direct sun that a horizon blocks.
  *
  * For roads, it makes a graph of a travel mode from GeoJSON lines, connects a point to it, and gives the line of a route.
  * It also gives the steps of a route: a leg for each road, the turn at its start, and the arrival.
@@ -22,7 +25,37 @@
  */
 
 export { GeoError, type GeoErrorCode } from "./errors.ts";
-export { SUNRISE_ALTITUDE_DEG, sunDay, sunPosition, type SunDay, type SunDayOptions, type SunPosition } from "./sun.ts";
+export {
+  DEFAULT_SUN_STEP_MINUTES,
+  MIN_SUN_STEP_MINUTES,
+  SUNRISE_ALTITUDE_DEG,
+  sunDay,
+  sunPath,
+  sunPosition,
+  type SunDay,
+  type SunDayOptions,
+  type SunPathOptions,
+  type SunPosition,
+  type SunStep,
+} from "./sun.ts";
+export {
+  beamRatio,
+  COMPASS_POINTS,
+  compassPoint,
+  horizonAngle,
+  horizonAt,
+  horizonShade,
+  planeFit,
+  slopeAspect,
+  type CompassPoint,
+  type HeightPoint,
+  type HorizonShadeOptions,
+  type PlaneFit,
+  type PlaneGradient,
+  type RaySample,
+  type SlopeAspect,
+  type SlopeAspectOptions,
+} from "./terrain.ts";
 export {
   fromPosition,
   latLon,
