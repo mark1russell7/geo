@@ -193,10 +193,10 @@ type ConformalDefinition: dist/projection.chunk.d.ts#ConformalDefinition
 GRS80: dist/projection.chunk.d.ts#GRS80
 type LambertConformalConicDefinition: dist/projection.chunk.d.ts#LambertConformalConicDefinition
 PLANE_UNIT_METERS: dist/projection.chunk.d.ts#PLANE_UNIT_METERS
-PlanePoint: dist/projection.chunk.d.ts#PlanePoint
+type PlanePoint: dist/projection.chunk.d.ts#PlanePoint
 type PlaneUnit: dist/projection.chunk.d.ts#PlaneUnit
-Projection: dist/projection.chunk.d.ts#Projection
-ProjectionScale: dist/projection.chunk.d.ts#ProjectionScale
+type Projection: dist/projection.chunk.d.ts#Projection
+type ProjectionScale: dist/projection.chunk.d.ts#ProjectionScale
 STATE_PLANE_ZONES: dist/projection.chunk.d.ts#STATE_PLANE_ZONES
 type StatePlaneZone: dist/projection.chunk.d.ts#StatePlaneZone
 type TransverseMercatorDefinition: dist/projection.chunk.d.ts#TransverseMercatorDefinition
