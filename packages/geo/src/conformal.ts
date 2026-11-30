@@ -14,7 +14,7 @@
 import { GeoError } from "./errors.ts";
 import { checkEllipsoid, type Ellipsoid } from "./geodesic.ts";
 import { checkPoint, latLon, normalizeLon, type LatLon } from "./point.ts";
-import type { PlanePoint, Projection, ProjectionScale } from "./projection.ts";
+import type { PlanePoint, Projection, ProjectionScale } from "./projection-types.ts";
 
 /** The ellipsoid of GRS 1980, the ellipsoid of NAD83: the equatorial radius 6378137 m and the flattening 1/298.257222101. */
 export const GRS80: Ellipsoid = Object.freeze({ equatorialRadiusMeters: 6_378_137, flattening: 1 / 298.257222101 });

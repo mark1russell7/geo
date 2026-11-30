@@ -12,7 +12,7 @@
 import { conformalProjection, type ConformalDefinition } from "./conformal.ts";
 import { GeoError } from "./errors.ts";
 import type { LatLon } from "./point.ts";
-import type { PlanePoint, Projection } from "./projection.ts";
+import type { PlanePoint, Projection } from "./projection-types.ts";
 
 /** A unit of length of a plane. */
 export type PlaneUnit = "meter" | "us-survey-foot" | "international-foot";
