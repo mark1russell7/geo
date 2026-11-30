@@ -1,7 +1,9 @@
+import fc from "fast-check";
+import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
-import { GeoError } from "./errors.ts";
+import { GeoError, type GeoErrorCode } from "./errors.ts";
 import { latLon } from "./point.ts";
-import { SUNRISE_ALTITUDE_DEG, sunDay, sunPosition, type SunDay } from "./sun.ts";
+import { DEFAULT_SUN_STEP_MINUTES, MIN_SUN_STEP_MINUTES, SUNRISE_ALTITUDE_DEG, sunDay, sunPath, sunPosition, type SunDay } from "./sun.ts";
 
 const HOUR_MS = 3_600_000;
 const at = (iso: string): number => Date.parse(iso);
@@ -117,5 +119,106 @@ describe("sunDay", () => {
     expect(code(() => sunDay(latLon(0, 0), "2026-11-24", { altitudeDeg: 95 }))).toBe("altitude");
     expect(code(() => sunDay(latLon(0, 0), "2026-11-24", { altitudeDeg: Number.NaN }))).toBe("altitude");
     expect(code(() => sunDay({ lat: 91, lon: 0 }, "2026-11-24"))).toBe("latitude-range");
+  });
+});
+
+describe("sunPath", () => {
+  /** A point in Kansas. */
+  const KANSAS = latLon(38.5, -98);
+  const RAD = Math.PI / 180;
+  const declinationOn = (date: string): number => sunPosition(Date.parse(`${date}T12:00:00Z`)).declinationDeg;
+  const codeOf = (run: () => unknown): GeoErrorCode | undefined => {
+    try {
+      run();
+    } catch (error) {
+      return error instanceof GeoError ? error.code : undefined;
+    }
+    return undefined;
+  };
+
+  it("gives the altitude 90 minus the latitude plus the declination at the solar noon, to the south", () => {
+    for (const date of ["2026-12-21", "2026-03-20", "2026-06-21"]) {
+      const declination = declinationOn(date);
+      const noon = sunPath(KANSAS.lat, declination).find((s) => s.minutes === 0);
+      expect(noon?.azimuthDeg).toBeCloseTo(180, 9);
+      expect(noon?.altitudeDeg).toBeCloseTo(90 - KANSAS.lat + declination, 9);
+    }
+  });
+
+  it("rises in the north-east in June and in the south-east in December, and the day is longer in June", () => {
+    const june = sunPath(KANSAS.lat, declinationOn("2026-06-21"));
+    const december = sunPath(KANSAS.lat, declinationOn("2026-12-21"));
+    // The geometric sunrise is at the azimuth acos(sin δ / cos φ): 59.4 degrees in June and 120.6 degrees in December.
+    expect(june[0]?.azimuthDeg).toBeGreaterThan(59.4);
+    expect(june[0]?.azimuthDeg).toBeLessThan(65);
+    expect(december[0]?.azimuthDeg).toBeGreaterThan(120.6);
+    expect(december[0]?.azimuthDeg).toBeLessThan(126);
+    expect(june.length).toBeGreaterThan(december.length);
+  });
+
+  it("agrees with the hours of day of sunDay to two steps", () => {
+    for (const date of ["2026-01-15", "2026-04-15", "2026-07-15", "2026-10-15"]) {
+      const day = sunDay(KANSAS, date, { altitudeDeg: 0 });
+      if (day.kind !== "rise-set") throw new Error(day.kind);
+      const steps = sunPath(KANSAS.lat, declinationOn(date)).length;
+      expect(Math.abs(steps * DEFAULT_SUN_STEP_MINUTES - day.daylightHours * 60)).toBeLessThan(2 * DEFAULT_SUN_STEP_MINUTES);
+    }
+  });
+
+  it("gives steps at equal times from the solar noon, also for a step that does not divide 720", () => {
+    const path = sunPath(0, 0, { stepMinutes: 7 });
+    expect(path.map((s) => s.minutes)).toContain(0);
+    for (const s of path) expect(Math.abs(s.minutes % 7)).toBe(0);
+    expect(path.every((s, k) => k === 0 || s.minutes > (path[k - 1]?.minutes ?? 0))).toBe(true);
+    // At the equator on an equinox, the sun is at the zenith at the noon. Its azimuth is then 0.
+    const noon = path.find((s) => s.minutes === 0);
+    expect(noon?.altitudeDeg).toBeCloseTo(90, 9);
+    expect(noon?.azimuthDeg).toBe(0);
+  });
+
+  it("gives no step in a polar night and each step in a polar day", () => {
+    expect(sunPath(80, -23)).toEqual([]);
+    expect(sunPath(80, 23)).toHaveLength(2 * (720 / DEFAULT_SUN_STEP_MINUTES) + 1);
+    expect(sunPath(-80, -23, { stepMinutes: 720 })).toHaveLength(3);
+  });
+
+  it("agrees with the rotation of the sun vector to the local axes, and is symmetric about the noon", () => {
+    const latitude = uniformDouble({ min: -90, max: 90 });
+    const declination = uniformDouble({ min: -23.5, max: 23.5 });
+    fc.assert(
+      fc.property(latitude, declination, (phi, delta) => {
+        const path = sunPath(phi, delta, { stepMinutes: 15 });
+        for (const s of path) {
+          // The sun vector on the axes of the equator, with the hour angle to the west. Then each local axis as a vector.
+          const h = (s.minutes / 4) * RAD;
+          const sun = [Math.cos(delta * RAD) * Math.cos(h), -Math.cos(delta * RAD) * Math.sin(h), Math.sin(delta * RAD)] as const;
+          const up = Math.cos(phi * RAD) * sun[0] + Math.sin(phi * RAD) * sun[2];
+          const north = -Math.sin(phi * RAD) * sun[0] + Math.cos(phi * RAD) * sun[2];
+          const east = sun[1];
+          expect(s.altitudeDeg).toBeGreaterThan(0);
+          expect(Math.sin(s.altitudeDeg * RAD)).toBeCloseTo(up, 12);
+          expect(s.azimuthDeg).toBeGreaterThanOrEqual(0);
+          expect(s.azimuthDeg).toBeLessThan(360);
+          if (Math.hypot(east, north) > 1e-6) {
+            const turn = Math.abs(s.azimuthDeg - ((Math.atan2(east, north) / RAD + 360) % 360));
+            expect(Math.min(turn, 360 - turn)).toBeLessThan(1e-6);
+          }
+          const mirror = path.find((m) => m.minutes === -s.minutes);
+          expect(mirror?.altitudeDeg).toBeCloseTo(s.altitudeDeg, 9);
+        }
+      }),
+    );
+  });
+
+  it("refuses incorrect inputs", () => {
+    expect(codeOf(() => sunPath(Number.NaN, 0))).toBe("not-finite");
+    expect(codeOf(() => sunPath(0, Number.POSITIVE_INFINITY))).toBe("not-finite");
+    expect(codeOf(() => sunPath(0, 0, { stepMinutes: Number.NaN }))).toBe("not-finite");
+    expect(codeOf(() => sunPath(90.5, 0))).toBe("latitude-range");
+    expect(codeOf(() => sunPath(0, -91))).toBe("latitude-range");
+    expect(codeOf(() => sunPath(0, 0, { stepMinutes: 0 }))).toBe("step");
+    expect(codeOf(() => sunPath(0, 0, { stepMinutes: MIN_SUN_STEP_MINUTES / 2 }))).toBe("step");
+    expect(codeOf(() => sunPath(0, 0, { stepMinutes: 721 }))).toBe("step");
+    expect(sunPath(0, 0, { stepMinutes: MIN_SUN_STEP_MINUTES }).length).toBeGreaterThan(70_000);
   });
 });
