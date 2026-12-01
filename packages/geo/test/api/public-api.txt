@@ -110,6 +110,8 @@ type WayAccess: dist/index.d.ts#WayAccess
 areaSquareMeters: dist/index.d.ts#areaSquareMeters
 bboxCenter: dist/index.d.ts#bboxCenter
 bboxContains: dist/index.d.ts#bboxContains
+bboxGrowKm: dist/index.d.ts#bboxGrowKm
+bboxGrowMeters: dist/index.d.ts#bboxGrowMeters
 bboxIntersects: dist/index.d.ts#bboxIntersects
 bboxOfGeoJson: dist/index.d.ts#bboxOfGeoJson
 bboxOfPoints: dist/index.d.ts#bboxOfPoints
@@ -819,6 +821,12 @@ export declare function bboxCenter(box: BBox): LatLon;
 
 ### dist/index.d.ts#bboxContains
 export declare function bboxContains(box: BBox, point: LatLon): boolean;
+
+### dist/index.d.ts#bboxGrowKm
+export declare function bboxGrowKm(box: BBox, distance: number, radiusKm?: number): BBox;
+
+### dist/index.d.ts#bboxGrowMeters
+export declare function bboxGrowMeters(box: BBox, distance: number, radiusMeters?: number): BBox;
 
 ### dist/index.d.ts#bboxIntersects
 export declare function bboxIntersects(a: BBox, b: BBox): boolean;

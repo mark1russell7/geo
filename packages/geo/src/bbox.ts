@@ -16,6 +16,7 @@ import {
   type Geometry,
 } from "./geojson.ts";
 import { checkPoint, normalizeLon, type LatLon } from "./point.ts";
+import { checkRadius, EARTH_MEAN_RADIUS_KM, EARTH_MEAN_RADIUS_METERS } from "./sphere.ts";
 
 /**
  * A bounding box in degrees. The latitudes are from -90 to 90, and `south` is not more than `north`. The longitudes are
@@ -278,4 +279,66 @@ export function fromGeoJsonBBox(bbox: readonly number[]): BBox {
   const half = bbox.length / 2;
   const [west, east] = boxLongitudes(bbox[0] as number, bbox[half] as number);
   return { west, south: bbox[1] as number, east, north: bbox[half + 1] as number };
+}
+
+/** The box of the full sphere. */
+const WORLD_BOX: BBox = { west: -180, south: -90, east: 180, north: 90 };
+
+/** This function moves a longitude by one turn into the range from -180 to 180. It keeps -180 and 180. */
+function wrapLon(lon: number): number {
+  if (lon > 180) return lon - 360;
+  if (lon < -180) return lon + 360;
+  return lon;
+}
+
+/** This function examines the input of a grown box and gives the box. The distance and the sphere use one unit. */
+function grow(box: BBox, distance: number, sphereRadius: number): BBox {
+  checkBBox(box);
+  if (!Number.isFinite(distance)) throw new GeoError("not-finite", `The distance ${distance} is not a finite number`);
+  if (distance < 0) throw new GeoError("radius", `The distance ${distance} must be 0 or more`);
+  checkRadius(sphereRadius);
+  if (distance === 0) return { west: box.west, south: box.south, east: box.east, north: box.north };
+  const angle = distance / sphereRadius;
+  if (angle >= Math.PI) return WORLD_BOX;
+  const degrees = (angle * 180) / Math.PI;
+  const south = box.south - degrees;
+  const north = box.north + degrees;
+  // A box that reaches a pole has each longitude.
+  if (south <= -90 || north >= 90) return { west: -180, south: Math.max(-90, south), east: 180, north: Math.min(90, north) };
+  // The circle of the angle around a point at the latitude phi reaches the longitude asin(sin(angle) / cos(phi)).
+  // The far latitude of the box gives the largest reach. The circle has no pole, so the ratio is less than 1.
+  const far = (Math.max(Math.abs(box.south), Math.abs(box.north)) * Math.PI) / 180;
+  const reach = (Math.asin(Math.sin(angle) / Math.cos(far)) * 180) / Math.PI;
+  const width = box.west <= box.east ? box.east - box.west : box.east + 360 - box.west;
+  if (width + 2 * reach >= 360) return { west: -180, south, east: 180, north };
+  return { west: wrapLon(box.west - reach), south, east: wrapLon(box.east + reach), north };
+}
+
+/**
+ * This function gives the smallest box that has each point within a great-circle distance of the box. The distance is
+ * in metres.
+ *
+ * - The result has the box: the distance 0 gives a copy of the box.
+ * - A result that reaches a pole has each longitude, from -180 to 180.
+ * - A result that crosses the antimeridian has a west that is more than its east.
+ * - A distance of half the circumference or more gives the box of the full sphere.
+ *
+ * @param distance - The distance in metres, 0 or more.
+ * @param radiusMeters - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_METERS`.
+ * @throws GeoError - The code is `not-finite`, `longitude-range`, `latitude-range`, `bbox` or `radius`.
+ */
+export function bboxGrowMeters(box: BBox, distance: number, radiusMeters: number = EARTH_MEAN_RADIUS_METERS): BBox {
+  return grow(box, distance, radiusMeters);
+}
+
+/**
+ * This function gives the smallest box that has each point within a great-circle distance of the box. The distance is
+ * in kilometres. `bboxGrowMeters` gives the rules.
+ *
+ * @param distance - The distance in kilometres, 0 or more.
+ * @param radiusKm - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_KM`.
+ * @throws GeoError - The code is `not-finite`, `longitude-range`, `latitude-range`, `bbox` or `radius`.
+ */
+export function bboxGrowKm(box: BBox, distance: number, radiusKm: number = EARTH_MEAN_RADIUS_KM): BBox {
+  return grow(box, distance, radiusKm);
 }

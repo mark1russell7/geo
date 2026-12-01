@@ -91,6 +91,8 @@ export {
 export {
   bboxCenter,
   bboxContains,
+  bboxGrowKm,
+  bboxGrowMeters,
   bboxIntersects,
   bboxOfGeoJson,
   bboxOfPoints,

@@ -51,6 +51,8 @@ describe("the entry", () => {
         "areaSquareMeters",
         "bboxCenter",
         "bboxContains",
+        "bboxGrowKm",
+        "bboxGrowMeters",
         "bboxIntersects",
         "bboxOfGeoJson",
         "bboxOfPoints",
