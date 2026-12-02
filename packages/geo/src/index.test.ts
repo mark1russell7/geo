@@ -113,6 +113,9 @@ describe("the entry", () => {
         "toUnitVector",
         "US_STATES",
         "usState",
+        "US_STATE_BOX_MARGIN_KM",
+        "usStateBox",
+        "usStatesNear",
       ].sort(),
     );
   });
