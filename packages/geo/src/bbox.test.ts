@@ -3,9 +3,13 @@ import {
   GeoError,
   bboxCenter,
   bboxContains,
+  bboxGrowKm,
+  bboxGrowMeters,
   bboxIntersects,
   bboxOfGeoJson,
   bboxOfPoints,
+  destinationMeters,
+  type LatLon,
   fromGeoJsonBBox,
   toGeoJsonBBox,
   type BBox,
@@ -370,5 +374,58 @@ describe("GeoJSON bounding boxes with longitudes past 180", () => {
     expect(read([2 ** 53 + 138, 0, 2 ** 53 + 148, 1])).toEqual([170, 0, 180, 1]);
     expect(read([2 ** 53 + 148, 0, 2 ** 53 + 158, 1])).toEqual([-180, 0, -170, 1]);
     expect(read([2 ** 53 + 140, 0, 2 ** 53 + 160, 1])).toEqual([172, 0, -168, 1]);
+  });
+});
+
+describe("bboxGrowMeters", () => {
+  /** The points at the distance from each corner and each edge middle, at each whole bearing. */
+  const ring = (box: BBox, distance: number): LatLon[] => {
+    const lons = box.west <= box.east ? [box.west, (box.west + box.east) / 2, box.east] : [box.west, box.east];
+    const from = [box.south, (box.south + box.north) / 2, box.north].flatMap((lat) => lons.map((lon) => ({ lat, lon })));
+    return from.flatMap((p) => Array.from({ length: 360 }, (_, b) => destinationMeters(p, b, distance)));
+  };
+  const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+
+  it("has each point at the distance from the box, and its edges touch the farthest point", () => {
+    const box: BBox = { west: -72.6, south: 42.7, east: -71.9, north: 44.1 };
+    const grown = bboxGrowMeters(box, 10_000);
+    for (const p of ring(box, 10_000 * (1 - 1e-12))) expect(bboxContains(grown, p)).toBe(true);
+    const degrees = (10_000 / 6_371_008.8) * (180 / Math.PI);
+    expect(near(grown.south, box.south - degrees) && near(grown.north, box.north + degrees)).toBe(true);
+    // The far edge is the north edge. A point at the distance from its east corner reaches the east of the result.
+    const east = Math.max(...Array.from({ length: 36_000 }, (_, i) => destinationMeters({ lat: box.north, lon: box.east }, i / 100, 10_000).lon));
+    expect(grown.east - east).toBeGreaterThanOrEqual(0);
+    expect(grown.east - east).toBeLessThan(1e-6);
+  });
+
+  it("gives a copy for the distance 0, and agrees with bboxGrowKm", () => {
+    const box: BBox = { west: 10, south: -5, east: 20, north: 5 };
+    expect(bboxGrowMeters(box, 0)).toEqual(box);
+    expect(bboxGrowMeters(box, 0)).not.toBe(box);
+    expect(bboxGrowKm(box, 25)).toEqual(bboxGrowMeters(box, 25_000));
+  });
+
+  it("keeps a box across the antimeridian, and makes one at the antimeridian", () => {
+    const across = bboxGrowMeters({ west: 179.9, south: -17, east: -179.9, north: -16 }, 5_000);
+    expect(across.west).toBeGreaterThan(across.east);
+    for (const p of ring({ west: 179.9, south: -17, east: -179.9, north: -16 }, 5_000 * (1 - 1e-12))) expect(bboxContains(across, p)).toBe(true);
+    const made = bboxGrowMeters({ west: 179.99, south: 0, east: 179.99, north: 0 }, 5_000);
+    expect(made.west).toBeGreaterThan(made.east);
+    expect(bboxContains(made, { lat: 0, lon: -179.98 })).toBe(true);
+  });
+
+  it("gives each longitude at a pole, and the full sphere for half the circumference", () => {
+    expect(bboxGrowMeters({ west: 10, south: 89.95, east: 11, north: 89.96 }, 10_000)).toEqual({ west: -180, south: 89.95 - (10_000 / 6_371_008.8) * (180 / Math.PI), east: 180, north: 90 });
+    expect(bboxGrowMeters({ west: 0, south: 0, east: 1, north: 1 }, Math.PI * 6_371_008.8)).toEqual({ west: -180, south: -90, east: 180, north: 90 });
+    const wide = bboxGrowMeters({ west: -179, south: 0, east: 179, north: 1 }, 200_000);
+    expect([wide.west, wide.east]).toEqual([-180, 180]);
+  });
+
+  it("refuses a negative distance, a distance that is not finite, and a bad box", () => {
+    const box: BBox = { west: 0, south: 0, east: 1, north: 1 };
+    expect(() => bboxGrowMeters(box, -1)).toThrow(expect.objectContaining({ code: "radius" }));
+    expect(() => bboxGrowMeters(box, Number.NaN)).toThrow(expect.objectContaining({ code: "not-finite" }));
+    expect(() => bboxGrowMeters({ ...box, south: 2 }, 1)).toThrow(GeoError);
+    expect(() => bboxGrowMeters(box, 1, 0)).toThrow(expect.objectContaining({ code: "radius" }));
   });
 });

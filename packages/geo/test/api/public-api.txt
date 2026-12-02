@@ -8,12 +8,15 @@
 
 type BBox: dist/index.d.ts#BBox
 type BufferOptions: dist/index.d.ts#BufferOptions
+COMPASS_POINTS: dist/index.d.ts#COMPASS_POINTS
 type CircleOptions: dist/index.d.ts#CircleOptions
+type CompassPoint: dist/index.d.ts#CompassPoint
 DEFAULT_CIRCLE_VERTICES: dist/index.d.ts#DEFAULT_CIRCLE_VERTICES
 DEFAULT_GEOHASH_PRECISION: dist/index.d.ts#DEFAULT_GEOHASH_PRECISION
 DEFAULT_MAX_BUFFER_CELLS: dist/index.d.ts#DEFAULT_MAX_BUFFER_CELLS
 DEFAULT_MAX_GEOHASH_CELLS: dist/index.d.ts#DEFAULT_MAX_GEOHASH_CELLS
 DEFAULT_REFRACTION: dist/index.d.ts#DEFAULT_REFRACTION
+DEFAULT_SUN_STEP_MINUTES: dist/index.d.ts#DEFAULT_SUN_STEP_MINUTES
 DRIVE: dist/index.d.ts#DRIVE
 EARTH_MEAN_RADIUS_KM: dist/index.d.ts#EARTH_MEAN_RADIUS_KM
 EARTH_MEAN_RADIUS_METERS: dist/index.d.ts#EARTH_MEAN_RADIUS_METERS
@@ -36,6 +39,8 @@ type Geometry: dist/geojson.chunk.d.ts#Geometry
 type GeometryCollection: dist/geojson.chunk.d.ts#GeometryCollection
 type GridAxis: dist/index.d.ts#GridAxis
 type GridRegionOptions: dist/index.d.ts#GridRegionOptions
+type HeightPoint: dist/index.d.ts#HeightPoint
+type HorizonShadeOptions: dist/index.d.ts#HorizonShadeOptions
 type ImpliedOneway: dist/index.d.ts#ImpliedOneway
 type LatLon: dist/point.chunk.d.ts#LatLon
 type LengthNearLines: dist/index.d.ts#LengthNearLines
@@ -49,6 +54,7 @@ MAX_DENSIFY_POSITIONS: dist/index.d.ts#MAX_DENSIFY_POSITIONS
 MAX_GEOHASH_PRECISION: dist/index.d.ts#MAX_GEOHASH_PRECISION
 MAX_GEOJSON_DEPTH: dist/geojson.chunk.d.ts#MAX_GEOJSON_DEPTH
 MAX_GEOMETRY_LONGITUDE: dist/index.d.ts#MAX_GEOMETRY_LONGITUDE
+MIN_SUN_STEP_MINUTES: dist/index.d.ts#MIN_SUN_STEP_MINUTES
 type MultiLineString: dist/geojson.chunk.d.ts#MultiLineString
 type MultiPoint: dist/geojson.chunk.d.ts#MultiPoint
 type MultiPolygon: dist/geojson.chunk.d.ts#MultiPolygon
@@ -56,11 +62,14 @@ type NearestNode: dist/index.d.ts#NearestNode
 type NearestOnLine: dist/index.d.ts#NearestOnLine
 ONEWAY_BACKWARD: dist/index.d.ts#ONEWAY_BACKWARD
 ONEWAY_FORWARD: dist/index.d.ts#ONEWAY_FORWARD
+type PlaneFit: dist/index.d.ts#PlaneFit
+type PlaneGradient: dist/index.d.ts#PlaneGradient
 type Point: dist/geojson.chunk.d.ts#Point
 type PointLocation: dist/index.d.ts#PointLocation
 type PointLocator: dist/index.d.ts#PointLocator
 type Polygon: dist/geojson.chunk.d.ts#Polygon
 type Position: dist/point.chunk.d.ts#Position
+type RaySample: dist/index.d.ts#RaySample
 type Region: dist/index.d.ts#Region
 type RingWinding: dist/index.d.ts#RingWinding
 type RoadEdge: dist/index.d.ts#RoadEdge
@@ -77,10 +86,14 @@ SUNRISE_ALTITUDE_DEG: dist/index.d.ts#SUNRISE_ALTITUDE_DEG
 type Sight: dist/index.d.ts#Sight
 type SightOptions: dist/index.d.ts#SightOptions
 type SimplifySteps: dist/index.d.ts#SimplifySteps
+type SlopeAspect: dist/index.d.ts#SlopeAspect
+type SlopeAspectOptions: dist/index.d.ts#SlopeAspectOptions
 type SnapOptions: dist/index.d.ts#SnapOptions
 type SunDay: dist/index.d.ts#SunDay
 type SunDayOptions: dist/index.d.ts#SunDayOptions
+type SunPathOptions: dist/index.d.ts#SunPathOptions
 type SunPosition: dist/index.d.ts#SunPosition
+type SunStep: dist/index.d.ts#SunStep
 TRAVEL_MODES: dist/index.d.ts#TRAVEL_MODES
 TURN_DEGREES: dist/index.d.ts#TURN_DEGREES
 type TravelMode: dist/index.d.ts#TravelMode
@@ -97,15 +110,19 @@ type WayAccess: dist/index.d.ts#WayAccess
 areaSquareMeters: dist/index.d.ts#areaSquareMeters
 bboxCenter: dist/index.d.ts#bboxCenter
 bboxContains: dist/index.d.ts#bboxContains
+bboxGrowKm: dist/index.d.ts#bboxGrowKm
+bboxGrowMeters: dist/index.d.ts#bboxGrowMeters
 bboxIntersects: dist/index.d.ts#bboxIntersects
 bboxOfGeoJson: dist/index.d.ts#bboxOfGeoJson
 bboxOfPoints: dist/index.d.ts#bboxOfPoints
+beamRatio: dist/index.d.ts#beamRatio
 bufferKm: dist/index.d.ts#bufferKm
 bufferMeters: dist/index.d.ts#bufferMeters
 centralAngleRadians: dist/index.d.ts#centralAngleRadians
 circleKm: dist/index.d.ts#circleKm
 circleMeters: dist/index.d.ts#circleMeters
 commonAreaSquareMeters: dist/index.d.ts#commonAreaSquareMeters
+compassPoint: dist/index.d.ts#compassPoint
 decodeGeohash: dist/index.d.ts#decodeGeohash
 densify: dist/index.d.ts#densify
 destinationKm: dist/index.d.ts#destinationKm
@@ -128,6 +145,9 @@ geohashNeighbors: dist/index.d.ts#geohashNeighbors
 geohashesInBBox: dist/index.d.ts#geohashesInBBox
 gridRegion: dist/index.d.ts#gridRegion
 groupsWithinKm: dist/index.d.ts#groupsWithinKm
+horizonAngle: dist/index.d.ts#horizonAngle
+horizonAt: dist/index.d.ts#horizonAt
+horizonShade: dist/index.d.ts#horizonShade
 initialBearing: dist/index.d.ts#initialBearing
 intermediatePoint: dist/index.d.ts#intermediatePoint
 joinLines: dist/index.d.ts#joinLines
@@ -143,6 +163,7 @@ overlapAreaSquareMeters: dist/index.d.ts#overlapAreaSquareMeters
 parseGeoJson: dist/geojson.chunk.d.ts#parseGeoJson
 parseGeometry: dist/geojson.chunk.d.ts#parseGeometry
 parseLatLon: dist/point.chunk.d.ts#parseLatLon
+planeFit: dist/index.d.ts#planeFit
 pointAlongLine: dist/index.d.ts#pointAlongLine
 pointLocator: dist/index.d.ts#pointLocator
 polygonIntersectsBBox: dist/index.d.ts#polygonIntersectsBBox
@@ -156,8 +177,10 @@ routeSteps: dist/index.d.ts#routeSteps
 simplifyLines: dist/index.d.ts#simplifyLines
 simplifyRegions: dist/index.d.ts#simplifyRegions
 simplifyRegionsSteps: dist/index.d.ts#simplifyRegionsSteps
+slopeAspect: dist/index.d.ts#slopeAspect
 snapToRoad: dist/index.d.ts#snapToRoad
 sunDay: dist/index.d.ts#sunDay
+sunPath: dist/index.d.ts#sunPath
 sunPosition: dist/index.d.ts#sunPosition
 toGeoJsonBBox: dist/index.d.ts#toGeoJsonBBox
 toPosition: dist/point.chunk.d.ts#toPosition
@@ -172,10 +195,10 @@ type ConformalDefinition: dist/projection.chunk.d.ts#ConformalDefinition
 GRS80: dist/projection.chunk.d.ts#GRS80
 type LambertConformalConicDefinition: dist/projection.chunk.d.ts#LambertConformalConicDefinition
 PLANE_UNIT_METERS: dist/projection.chunk.d.ts#PLANE_UNIT_METERS
-PlanePoint: dist/projection.chunk.d.ts#PlanePoint
+type PlanePoint: dist/projection.chunk.d.ts#PlanePoint
 type PlaneUnit: dist/projection.chunk.d.ts#PlaneUnit
-Projection: dist/projection.chunk.d.ts#Projection
-ProjectionScale: dist/projection.chunk.d.ts#ProjectionScale
+type Projection: dist/projection.chunk.d.ts#Projection
+type ProjectionScale: dist/projection.chunk.d.ts#ProjectionScale
 STATE_PLANE_ZONES: dist/projection.chunk.d.ts#STATE_PLANE_ZONES
 type StatePlaneZone: dist/projection.chunk.d.ts#StatePlaneZone
 type TransverseMercatorDefinition: dist/projection.chunk.d.ts#TransverseMercatorDefinition
@@ -394,10 +417,16 @@ interface BufferOptions {
   readonly maxCells?: number;
 }
 
+### dist/index.d.ts#COMPASS_POINTS
+export declare const COMPASS_POINTS: readonly CompassPoint[];
+
 ### dist/index.d.ts#CircleOptions
 interface CircleOptions {
   readonly vertices?: number;
 }
+
+### dist/index.d.ts#CompassPoint
+type CompassPoint = "N" | "NE" | "E" | "SE" | "S" | "SW" | "W" | "NW";
 
 ### dist/index.d.ts#DEFAULT_CIRCLE_VERTICES
 export declare const DEFAULT_CIRCLE_VERTICES = 64;
@@ -413,6 +442,9 @@ export declare const DEFAULT_MAX_GEOHASH_CELLS = 1e4;
 
 ### dist/index.d.ts#DEFAULT_REFRACTION
 export declare const DEFAULT_REFRACTION = .13;
+
+### dist/index.d.ts#DEFAULT_SUN_STEP_MINUTES
+export declare const DEFAULT_SUN_STEP_MINUTES = 10;
 
 ### dist/index.d.ts#DRIVE
 export declare const DRIVE: TravelMode;
@@ -452,6 +484,18 @@ interface GridAxis {
 interface GridRegionOptions {
   readonly toleranceKm?: number;
   readonly radiusKm?: number;
+}
+
+### dist/index.d.ts#HeightPoint
+interface HeightPoint {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+}
+
+### dist/index.d.ts#HorizonShadeOptions
+interface HorizonShadeOptions {
+  readonly base?: readonly number[] | undefined;
 }
 
 ### dist/index.d.ts#ImpliedOneway
@@ -501,6 +545,9 @@ export declare const MAX_GEOHASH_PRECISION = 12;
 ### dist/index.d.ts#MAX_GEOMETRY_LONGITUDE
 export declare const MAX_GEOMETRY_LONGITUDE = 540;
 
+### dist/index.d.ts#MIN_SUN_STEP_MINUTES
+export declare const MIN_SUN_STEP_MINUTES = .01;
+
 ### dist/index.d.ts#NearestNode
 interface NearestNode {
   readonly node: RoadNode;
@@ -521,11 +568,28 @@ export declare const ONEWAY_BACKWARD: readonly string[];
 ### dist/index.d.ts#ONEWAY_FORWARD
 export declare const ONEWAY_FORWARD: readonly string[];
 
+### dist/index.d.ts#PlaneFit
+interface PlaneFit extends PlaneGradient {
+  readonly rmsMeters: number;
+}
+
+### dist/index.d.ts#PlaneGradient
+interface PlaneGradient {
+  readonly east: number;
+  readonly north: number;
+}
+
 ### dist/index.d.ts#PointLocation
 type PointLocation = "inside" | "boundary" | "outside";
 
 ### dist/index.d.ts#PointLocator
 type PointLocator = (point: LatLon) => PointLocation;
+
+### dist/index.d.ts#RaySample
+interface RaySample {
+  readonly distanceMeters: number;
+  readonly heightMeters: number | null;
+}
 
 ### dist/index.d.ts#Region
 type Region = Polygon | MultiPolygon;
@@ -623,6 +687,18 @@ interface SightOptions {
 ### dist/index.d.ts#SimplifySteps
 type SimplifySteps<T> = Generator<undefined, T, undefined>;
 
+### dist/index.d.ts#SlopeAspect
+interface SlopeAspect {
+  readonly slopePercent: number;
+  readonly slopeDegrees: number;
+  readonly aspectDegrees: number | null;
+}
+
+### dist/index.d.ts#SlopeAspectOptions
+interface SlopeAspectOptions {
+  readonly flatPercent?: number | undefined;
+}
+
 ### dist/index.d.ts#SnapOptions
 interface SnapOptions {
   readonly toleranceMeters?: number;
@@ -651,11 +727,23 @@ interface SunDayOptions {
   readonly altitudeDeg?: number | undefined;
 }
 
+### dist/index.d.ts#SunPathOptions
+interface SunPathOptions {
+  readonly stepMinutes?: number | undefined;
+}
+
 ### dist/index.d.ts#SunPosition
 interface SunPosition {
   readonly declinationDeg: number;
   readonly rightAscensionDeg: number;
   readonly equationOfTimeMin: number;
+}
+
+### dist/index.d.ts#SunStep
+interface SunStep {
+  readonly minutes: number;
+  readonly altitudeDeg: number;
+  readonly azimuthDeg: number;
 }
 
 ### dist/index.d.ts#TRAVEL_MODES
@@ -734,6 +822,12 @@ export declare function bboxCenter(box: BBox): LatLon;
 ### dist/index.d.ts#bboxContains
 export declare function bboxContains(box: BBox, point: LatLon): boolean;
 
+### dist/index.d.ts#bboxGrowKm
+export declare function bboxGrowKm(box: BBox, distance: number, radiusKm?: number): BBox;
+
+### dist/index.d.ts#bboxGrowMeters
+export declare function bboxGrowMeters(box: BBox, distance: number, radiusMeters?: number): BBox;
+
 ### dist/index.d.ts#bboxIntersects
 export declare function bboxIntersects(a: BBox, b: BBox): boolean;
 
@@ -742,6 +836,9 @@ export declare function bboxOfGeoJson(geojson: GeoJson): BBox | undefined;
 
 ### dist/index.d.ts#bboxOfPoints
 export declare function bboxOfPoints(points: readonly LatLon[]): BBox | undefined;
+
+### dist/index.d.ts#beamRatio
+export declare function beamRatio(plane: PlaneGradient, steps: readonly SunStep[]): number | null;
 
 ### dist/index.d.ts#bufferKm
 export declare function bufferKm(geometry: Geometry, distance: number, options?: BufferOptions, radiusKm?: number): Polygon | MultiPolygon;
@@ -760,6 +857,9 @@ export declare function circleMeters(center: LatLon, distance: number, options?:
 
 ### dist/index.d.ts#commonAreaSquareMeters
 export declare function commonAreaSquareMeters(polygons: readonly (Polygon | MultiPolygon)[], ellipsoid?: Ellipsoid): number;
+
+### dist/index.d.ts#compassPoint
+export declare function compassPoint(azimuthDeg: number): CompassPoint;
 
 ### dist/index.d.ts#decodeGeohash
 export declare function decodeGeohash(hash: string): GeohashCell;
@@ -818,6 +918,15 @@ export declare function gridRegion(grid: ValueGrid, level: number, options?: Gri
 ### dist/index.d.ts#groupsWithinKm
 export declare function groupsWithinKm(points: readonly LatLon[], km: number, radiusKm?: number): number[][];
 
+### dist/index.d.ts#horizonAngle
+export declare function horizonAngle(eyeHeightMeters: number, samples: readonly RaySample[]): number | null;
+
+### dist/index.d.ts#horizonAt
+export declare function horizonAt(angles: readonly number[], azimuthDeg: number): number;
+
+### dist/index.d.ts#horizonShade
+export declare function horizonShade(steps: readonly SunStep[], horizon: readonly number[], options?: HorizonShadeOptions): number | null;
+
 ### dist/index.d.ts#initialBearing
 export declare function initialBearing(from: LatLon, to: LatLon): number;
 
@@ -847,6 +956,9 @@ export declare function nearestOnLine(line: readonly Position[], point: LatLon, 
 
 ### dist/index.d.ts#overlapAreaSquareMeters
 export declare function overlapAreaSquareMeters(a: Polygon | MultiPolygon, b: Polygon | MultiPolygon, ellipsoid?: Ellipsoid): number;
+
+### dist/index.d.ts#planeFit
+export declare function planeFit(points: readonly HeightPoint[]): PlaneFit | null;
 
 ### dist/index.d.ts#pointAlongLine
 export declare function pointAlongLine(line: readonly Position[], alongMeters: number, offsetMeters?: number, options?: LineOptions): LatLon;
@@ -887,11 +999,17 @@ export declare function simplifyRegions(regions: readonly Region[], toleranceKm:
 ### dist/index.d.ts#simplifyRegionsSteps
 export declare function simplifyRegionsSteps(regions: readonly Region[], toleranceKm: number, radiusKm?: number): SimplifySteps<Region[]>;
 
+### dist/index.d.ts#slopeAspect
+export declare function slopeAspect(plane: PlaneGradient, options?: SlopeAspectOptions): SlopeAspect;
+
 ### dist/index.d.ts#snapToRoad
 export declare function snapToRoad(graph: RoadGraph, point: LatLon, options?: SnapOptions): RoadSnap | undefined;
 
 ### dist/index.d.ts#sunDay
 export declare function sunDay(point: LatLon, date: string, options?: SunDayOptions): SunDay;
+
+### dist/index.d.ts#sunPath
+export declare function sunPath(latitudeDeg: number, declinationDeg: number, options?: SunPathOptions): SunStep[];
 
 ### dist/index.d.ts#sunPosition
 export declare function sunPosition(at: number): SunPosition;
@@ -919,7 +1037,7 @@ declare class GeoError extends RangeError {
 }
 
 ### dist/point.chunk.d.ts#GeoErrorCode
-type GeoErrorCode = "not-finite" | "latitude-range" | "longitude-range" | "not-a-point" | "geojson-type" | "geojson-member" | "position" | "too-few-positions" | "ring-not-closed" | "too-deep" | "bbox" | "geohash-precision" | "geohash-length" | "geohash-character" | "too-many-cells" | "max-cells" | "radius" | "tolerance" | "vertices" | "vector" | "step" | "travel-mode" | "route" | "date" | "altitude" | "shapefile" | "projection";
+type GeoErrorCode = "not-finite" | "latitude-range" | "longitude-range" | "not-a-point" | "geojson-type" | "geojson-member" | "position" | "too-few-positions" | "ring-not-closed" | "too-deep" | "bbox" | "geohash-precision" | "geohash-length" | "geohash-character" | "too-many-cells" | "max-cells" | "radius" | "tolerance" | "vertices" | "vector" | "step" | "travel-mode" | "route" | "date" | "altitude" | "shapefile" | "horizon" | "projection";
 
 ### dist/point.chunk.d.ts#LatLon
 interface LatLon {

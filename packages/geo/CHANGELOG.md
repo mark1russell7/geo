@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.5.28
+
+### Patch Changes
+
+- ca72002: Add `bboxGrowMeters` and `bboxGrowKm`. Each gives the smallest box that has each point within a great-circle distance of a box. The longitude reach comes from the far latitude of the box. A result that reaches a pole has each longitude, and a result can cross the antimeridian.
+
+## 0.5.27
+
+### Patch Changes
+
+- fb997df: Break the import cycle of `projection.ts`, `conformal.ts` and `state-plane.ts`. The types `PlanePoint`, `ProjectionScale` and `Projection` move to the leaf module `projection-types.ts`. `projection.ts` exports the same names again, so the public API does not change.
+
+## 0.5.26
+
+### Patch Changes
+
+- 3c84557: An automated dependency update changes the shipped files, so this PATCH ships them.
+- 0ac9d91: The terrain and the path of the sun: new functions.
+  
+  - `sunPath(latitudeDeg, declinationDeg, options?)` gives the altitude and the azimuth of the sun at each step of the solar time on a day.
+  - `planeFit(points)` gives the plane of least squares through points with a height. `slopeAspect(plane, options?)` gives its slope and its aspect.
+  - `compassPoint(azimuthDeg)` gives the nearest of the 8 points of the compass (`COMPASS_POINTS`).
+  - `beamRatio(plane, steps)` gives the direct sun on a tilted plane divided by the direct sun on a horizontal plane.
+  - `horizonAngle` and `horizonAt` give the horizon of a ray over a profile of heights. `horizonShade` gives the share of the direct sun that a horizon blocks.
+  - The new error code `horizon` refuses a horizon with no angle, or a point of a ray at a distance of 0 or less.
+  - PATCH: before 1.0.0, a feature raises PATCH. The change adds functions, and it changes no function.
+
 ## 0.5.25
 
 - The new option `cover` of `lineOfSight` and `viewshed` is a second grid on the axes of the grid. It gives the height of trees or buildings above the ground.

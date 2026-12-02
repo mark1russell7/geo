@@ -313,11 +313,46 @@ The rules, in this order:
 | `sunPosition(at)` | Gives the declination, the right ascension and the equation of time of the sun at an instant in milliseconds. |
 | `sunDay(point, date, options?)` | Gives the sunrise, the solar noon, the sunset and the hours of day at a point on a date `YYYY-MM-DD`. It gives a polar day or a polar night when the sun does not reach the altitude. |
 | `SUNRISE_ALTITUDE_DEG` | The altitude of the center of the sun at sunrise and sunset, -0.833 degree: the refraction and the semidiameter. The option `altitudeDeg` gives another altitude, for example -6 for civil twilight. |
+| `sunPath(latitudeDeg, declinationDeg, options?)` | Gives the altitude and the azimuth of the sun at each step of the solar time on a day, when the sun is above the horizon. The default step is `DEFAULT_SUN_STEP_MINUTES` (10). |
 
 - The place of the sun comes from the low-precision formulas of The Astronomical Almanac, as the Wikipedia page "Position of the Sun" gives them. The precision is approximately 0.01 degree from 1950 to 2050.
 - The sunrise and the sunset come from the hour angle of the page "Sunrise equation". The method takes the declination and the equation of time at the instant of each event.
 - The refraction changes with the air, so a real sunrise can differ by approximately 2 minutes. The functions do not correct for the height of the observer.
 - The date is the date of the mean solar time of the point. Its solar noon is near 12:00 UTC minus the longitude at 15 degrees for each hour.
+- `sunPath` keeps one declination for the full day. Its steps go from the solar noon in the two directions, so the noon is always a step.
+- The altitude of `sunPath` is geometric, with no refraction. For the declination of a date, use `sunPosition`, for example at the noon of the date.
+
+### The terrain
+
+| Name | What it does |
+| --- | --- |
+| `planeFit(points)` | Gives the plane of least squares through points with a height, on a local plane in metres, and the root mean square of the residuals. |
+| `slopeAspect(plane, options?)` | Gives the slope of a plane in percent and in degrees, and its aspect: the azimuth of the direction down the slope. |
+| `compassPoint(azimuthDeg)` | Gives the nearest of the 8 points of the compass (`COMPASS_POINTS`) to an azimuth. |
+| `beamRatio(plane, steps)` | Gives the direct sun on a tilted plane divided by the direct sun on a horizontal plane, for the steps of `sunPath`. |
+| `horizonAngle(eyeHeightMeters, samples)` | Gives the horizon of one ray: the highest angle from the eye to a point of a profile of heights. |
+| `horizonAt(angles, azimuthDeg)` | Gives the angle of a horizon at an azimuth, with a linear step between the two nearest rays. |
+| `horizonShade(steps, horizon, options?)` | Gives the share of the direct sun of the steps that a horizon blocks, from 0 to 1. |
+
+```ts
+import { beamRatio, planeFit, slopeAspect, sunPath, sunPosition } from "@mark1russell7/geo";
+import { azimuthalEquidistant } from "@mark1russell7/geo/projection";
+
+const center = { lat: 38.5, lon: -98 };
+const plane = azimuthalEquidistant(center);
+// The points of a survey, with a height in metres.
+const survey = [
+  { point: { lat: 38.5, lon: -98 }, height: 400 },
+  { point: { lat: 38.501, lon: -98 }, height: 412 },
+  { point: { lat: 38.5, lon: -97.999 }, height: 400 },
+];
+const fit = planeFit(survey.map((s) => ({ ...plane.toPlane(s.point), z: s.height })));
+if (fit !== null) {
+  slopeAspect(fit); // the slope, and the aspect 180 for a ground that rises to the north
+  const declination = sunPosition(Date.parse("2026-12-21T12:00:00Z")).declinationDeg;
+  beamRatio(fit, sunPath(center.lat, declination)); // more than 1: the plane faces the sun of December
+}
+```
 
 ## The rules
 
@@ -512,6 +547,16 @@ An edge is a straight line in longitude and latitude, as for the polygon tests. 
 - For `viewshed`, a target is `visible` when one or more eyes see it. Else it is `unknown` when one or more lines are `unknown`, and else `hidden`.
 - The `share` of `viewshed` is the visible count divided by the count of the targets. An `unknown` target is not visible.
 
+### The terrain
+
+- The functions of the terrain use a flat Earth. The curve of the Earth lowers a point at 5 km by approximately 2 m. Thus use them for areas and rays of some kilometres or less.
+- `planeFit` gives `null` for fewer than 3 points, or for points on one line. It centers the points first, so the origin of the plane has no effect.
+- The aspect of a plane that rises to the north is 180: the plane faces south. A slope of 0 has the aspect `null`. The option `flatPercent` gives a larger flat slope.
+- The beam ratio has no shade, no diffuse light and no loss in the air: it is the model of a clear sky. A sun behind the plane gives 0.
+- The weight of each step of `horizonShade` is the sine of the altitude: the direct sun on a horizontal plane. A step at or below the horizon is blocked.
+- The option `base` of `horizonShade` is a second horizon, for example of the ground only. A step at or below it does not count.
+- A horizon is one angle for each ray, at equal steps round the full circle from the north. A point of a ray with no height does not count.
+
 ### Exact results
 
 The orientation and segment tests are exact. A test across the antimeridian also moves the point or a polygon by a multiple of 360 degrees.
@@ -605,6 +650,7 @@ Each `GeoError` has a `code` and a `path`. The path shows the position of the fa
 | `route` | A route has no edges, an index that is not an edge of the graph, or two edges that do not join. |
 | `date` | A date is not a date `YYYY-MM-DD`. |
 | `altitude` | The altitude of the sun is not a finite number from -90 to 90. |
+| `horizon` | A horizon has no angle, or a point of a ray has a distance that is not more than 0. |
 | `projection` | A projection definition is not correct, for example a scale factor that is not more than 0. Or a point has no finite point on the plane. |
 
 ## The differences from @procedures/geo

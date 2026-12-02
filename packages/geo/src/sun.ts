@@ -167,3 +167,72 @@ export function sunDay(point: LatLon, date: string, options: SunDayOptions = {})
   const set = event(1);
   return { kind: "rise-set", rise, noon, set, daylightHours: (set - rise) / HOUR_MS };
 }
+
+/** The default step of `sunPath`, in minutes of the solar time. */
+export const DEFAULT_SUN_STEP_MINUTES = 10;
+
+/** The smallest step of `sunPath`, in minutes. It limits a path to 144,001 steps. */
+export const MIN_SUN_STEP_MINUTES = 0.01;
+
+/** The place of the sun at one step of `sunPath`. */
+export interface SunStep {
+  /** The solar time of the step, in minutes from the solar noon. A step before the noon has a value less than 0. */
+  readonly minutes: number;
+  /** The altitude of the center of the sun above the horizon, in degrees, with no refraction. It is more than 0. */
+  readonly altitudeDeg: number;
+  /** The azimuth of the sun, in degrees from 0 to less than 360, from the north in the clockwise direction. */
+  readonly azimuthDeg: number;
+}
+
+/** The options of `sunPath`. */
+export interface SunPathOptions {
+  /** The step between two times, in minutes from `MIN_SUN_STEP_MINUTES` to 720. The default is `DEFAULT_SUN_STEP_MINUTES`. */
+  readonly stepMinutes?: number | undefined;
+}
+
+/**
+ * This function gives the place of the sun at each step of the solar time on a day, when the sun is above the horizon.
+ *
+ * The steps go from the solar noon in the two directions, so the solar noon is always a step. The function keeps the
+ * declination for the full day. The formulas are the spherical triangle of the latitude, the declination and the hour
+ * angle, at 15 degrees for each hour. The altitude is geometric: the function adds no refraction. A sun at the zenith
+ * has the azimuth 0.
+ *
+ * Use `sunPosition` for the declination of a date, for example at its noon.
+ *
+ * @param latitudeDeg - The latitude of the point, from -90 to 90
+ * @param declinationDeg - The declination of the sun, from -90 to 90
+ * @param options - The step between two times
+ * @throws GeoError - The code is `not-finite` for a number that is not finite. The code is `latitude-range` for a
+ *   latitude or a declination that is not from -90 to 90. The code is `step` for a step out of its range.
+ */
+export function sunPath(latitudeDeg: number, declinationDeg: number, options: SunPathOptions = {}): SunStep[] {
+  const stepMinutes = options.stepMinutes ?? DEFAULT_SUN_STEP_MINUTES;
+  for (const [value, name] of [
+    [latitudeDeg, "latitude"],
+    [declinationDeg, "declination"],
+    [stepMinutes, "step"],
+  ] as const) {
+    if (!Number.isFinite(value)) throw new GeoError("not-finite", `The ${name} ${value} is not a finite number`);
+  }
+  if (Math.abs(latitudeDeg) > 90) throw new GeoError("latitude-range", `The latitude ${latitudeDeg} is not from -90 to 90`);
+  if (Math.abs(declinationDeg) > 90) throw new GeoError("latitude-range", `The declination ${declinationDeg} is not from -90 to 90`);
+  if (!(stepMinutes >= MIN_SUN_STEP_MINUTES && stepMinutes <= 720))
+    throw new GeoError("step", `The step ${stepMinutes} is not from ${MIN_SUN_STEP_MINUTES} to 720 minutes`);
+  const phi = latitudeDeg * RAD;
+  const delta = declinationDeg * RAD;
+  const count = Math.floor(720 / stepMinutes + 1e-9);
+  const steps: SunStep[] = [];
+  for (let k = -count; k <= count; k++) {
+    const minutes = k * stepMinutes;
+    const h = (minutes / 4) * RAD;
+    const up = Math.sin(phi) * Math.sin(delta) + Math.cos(phi) * Math.cos(delta) * Math.cos(h);
+    if (up <= 0) continue;
+    const east = -Math.cos(delta) * Math.sin(h);
+    const north = Math.sin(delta) * Math.cos(phi) - Math.cos(delta) * Math.cos(h) * Math.sin(phi);
+    // A tiny negative angle plus 360 can round to 360, and `+ 0` changes -0 to 0.
+    const azimuth = turn(Math.atan2(east, north) / RAD);
+    steps.push({ minutes, altitudeDeg: Math.asin(Math.min(1, up)) / RAD, azimuthDeg: azimuth >= 360 ? 0 : azimuth + 0 });
+  }
+  return steps;
+}
