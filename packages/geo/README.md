@@ -257,6 +257,23 @@ admin1OfIso3166("US-KS")[0]?.geonameId;    // "4273857"
 - The divisions, their ids and their names come from [GeoNames](https://www.geonames.org/), with the license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The ISO 3166-2 codes come from [Wikidata](https://www.wikidata.org/), with the license CC0. A copy of the data must give the attribution of GeoNames.
 - The script `scripts/admin1.ts` writes the data from the two files. Its header gives the links and the query.
 
+### States of the United States
+
+| Name | What it does |
+| --- | --- |
+| `US_STATES`, `usState(code)` | The 50 states, the district and the 6 territories, each with its FIPS code, its postal code and its name. `usState` finds a record by either code. |
+| `usStateBox(code)` | The box of a state: its extreme points and a margin of `US_STATE_BOX_MARGIN_KM` (10 km). The box of Alaska crosses the antimeridian. |
+| `usStatesNear(point, km)` | The states whose box is at `km` or less from a point. A state that contains the point is always in the result. |
+
+```ts
+import { usStatesNear } from "@mark1russell7/geo";
+
+usStatesNear({ lat: 39.1, lon: -94.58 }, 5).map((state) => state.usps); // ["KS", "MO"]
+```
+
+- A box is larger than its state. Thus `usStatesNear` can give a state that is farther than `km`. Use the outlines of these states for the exact answer.
+- The extreme points come from the U.S. Geological Survey and the Census Bureau, as the Wikipedia list of the extreme points of the states gives them.
+
 ### FIPS 10-4 country codes
 
 The entry `@mark1russell7/geo/fips` has the FIPS 10-4 country codes, each with its ISO 3166-1 code. GDELT and other data sets of the United States name a country by its FIPS 10-4 code. The two systems differ: `AU` is Austria in FIPS 10-4 and Australia in ISO 3166-1.

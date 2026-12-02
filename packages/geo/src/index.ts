@@ -210,3 +210,4 @@ export {
   type Polygon,
 } from "./geojson.ts";
 export { US_STATES, usState, type UsState, type UsStateKind } from "./us-states.ts";
+export { US_STATE_BOX_MARGIN_KM, usStateBox, usStatesNear } from "./us-state-boxes.ts";
