@@ -99,6 +99,7 @@ TURN_DEGREES: dist/index.d.ts#TURN_DEGREES
 type TravelMode: dist/index.d.ts#TravelMode
 type TurnDegrees: dist/index.d.ts#TurnDegrees
 US_STATES: dist/index.d.ts#US_STATES
+US_STATE_BOX_MARGIN_KM: dist/index.d.ts#US_STATE_BOX_MARGIN_KM
 type UnitVector: dist/index.d.ts#UnitVector
 type UsState: dist/index.d.ts#UsState
 type UsStateKind: dist/index.d.ts#UsStateKind
@@ -186,6 +187,8 @@ toGeoJsonBBox: dist/index.d.ts#toGeoJsonBBox
 toPosition: dist/point.chunk.d.ts#toPosition
 toUnitVector: dist/index.d.ts#toUnitVector
 usState: dist/index.d.ts#usState
+usStateBox: dist/index.d.ts#usStateBox
+usStatesNear: dist/index.d.ts#usStatesNear
 viewshed: dist/index.d.ts#viewshed
 wayAccess: dist/index.d.ts#wayAccess
 
@@ -773,6 +776,9 @@ interface TurnDegrees {
 ### dist/index.d.ts#US_STATES
 export declare const US_STATES: readonly UsState[];
 
+### dist/index.d.ts#US_STATE_BOX_MARGIN_KM
+export declare const US_STATE_BOX_MARGIN_KM = 10;
+
 ### dist/index.d.ts#UnitVector
 interface UnitVector {
   readonly x: number;
@@ -1022,6 +1028,12 @@ export declare function toUnitVector(point: LatLon): UnitVector;
 
 ### dist/index.d.ts#usState
 export declare function usState(code: string): UsState | undefined;
+
+### dist/index.d.ts#usStateBox
+export declare function usStateBox(code: string): BBox | undefined;
+
+### dist/index.d.ts#usStatesNear
+export declare function usStatesNear(point: LatLon, km: number): readonly UsState[];
 
 ### dist/index.d.ts#viewshed
 export declare function viewshed(grid: ValueGrid, eyes: readonly LatLon[], targets: readonly LatLon[], options?: SightOptions): Viewshed;
