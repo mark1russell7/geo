@@ -232,7 +232,7 @@ importers:
         version: link:../geo
       '@mark1russell7/rigor-bench':
         specifier: ^0.3.1
-        version: 0.3.31(esbuild@0.28.2)
+        version: 0.3.32(esbuild@0.28.2)
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
         version: 0.2.10
@@ -272,7 +272,7 @@ importers:
         version: 0.12.5
       '@mark1russell7/optional':
         specifier: ^1.2.0
-        version: 1.6.0
+        version: 1.7.0
       '@mark1russell7/predicates':
         specifier: ^0.1.5
         version: 0.1.6
@@ -282,7 +282,7 @@ importers:
         version: 2.1.5
       '@mark1russell7/rigor-testkit':
         specifier: ^0.2.0
-        version: 0.2.13(fast-check@4.11.0)(vitest@5.1.2)
+        version: 0.2.14(fast-check@4.11.0)(vitest@5.1.2)
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.11
@@ -668,8 +668,8 @@ packages:
     resolution: {integrity: sha512-XgpfdqmygGWfwSUi2d0gDm6E23TbgijEBd6Uxg3odPfROopLv4nq7Y/qGSVboUVLXsl8egdvjsmkdbYSaVFbUg==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/optional@1.6.0':
-    resolution: {integrity: sha512-IODICW4PK5rOYNA0WOOhHEWsjauGbEk95zBcq8jJdidoCmzQbORTvOXF2P8YiRW0gaQf2LndeBm5k2lrWc9zKg==}
+  '@mark1russell7/optional@1.7.0':
+    resolution: {integrity: sha512-HA4K5DP6Tbdgkz5yNl4aYnLSE5HwLwS1W5u9KV9vo6mzNF570pSs5jf/BaVq4uUl9aPcnzCjB4WKXjJgAjPuGQ==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/predicates@0.1.6':
@@ -689,8 +689,8 @@ packages:
     resolution: {integrity: sha512-S28nfQFfRax40wbV9UTw711ZwnVB3rCW/SPpAuJtyKBh/zFbQx69+qnAeLF7u2B9GccaY75nIMZtN8mvgSRA1Q==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-bench@0.3.31':
-    resolution: {integrity: sha512-X5aRAEMS5g7BU0sZexFWLULVIjxzKterJ+yVl4GqlCflM2ALBFQ1V9l2AwvteTxMjDhZVyGxj+5RtIJUNfw/gQ==}
+  '@mark1russell7/rigor-bench@0.3.32':
+    resolution: {integrity: sha512-PDFC+6XM0Ce05qVZGQOiITYCwKHEzVFkxR7jmUlsDv1BDRkLOqn9dmntHxVzhSx2GBFRK2rNZ3dMDuhzS7+5/A==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -707,8 +707,8 @@ packages:
     resolution: {integrity: sha512-+vYZpQa1XHYNwFiARzumnBSiXDoO6QXkGyyksg773x+HBIiAbODHmNaylF7XehFfxpayx4/2s6k6TWIn1DkgjA==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-testkit@0.2.13':
-    resolution: {integrity: sha512-42S405eLunmVXC6NAbTOexmjzDcUr8Xfr0MrqXzmpxWBL9VEFgKRWzDXzpNyoWMCf8SPKlizFJ9dYw80EUqVwg==}
+  '@mark1russell7/rigor-testkit@0.2.14':
+    resolution: {integrity: sha512-/nODUdlKtpj8eCvv4p+gA2hnrKA0J3Xbh8aiGQ8PJc4i2LXDGWQL/2vrqUMsGg0UgEdYxcYl+c8kzvHN3SiARg==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -769,6 +769,10 @@ packages:
 
   '@mark1russell7/text@0.0.35':
     resolution: {integrity: sha512-x6vrJCnxFwesvCGyQGyx0V4Wqcv+fJwSPx9578vIBb+BZo6JDJo5zl5vzWWC0O92lWN166DMHG8d5MCQS8x9mw==}
+    engines: {node: '>=22.12'}
+
+  '@mark1russell7/text@0.0.36':
+    resolution: {integrity: sha512-sbIsh2yR80momNH4/fxqo2aY/RuhpanAdxKhSffEABAmtEyM55dJH/CHanL/up/kMFWiZFa+zEZg6zY+DBiI+Q==}
     engines: {node: '>=22.12'}
 
   '@oxc-project/types@0.160.0':
@@ -2079,7 +2083,7 @@ snapshots:
   '@mark1russell7/collections@0.12.5':
     dependencies:
       '@mark1russell7/algebra': 0.9.12
-      '@mark1russell7/optional': 1.6.0
+      '@mark1russell7/optional': 1.7.0
       '@mark1russell7/rigor-statistics': 0.2.43
     transitivePeerDependencies:
       - zod
@@ -2096,15 +2100,15 @@ snapshots:
 
   '@mark1russell7/geo@0.3.1':
     dependencies:
-      '@mark1russell7/optional': 1.6.0
+      '@mark1russell7/optional': 1.7.0
       '@mark1russell7/predicates': 0.1.6
 
   '@mark1russell7/geo@0.4.4':
     dependencies:
-      '@mark1russell7/optional': 1.6.0
+      '@mark1russell7/optional': 1.7.0
       '@mark1russell7/predicates': 0.1.6
 
-  '@mark1russell7/optional@1.6.0': {}
+  '@mark1russell7/optional@1.7.0': {}
 
   '@mark1russell7/predicates@0.1.6': {}
 
@@ -2114,11 +2118,11 @@ snapshots:
 
   '@mark1russell7/rational@0.1.3': {}
 
-  '@mark1russell7/rigor-bench@0.3.31(esbuild@0.28.2)':
+  '@mark1russell7/rigor-bench@0.3.32(esbuild@0.28.2)':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
       '@mark1russell7/rigor-statistics': 0.2.43
-      '@mark1russell7/text': 0.0.35
+      '@mark1russell7/text': 0.0.36
     optionalDependencies:
       esbuild: 0.28.2
 
@@ -2128,7 +2132,7 @@ snapshots:
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
 
-  '@mark1russell7/rigor-testkit@0.2.13(fast-check@4.11.0)(vitest@5.1.2)':
+  '@mark1russell7/rigor-testkit@0.2.14(fast-check@4.11.0)(vitest@5.1.2)':
     dependencies:
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/rigor-generators': 0.2.10
@@ -2139,7 +2143,7 @@ snapshots:
   '@mark1russell7/site-pages@0.9.3':
     dependencies:
       '@mark1russell7/files': 0.0.13
-      '@mark1russell7/optional': 1.6.0
+      '@mark1russell7/optional': 1.7.0
       '@mark1russell7/rigor-statistics': 0.2.43
       '@mark1russell7/text': 0.0.35
 
@@ -2153,6 +2157,8 @@ snapshots:
       '@clack/prompts': 1.9.0
 
   '@mark1russell7/text@0.0.35': {}
+
+  '@mark1russell7/text@0.0.36': {}
 
   '@oxc-project/types@0.160.0': {}
 
