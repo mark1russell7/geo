@@ -238,7 +238,7 @@ importers:
         version: 0.2.10
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.4
-        version: 0.2.43
+        version: 0.2.44
       geo-base:
         specifier: npm:@mark1russell7/geo@0.3.1
         version: '@mark1russell7/geo@0.3.1'
@@ -703,8 +703,8 @@ packages:
     resolution: {integrity: sha512-/exYn3Jxc2+8QyE9e6/ZC4NJt29gnFI/dgg8hrPQ32eleHoye4eDsWNIWEYXPCUisyZC08jhG8uT/s0QMbNrJQ==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-statistics@0.2.43':
-    resolution: {integrity: sha512-+vYZpQa1XHYNwFiARzumnBSiXDoO6QXkGyyksg773x+HBIiAbODHmNaylF7XehFfxpayx4/2s6k6TWIn1DkgjA==}
+  '@mark1russell7/rigor-statistics@0.2.44':
+    resolution: {integrity: sha512-Vhc8rT8yuGbN+AniJjh0xF3BB3IwWqtfcOhZLYBuFyAgD+MfzImRHDvnH3jTn1qUEXcLYyv92TULjqQCSNSN+Q==}
     engines: {node: '>=22'}
 
   '@mark1russell7/rigor-testkit@0.2.14':
@@ -1259,6 +1259,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -2063,7 +2064,7 @@ snapshots:
   '@mark1russell7/algebra@0.9.12':
     dependencies:
       '@mark1russell7/quantity': 0.5.2
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
 
   '@mark1russell7/api-report@0.5.37':
     dependencies:
@@ -2080,7 +2081,7 @@ snapshots:
     dependencies:
       '@mark1russell7/algebra': 0.9.12
       '@mark1russell7/optional': 1.7.0
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
     transitivePeerDependencies:
       - zod
 
@@ -2117,14 +2118,14 @@ snapshots:
   '@mark1russell7/rigor-bench@0.3.33(esbuild@0.28.2)':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
       '@mark1russell7/text': 0.0.37
     optionalDependencies:
       esbuild: 0.28.2
 
   '@mark1russell7/rigor-generators@0.2.10': {}
 
-  '@mark1russell7/rigor-statistics@0.2.43':
+  '@mark1russell7/rigor-statistics@0.2.44':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
 
@@ -2140,7 +2141,7 @@ snapshots:
     dependencies:
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/optional': 1.7.0
-      '@mark1russell7/rigor-statistics': 0.2.43
+      '@mark1russell7/rigor-statistics': 0.2.44
       '@mark1russell7/text': 0.0.37
 
   '@mark1russell7/ste-lint@0.12.0':
