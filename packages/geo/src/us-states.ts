@@ -91,6 +91,7 @@ const BY_CODE: ReadonlyMap<string, UsState> = new Map(US_STATES.flatMap((state) 
 /**
  * This function finds a state, the district or a territory by its FIPS code (`"06"`) or its postal code (`"CA"` or `"ca"`).
  *
+ * @param code - The FIPS code or the postal code.
  * @returns The record, or `undefined` when no record has the code. A FIPS code has two digits: `"6"` gives `undefined`.
  */
 export function usState(code: string): UsState | undefined {

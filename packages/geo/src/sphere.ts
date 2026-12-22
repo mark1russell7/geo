@@ -34,6 +34,8 @@ export function checkRadius(value: number): void {
  * This function gives the angle between two points at the center of the sphere, in radians from 0 to pi. It uses the
  * haversine formula. The result is the same when the two points change places.
  *
+ * @param a - The first point.
+ * @param b - The second point.
  * @throws GeoError - The code is `not-finite` or `latitude-range`.
  */
 export function centralAngleRadians(a: LatLon, b: LatLon): number {
@@ -50,6 +52,8 @@ export function centralAngleRadians(a: LatLon, b: LatLon): number {
  * This function gives the great-circle distance between two points in kilometres. The model is a sphere. On the
  * ellipsoid of WGS84, the true distance can be different by up to approximately 0.6 %.
  *
+ * @param a - The first point.
+ * @param b - The second point.
  * @param radiusKm - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_KM`.
  * @throws GeoError - The code is `not-finite`, `latitude-range` or `radius`.
  */
@@ -61,6 +65,8 @@ export function distanceKm(a: LatLon, b: LatLon, radiusKm: number = EARTH_MEAN_R
 /**
  * This function gives the great-circle distance between two points in metres. The model is a sphere.
  *
+ * @param a - The first point.
+ * @param b - The second point.
  * @param radiusMeters - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_METERS`.
  * @throws GeoError - The code is `not-finite`, `latitude-range` or `radius`.
  */
@@ -78,6 +84,8 @@ export function distanceMeters(a: LatLon, b: LatLon, radiusMeters: number = EART
  * - At a pole, each direction is south or north. Then the bearing is measured from the meridian of `from.lon`, as
  *   the limit of the bearing along that meridian. `destinationKm` uses the same rule.
  *
+ * @param from - The start point.
+ * @param to - The end point.
  * @throws GeoError - The code is `not-finite` or `latitude-range`.
  */
 export function initialBearing(from: LatLon, to: LatLon): number {
@@ -131,6 +139,7 @@ export function destinationByAngle(from: LatLon, bearingDegrees: number, angle: 
  * This function gives the point at a distance from a start point, along the great circle with an initial bearing. The
  * longitude of the result is normalized. A negative distance goes in the opposite direction.
  *
+ * @param from - The start point.
  * @param bearingDegrees - The initial bearing in degrees clockwise from north.
  * @param distance - The distance in kilometres.
  * @param radiusKm - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_KM`.
@@ -150,6 +159,7 @@ export function destinationKm(
  * This function gives the point at a distance in metres from a start point, along the great circle with an initial
  * bearing. The longitude of the result is normalized.
  *
+ * @param from - The start point.
  * @param bearingDegrees - The initial bearing in degrees clockwise from north.
  * @param distance - The distance in metres.
  * @param radiusMeters - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_METERS`.
@@ -172,8 +182,11 @@ export function destinationMeters(
  * latitude 0 and longitude 90 east. `z` points to the north pole.
  */
 export interface UnitVector {
+  /** The part toward the point with latitude 0 and longitude 0. */
   readonly x: number;
+  /** The part toward the point with latitude 0 and longitude 90. */
   readonly y: number;
+  /** The part toward the north pole. */
   readonly z: number;
 }
 
@@ -183,6 +196,7 @@ export interface UnitVector {
  *
  * All the longitudes of a pole give one vector: `z` is 1 or -1, and `x` and `y` are 0.
  *
+ * @param point - The point.
  * @throws GeoError - The code is `not-finite` or `latitude-range`.
  */
 export function toUnitVector(point: LatLon): UnitVector {
@@ -200,6 +214,7 @@ export function toUnitVector(point: LatLon): UnitVector {
  *
  * For a vector along the axis of the poles, the longitude of the result is 0.
  *
+ * @param vector - The vector from the center of the sphere.
  * @throws GeoError - The code is `not-finite`, or `vector` for a vector with the length 0.
  */
 export function fromUnitVector(vector: UnitVector): LatLon {
@@ -226,6 +241,8 @@ export function fromUnitVector(vector: UnitVector): LatLon {
  * - Two opposite points have many great circles between them. Then the function uses the great circle of
  *   `initialBearing`.
  *
+ * @param from - The start point.
+ * @param to - The end point.
  * @param part - The part of the way, as a number. Each finite value is correct.
  * @throws GeoError - The code is `not-finite` or `latitude-range`.
  */

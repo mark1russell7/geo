@@ -547,6 +547,8 @@ export function scale(angle: number, radius: number): number {
  * - The distance is 0 only when the point is on the geometry.
  * - The distance to a geometry with no position is `Infinity`.
  *
+ * @param point - The point.
+ * @param geometry - The GeoJSON geometry.
  * @param radiusKm - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_KM`.
  * @throws GeoError - The codes of `locatePoint` and of `parseGeometry`, and `radius`.
  */
@@ -559,6 +561,8 @@ export function distanceToGeometryKm(point: LatLon, geometry: Geometry, radiusKm
  * This function gives the great-circle distance in metres from a point to the nearest point of a GeoJSON geometry. It
  * uses the rules of `distanceToGeometryKm`.
  *
+ * @param point - The point.
+ * @param geometry - The GeoJSON geometry.
  * @param radiusMeters - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_METERS`.
  * @throws GeoError - As `distanceToGeometryKm`.
  */
@@ -587,6 +591,8 @@ export function distanceToGeometryMeters(
  * The time is in proportion to the product of the numbers of positions in the worst case. For large geometries, an
  * index of the edges is the next step.
  *
+ * @param a - The first geometry.
+ * @param b - The second geometry.
  * @param radiusKm - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_KM`.
  * @throws GeoError - As `distanceToGeometryKm`. The path of an error starts with `a` or `b`, for the geometry of the
  *   error.
@@ -600,6 +606,8 @@ export function distanceBetweenGeometriesKm(a: Geometry, b: Geometry, radiusKm: 
  * This function gives the great-circle distance in metres between the nearest points of two GeoJSON geometries. It
  * uses the rules of `distanceBetweenGeometriesKm`.
  *
+ * @param a - The first geometry.
+ * @param b - The second geometry.
  * @param radiusMeters - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_METERS`.
  * @throws GeoError - As `distanceBetweenGeometriesKm`.
  */

@@ -107,6 +107,7 @@ function densifyGeometry(geometry: Geometry, maxStep: number, path: string, dept
  * - A new position has an altitude only when the two ends of its edge have one.
  * - The copy keeps the other members of the object.
  *
+ * @param geometry - The geometry to copy.
  * @param maxStep - The largest step in degrees, more than 0.
  * @throws GeoError - The code is `step`, `not-finite`, `position`, `latitude-range`, `geojson-type` or `too-deep`.
  */

@@ -23,6 +23,7 @@ export type Position = readonly [lon: number, lat: number, ...rest: number[]];
  * becomes 0. The result has no rounding: it is the longitude plus a multiple of 360. So the function does not change a
  * longitude that is already in the range, other than -0.
  *
+ * @param lon - The longitude in degrees. Each finite value is correct.
  * @throws GeoError - The code is `not-finite` for `NaN` or an infinite value.
  */
 export function normalizeLon(lon: number): number {
@@ -89,7 +90,11 @@ export function parseLatLon(value: unknown): Result<LatLon, GeoError> {
   }
 }
 
-/** This function gives the GeoJSON position `[lon, lat]` of a point. */
+/**
+ * This function gives the GeoJSON position `[lon, lat]` of a point.
+ *
+ * @param point - The point.
+ */
 export function toPosition(point: LatLon): Position {
   return [point.lon, point.lat];
 }
@@ -98,6 +103,7 @@ export function toPosition(point: LatLon): Position {
  * This function gives the point of a GeoJSON position. It ignores the altitude. The longitude of the result is
  * normalized.
  *
+ * @param position - The position `[lon, lat]`, or `[lon, lat, altitude]`.
  * @throws GeoError - The code is `position`, `not-finite` or `latitude-range`.
  */
 export function fromPosition(position: readonly number[]): LatLon {
