@@ -6,8 +6,8 @@
  *   budget and a growth.
  * - The suite `locate` (roadmap item R10) times the location of each place of a case of `shapes.ts`. The head uses
  *   `pointLocator`, and the base uses `locatePoint`. Its speed gate holds a budget and a growth.
- * - The suite `buffer` (roadmap item R16) times `bufferKm` on the cases of `buffers.ts`. At this time, its report only
- *   reads the claims.
+ * - The suite `buffer` (roadmap item R16) times `bufferKm` on the cases of `buffers.ts`. Its speed gate holds a budget and
+ *   a growth.
  *
  * In each suite, a case with a different result in `head` and `base`, or with no result, fails the run.
  *
@@ -113,15 +113,26 @@ export const LOCATE: Suite = {
 };
 
 /**
- * The suite of R16. Its base is geo 0.4.4, the last version before the faster buffer. It has no budget at this time:
- * the limits of its gate come from 5 CI runs, as in the other suites. The growth reads the 3 tolerances of one coast.
- * A cost in proportion to the count of the cells gives 10.
+ * The suite of R16. Its base is geo 0.4.4, the last version before the faster buffer. The limits are the worst high ends
+ * of 13 CI runs on the same code plus their spread. The runs are from 2026-12-13 to 2026-12-21, on 4 models of CPU: the
+ * medians of the budget case are from 465 ms to 921 ms.
+ *
+ * - The budget: the worst high end is 964.8 ms, from an AMD EPYC 7763. Its spread over the 6 runs of that model is
+ *   113.7 ms. The sum is 1078.5 ms, rounded up to 1080 ms. The same case takes 1034 ms in geo 0.4.4 on an Intel Xeon 6975P.
+ * - The difference of the two arms of `head`: the worst is 12.1 ms, and the spread of the 13 runs is 11.5 ms. The sum is
+ *   rounded up to 24 ms.
+ * - The growth: the worst high end of a step is 7.66, and the worst median is 5.72. A cost in proportion to the count of
+ *   the cells gives 10, so the limit stays 10.
+ *
+ * The time of one case changes with the CPU model. The ratio of `head` to `base` does not change: it is from 0.35 to
+ * 0.62 on each model. The budget is a limit for the slowest model of the runners.
  */
 export const BUFFER: Suite = {
   id: "buffer",
   title: "The bench of bufferKm (R16)",
   base: { module: "geo-buffer-base", version: "0.4.4" },
   cases: BUFFER_CASES.map((spec) => spec.id),
+  budget: { case: "coast-1e3-t0.3", limitMs: 1080, maxDifferenceMs: 24 },
   growth: {
     sizeOf: (id) => {
       const spec = BUFFER_CASES.find((entry) => entry.id === id);
@@ -130,7 +141,7 @@ export const BUFFER: Suite = {
     maxGrowth: 10,
     describe: "one coast over 3 tolerances, as the length of the boundary over the tolerance",
   },
-  enforced: false,
+  enforced: true,
   profileCase: "coast-1e3-t0.3",
 };
 
