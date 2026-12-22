@@ -323,7 +323,7 @@ export declare function countryOfFips(code: string): FipsCountry | undefined;
 export declare function fipsOfCountry(code: string): readonly FipsCountry[];
 
 ### dist/geojson.chunk.d.ts#Feature
-interface Feature<G extends Geometry | null = Geometry | null, P extends GeoJsonProperties = GeoJsonProperties> extends GeoJsonObject {
+export interface Feature<G extends Geometry | null = Geometry | null, P extends GeoJsonProperties = GeoJsonProperties> extends GeoJsonObject {
   readonly type: "Feature";
   readonly geometry: G;
   readonly properties: P;
@@ -331,80 +331,80 @@ interface Feature<G extends Geometry | null = Geometry | null, P extends GeoJson
 }
 
 ### dist/geojson.chunk.d.ts#FeatureCollection
-interface FeatureCollection<F extends Feature = Feature> extends GeoJsonObject {
+export interface FeatureCollection<F extends Feature = Feature> extends GeoJsonObject {
   readonly type: "FeatureCollection";
   readonly features: readonly F[];
 }
 
 ### dist/geojson.chunk.d.ts#GeoJson
-type GeoJson = Geometry | Feature | FeatureCollection;
+export type GeoJson = Geometry | Feature | FeatureCollection;
 
 ### dist/geojson.chunk.d.ts#GeoJsonBBox
-type GeoJsonBBox = readonly [west: number, south: number, east: number, north: number] | readonly [west: number, south: number, low: number, east: number, north: number, high: number];
+export type GeoJsonBBox = readonly [west: number, south: number, east: number, north: number] | readonly [west: number, south: number, low: number, east: number, north: number, high: number];
 
 ### dist/geojson.chunk.d.ts#GeoJsonObject
-interface GeoJsonObject {
+export interface GeoJsonObject {
   readonly bbox?: GeoJsonBBox;
 }
 
 ### dist/geojson.chunk.d.ts#GeoJsonProperties
-type GeoJsonProperties = {
+export type GeoJsonProperties = {
   readonly [name: string]: unknown;
 } | null;
 
 ### dist/geojson.chunk.d.ts#Geometry
-type Geometry = Point | MultiPoint | LineString | MultiLineString | Polygon | MultiPolygon | GeometryCollection;
+export type Geometry = Point | MultiPoint | LineString | MultiLineString | Polygon | MultiPolygon | GeometryCollection;
 
 ### dist/geojson.chunk.d.ts#GeometryCollection
-interface GeometryCollection extends GeoJsonObject {
+export interface GeometryCollection extends GeoJsonObject {
   readonly type: "GeometryCollection";
   readonly geometries: readonly Geometry[];
 }
 
 ### dist/geojson.chunk.d.ts#LineString
-interface LineString extends GeoJsonObject {
+export interface LineString extends GeoJsonObject {
   readonly type: "LineString";
   readonly coordinates: readonly Position[];
 }
 
 ### dist/geojson.chunk.d.ts#MAX_GEOJSON_DEPTH
-declare const MAX_GEOJSON_DEPTH = 32;
+export declare const MAX_GEOJSON_DEPTH = 32;
 
 ### dist/geojson.chunk.d.ts#MultiLineString
-interface MultiLineString extends GeoJsonObject {
+export interface MultiLineString extends GeoJsonObject {
   readonly type: "MultiLineString";
   readonly coordinates: readonly (readonly Position[])[];
 }
 
 ### dist/geojson.chunk.d.ts#MultiPoint
-interface MultiPoint extends GeoJsonObject {
+export interface MultiPoint extends GeoJsonObject {
   readonly type: "MultiPoint";
   readonly coordinates: readonly Position[];
 }
 
 ### dist/geojson.chunk.d.ts#MultiPolygon
-interface MultiPolygon extends GeoJsonObject {
+export interface MultiPolygon extends GeoJsonObject {
   readonly type: "MultiPolygon";
   readonly coordinates: readonly (readonly (readonly Position[])[])[];
 }
 
 ### dist/geojson.chunk.d.ts#Point
-interface Point extends GeoJsonObject {
+export interface Point extends GeoJsonObject {
   readonly type: "Point";
   readonly coordinates: Position;
 }
 
 ### dist/geojson.chunk.d.ts#Polygon
-interface Polygon extends GeoJsonObject {
+export interface Polygon extends GeoJsonObject {
   readonly type: "Polygon";
   readonly coordinates: readonly (readonly Position[])[];
 }
 
 ### dist/geojson.chunk.d.ts#parseGeoJson
-declare function parseGeoJson(value: unknown): Result<GeoJson, GeoError>;
+export declare function parseGeoJson(value: unknown): Result<GeoJson, GeoError>;
 
 ### dist/geojson.chunk.d.ts#parseGeometry
-declare function parseGeometry(value: unknown): Result<Geometry, GeoError>;
+export declare function parseGeometry(value: unknown): Result<Geometry, GeoError>;
 
 ### dist/index.d.ts#BBox
 interface BBox {
@@ -1051,66 +1051,66 @@ export declare function viewshed(grid: ValueGrid, eyes: readonly LatLon[], targe
 export declare function wayAccess(tags: Readonly<Record<string, unknown>> | null | undefined, mode: TravelMode | "walk" | "drive"): WayAccess;
 
 ### dist/point.chunk.d.ts#GeoError
-declare class GeoError extends RangeError {
+export declare class GeoError extends RangeError {
   readonly code: GeoErrorCode;
   readonly path: string;
   constructor(code: GeoErrorCode, message: string, path?: string);
 }
 
 ### dist/point.chunk.d.ts#GeoErrorCode
-type GeoErrorCode = "not-finite" | "latitude-range" | "longitude-range" | "not-a-point" | "geojson-type" | "geojson-member" | "position" | "too-few-positions" | "ring-not-closed" | "too-deep" | "bbox" | "geohash-precision" | "geohash-length" | "geohash-character" | "too-many-cells" | "max-cells" | "radius" | "tolerance" | "vertices" | "vector" | "step" | "travel-mode" | "route" | "date" | "altitude" | "shapefile" | "horizon" | "projection";
+export type GeoErrorCode = "not-finite" | "latitude-range" | "longitude-range" | "not-a-point" | "geojson-type" | "geojson-member" | "position" | "too-few-positions" | "ring-not-closed" | "too-deep" | "bbox" | "geohash-precision" | "geohash-length" | "geohash-character" | "too-many-cells" | "max-cells" | "radius" | "tolerance" | "vertices" | "vector" | "step" | "travel-mode" | "route" | "date" | "altitude" | "shapefile" | "horizon" | "projection";
 
 ### dist/point.chunk.d.ts#LatLon
-interface LatLon {
+export interface LatLon {
   readonly lat: number;
   readonly lon: number;
 }
 
 ### dist/point.chunk.d.ts#Position
-type Position = readonly [lon: number, lat: number, ...rest: number[]];
+export type Position = readonly [lon: number, lat: number, ...rest: number[]];
 
 ### dist/point.chunk.d.ts#fromPosition
-declare function fromPosition(position: readonly number[]): LatLon;
+export declare function fromPosition(position: readonly number[]): LatLon;
 
 ### dist/point.chunk.d.ts#latLon
-declare function latLon(lat: number, lon: number): LatLon;
+export declare function latLon(lat: number, lon: number): LatLon;
 
 ### dist/point.chunk.d.ts#normalizeLon
-declare function normalizeLon(lon: number): number;
+export declare function normalizeLon(lon: number): number;
 
 ### dist/point.chunk.d.ts#parseLatLon
-declare function parseLatLon(value: unknown): Result<LatLon, GeoError>;
+export declare function parseLatLon(value: unknown): Result<LatLon, GeoError>;
 
 ### dist/point.chunk.d.ts#toPosition
-declare function toPosition(point: LatLon): Position;
+export declare function toPosition(point: LatLon): Position;
 
 ### dist/projection.chunk.d.ts#ConformalDefinition
-type ConformalDefinition = TransverseMercatorDefinition | LambertConformalConicDefinition;
+export type ConformalDefinition = TransverseMercatorDefinition | LambertConformalConicDefinition;
 
 ### dist/projection.chunk.d.ts#Ellipsoid
-interface Ellipsoid {
+export interface Ellipsoid {
   readonly equatorialRadiusMeters: number;
   readonly flattening: number;
 }
 
 ### dist/projection.chunk.d.ts#GRS80
-declare const GRS80: Ellipsoid;
+export declare const GRS80: Ellipsoid;
 
 ### dist/projection.chunk.d.ts#GeodesicDirect
-interface GeodesicDirect {
+export interface GeodesicDirect {
   readonly point: LatLon;
   readonly finalBearing: number;
 }
 
 ### dist/projection.chunk.d.ts#GeodesicInverse
-interface GeodesicInverse {
+export interface GeodesicInverse {
   readonly meters: number;
   readonly initialBearing: number;
   readonly finalBearing: number;
 }
 
 ### dist/projection.chunk.d.ts#LambertConformalConicDefinition
-interface LambertConformalConicDefinition {
+export interface LambertConformalConicDefinition {
   readonly kind: "lambert-conformal-conic";
   readonly standardParallel1: number;
   readonly standardParallel2: number;
@@ -1122,19 +1122,19 @@ interface LambertConformalConicDefinition {
 }
 
 ### dist/projection.chunk.d.ts#PLANE_UNIT_METERS
-declare const PLANE_UNIT_METERS: Readonly<Record<PlaneUnit, number>>;
+export declare const PLANE_UNIT_METERS: Readonly<Record<PlaneUnit, number>>;
 
 ### dist/projection.chunk.d.ts#PlanePoint
-interface PlanePoint {
+export interface PlanePoint {
   readonly x: number;
   readonly y: number;
 }
 
 ### dist/projection.chunk.d.ts#PlaneUnit
-type PlaneUnit = "meter" | "us-survey-foot" | "international-foot";
+export type PlaneUnit = "meter" | "us-survey-foot" | "international-foot";
 
 ### dist/projection.chunk.d.ts#Projection
-interface Projection {
+export interface Projection {
   readonly name: string;
   readonly toPlane: (point: LatLon) => PlanePoint;
   readonly fromPlane: (point: PlanePoint) => LatLon;
@@ -1142,16 +1142,16 @@ interface Projection {
 }
 
 ### dist/projection.chunk.d.ts#ProjectionScale
-interface ProjectionScale {
+export interface ProjectionScale {
   readonly max: number;
   readonly min: number;
 }
 
 ### dist/projection.chunk.d.ts#STATE_PLANE_ZONES
-declare const STATE_PLANE_ZONES: readonly StatePlaneZone[];
+export declare const STATE_PLANE_ZONES: readonly StatePlaneZone[];
 
 ### dist/projection.chunk.d.ts#StatePlaneZone
-interface StatePlaneZone {
+export interface StatePlaneZone {
   readonly fips: string;
   readonly name: string;
   readonly state: string;
@@ -1161,7 +1161,7 @@ interface StatePlaneZone {
 }
 
 ### dist/projection.chunk.d.ts#TransverseMercatorDefinition
-interface TransverseMercatorDefinition {
+export interface TransverseMercatorDefinition {
   readonly kind: "transverse-mercator";
   readonly latitudeOfOrigin: number;
   readonly centralMeridian: number;
@@ -1172,46 +1172,46 @@ interface TransverseMercatorDefinition {
 }
 
 ### dist/projection.chunk.d.ts#WEB_MERCATOR
-declare const WEB_MERCATOR: Projection;
+export declare const WEB_MERCATOR: Projection;
 
 ### dist/projection.chunk.d.ts#WEB_MERCATOR_MAX_LATITUDE
-declare const WEB_MERCATOR_MAX_LATITUDE: number;
+export declare const WEB_MERCATOR_MAX_LATITUDE: number;
 
 ### dist/projection.chunk.d.ts#WEB_MERCATOR_MAX_METERS
-declare const WEB_MERCATOR_MAX_METERS: number;
+export declare const WEB_MERCATOR_MAX_METERS: number;
 
 ### dist/projection.chunk.d.ts#WGS84
-declare const WGS84: Ellipsoid;
+export declare const WGS84: Ellipsoid;
 
 ### dist/projection.chunk.d.ts#azimuthalEquidistant
-declare function azimuthalEquidistant(center: LatLon, ellipsoid?: Ellipsoid): Projection;
+export declare function azimuthalEquidistant(center: LatLon, ellipsoid?: Ellipsoid): Projection;
 
 ### dist/projection.chunk.d.ts#conformalProjection
-declare function conformalProjection(definition: ConformalDefinition): Projection;
+export declare function conformalProjection(definition: ConformalDefinition): Projection;
 
 ### dist/projection.chunk.d.ts#fromStatePlane
-declare function fromStatePlane(zone: StatePlaneZone, point: PlanePoint, unit?: PlaneUnit): LatLon;
+export declare function fromStatePlane(zone: StatePlaneZone, point: PlanePoint, unit?: PlaneUnit): LatLon;
 
 ### dist/projection.chunk.d.ts#geodesicDirect
-declare function geodesicDirect(from: LatLon, bearingDegrees: number, meters: number, ellipsoid?: Ellipsoid): GeodesicDirect;
+export declare function geodesicDirect(from: LatLon, bearingDegrees: number, meters: number, ellipsoid?: Ellipsoid): GeodesicDirect;
 
 ### dist/projection.chunk.d.ts#geodesicInverse
-declare function geodesicInverse(from: LatLon, to: LatLon, ellipsoid?: Ellipsoid): GeodesicInverse;
+export declare function geodesicInverse(from: LatLon, to: LatLon, ellipsoid?: Ellipsoid): GeodesicInverse;
 
 ### dist/projection.chunk.d.ts#lambertConformalConic
-declare function lambertConformalConic(definition: LambertConformalConicDefinition): Projection;
+export declare function lambertConformalConic(definition: LambertConformalConicDefinition): Projection;
 
 ### dist/projection.chunk.d.ts#statePlaneProjection
-declare function statePlaneProjection(zone: StatePlaneZone): Projection;
+export declare function statePlaneProjection(zone: StatePlaneZone): Projection;
 
 ### dist/projection.chunk.d.ts#statePlaneZone
-declare function statePlaneZone(fips: string): StatePlaneZone | undefined;
+export declare function statePlaneZone(fips: string): StatePlaneZone | undefined;
 
 ### dist/projection.chunk.d.ts#toStatePlane
-declare function toStatePlane(zone: StatePlaneZone, point: LatLon, unit?: PlaneUnit): PlanePoint;
+export declare function toStatePlane(zone: StatePlaneZone, point: LatLon, unit?: PlaneUnit): PlanePoint;
 
 ### dist/projection.chunk.d.ts#transverseMercator
-declare function transverseMercator(definition: TransverseMercatorDefinition): Projection;
+export declare function transverseMercator(definition: TransverseMercatorDefinition): Projection;
 
 ### dist/shapefile.d.ts#DbfField
 export interface DbfField {
