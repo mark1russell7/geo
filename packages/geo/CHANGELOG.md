@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.32
+
+### Patch Changes
+
+- 292edb3: The declarations of the build mark each exported name with `export`, because the new version of the build tool prints them so. The API is the same.
+
 ## 0.5.31
 
 ### Patch Changes
