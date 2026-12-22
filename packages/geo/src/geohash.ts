@@ -25,10 +25,15 @@ export const DEFAULT_MAX_GEOHASH_CELLS = 10_000;
 
 /** The cell of a geohash: its edges in degrees, and its center. */
 export interface GeohashCell {
+  /** The south edge: a latitude in degrees, from -90 to 90. */
   readonly south: number;
+  /** The west edge: a longitude in degrees, from -180 to 180. */
   readonly west: number;
+  /** The north edge: a latitude in degrees, from -90 to 90. */
   readonly north: number;
+  /** The east edge: a longitude in degrees, from -180 to 180. */
   readonly east: number;
+  /** The middle of the cell. */
   readonly center: LatLon;
 }
 
@@ -36,16 +41,41 @@ export interface GeohashCell {
 export type GeohashDirection = "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw";
 
 /** The eight neighbors of a cell. A neighbor past a pole is `undefined`. */
-export type GeohashNeighbors = { readonly [direction in GeohashDirection]: string | undefined };
+export type GeohashNeighbors = {
+  /** The neighbor to the north. Past the north pole, it is `undefined`. */
+  readonly n: string | undefined;
+  /** The neighbor to the north-east. Past the north pole, it is `undefined`. */
+  readonly ne: string | undefined;
+  /** The neighbor to the east. */
+  readonly e: string | undefined;
+  /** The neighbor to the south-east. Past the south pole, it is `undefined`. */
+  readonly se: string | undefined;
+  /** The neighbor to the south. Past the south pole, it is `undefined`. */
+  readonly s: string | undefined;
+  /** The neighbor to the south-west. Past the south pole, it is `undefined`. */
+  readonly sw: string | undefined;
+  /** The neighbor to the west. */
+  readonly w: string | undefined;
+  /** The neighbor to the north-west. Past the north pole, it is `undefined`. */
+  readonly nw: string | undefined;
+};
 
 const STEPS: { readonly [direction in GeohashDirection]: readonly [lat: number, lon: number] } = {
+  /** The neighbor to the north. Past the north pole, it is `undefined`. */
   n: [1, 0],
+  /** The neighbor to the north-east. Past the north pole, it is `undefined`. */
   ne: [1, 1],
+  /** The neighbor to the east. */
   e: [0, 1],
+  /** The neighbor to the south-east. Past the south pole, it is `undefined`. */
   se: [-1, 1],
+  /** The neighbor to the south. Past the south pole, it is `undefined`. */
   s: [-1, 0],
+  /** The neighbor to the south-west. Past the south pole, it is `undefined`. */
   sw: [-1, -1],
+  /** The neighbor to the west. */
   w: [0, -1],
+  /** The neighbor to the north-west. Past the north pole, it is `undefined`. */
   nw: [1, -1],
 };
 
@@ -156,6 +186,7 @@ export function geohash(point: LatLon, precision: number = DEFAULT_GEOHASH_PRECI
  * This function gives the cell of a geohash: its edges and its center. Upper case letters are correct. Each character
  * must be an ASCII digit or an ASCII letter.
  *
+ * @param hash - The geohash, of 1 to 12 characters.
  * @throws GeoError - The code is `geohash-length` or `geohash-character`. A `GeoError` is a `RangeError`.
  */
 export function decodeGeohash(hash: string): GeohashCell {
@@ -173,6 +204,8 @@ export function decodeGeohash(hash: string): GeohashCell {
  * This function gives the neighbor of a cell in a direction, with the same precision. The longitude wraps at the
  * antimeridian. Past a pole, the result is `undefined`.
  *
+ * @param hash - The geohash of the cell.
+ * @param direction - The compass direction from the cell to the neighbor.
  * @throws GeoError - The code is `geohash-length` or `geohash-character`.
  */
 export function geohashNeighbor(hash: string, direction: GeohashDirection): string | undefined {
@@ -188,6 +221,7 @@ export function geohashNeighbor(hash: string, direction: GeohashDirection): stri
 /**
  * This function gives the eight neighbors of a cell. A neighbor past a pole is `undefined`.
  *
+ * @param hash - The geohash of the cell.
  * @throws GeoError - The code is `geohash-length` or `geohash-character`.
  */
 export function geohashNeighbors(hash: string): GeohashNeighbors {
@@ -213,6 +247,7 @@ export function geohashNeighbors(hash: string): GeohashNeighbors {
  * The edges of the box use the rule of `geohash` at the antimeridian. So the box from 170 to 180 gives the last column
  * only, and the box from 170 to -180 also gives the first column.
  *
+ * @param box - The box, in degrees.
  * @param precision - The number of characters, from 1 to 12.
  * @param maxCells - The limit of the number of cells. It must not be `NaN` or less than 0. The default is
  *   `DEFAULT_MAX_GEOHASH_CELLS`.

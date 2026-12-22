@@ -385,6 +385,7 @@ function buffer(geometry: Geometry, distance: number, sphereRadius: number, opti
  * This function gives the buffer of a GeoJSON geometry: the area within a distance in kilometres of the geometry, as a
  * polygon for a map. The module documentation gives the rules and the guarantee of the tolerance.
  *
+ * @param geometry - The geometry in the middle of the buffer.
  * @param distance - The distance in kilometres, more than 0.
  * @param options - The tolerance in kilometres and the limit of the cells.
  * @param radiusKm - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_KM`.
@@ -404,6 +405,7 @@ export function bufferKm(
  * This function gives the buffer of a GeoJSON geometry: the area within a distance in metres of the geometry, as a
  * polygon for a map. It uses the rules of `bufferKm`.
  *
+ * @param geometry - The geometry in the middle of the buffer.
  * @param distance - The distance in metres, more than 0.
  * @param options - The tolerance in metres and the limit of the cells.
  * @param radiusMeters - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_METERS`.

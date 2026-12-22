@@ -23,9 +23,13 @@ import { checkRadius, EARTH_MEAN_RADIUS_KM, EARTH_MEAN_RADIUS_METERS } from "./s
  * from -180 to 180. When `west` is more than `east`, the box crosses the antimeridian (RFC 7946, section 5.2).
  */
 export interface BBox {
+  /** The west edge: a longitude in degrees, from -180 to 180. It can be more than `east`. */
   readonly west: number;
+  /** The south edge: a latitude in degrees, from -90 to 90. */
   readonly south: number;
+  /** The east edge: a longitude in degrees, from -180 to 180. */
   readonly east: number;
+  /** The north edge: a latitude in degrees, from -90 to 90. */
   readonly north: number;
 }
 
@@ -101,6 +105,7 @@ class Extent {
  * This function gives the smallest bounding box of the points. A box crosses the antimeridian when that makes it
  * narrower. For an empty array, the result is `undefined`.
  *
+ * @param points - The points. The order has no effect.
  * @throws GeoError - The code is `not-finite` or `latitude-range`.
  */
 export function bboxOfPoints(points: readonly LatLon[]): BBox | undefined {
@@ -164,6 +169,7 @@ function addGeometry(extent: Extent, geometry: Geometry, path: string, depth: nu
  * - When the longitudes cover the full circle, the box is from -180 to 180, as for a polygon around a pole (RFC 7946,
  *   section 5.3).
  *
+ * @param geojson - The geometry, the feature or the feature collection.
  * @returns The box, or `undefined` when the object has no position.
  * @throws GeoError - The code is `not-finite`, `latitude-range`, `position` or `too-deep`.
  */
@@ -191,6 +197,8 @@ function arcHas(west: number, east: number, lon: number): boolean {
  * This function gives `true` when the closed box has the point. A box that reaches a pole has the pole for each
  * longitude.
  *
+ * @param box - The box, in degrees.
+ * @param point - The point to look for in the box.
  * @throws GeoError - The code is `not-finite`, `longitude-range`, `latitude-range` or `bbox`.
  */
 export function bboxContains(box: BBox, point: LatLon): boolean {
@@ -205,6 +213,8 @@ export function bboxContains(box: BBox, point: LatLon): boolean {
  * This function gives `true` when the two closed boxes have a common point. Two boxes that touch on an edge have a
  * common point. Two boxes that reach the same pole have the pole.
  *
+ * @param a - The first box, in degrees.
+ * @param b - The second box, in degrees.
  * @throws GeoError - The code is `not-finite`, `longitude-range`, `latitude-range` or `bbox`.
  */
 export function bboxIntersects(a: BBox, b: BBox): boolean {
@@ -224,6 +234,7 @@ export function bboxIntersects(a: BBox, b: BBox): boolean {
  * - The longitude of the result is from -180 to 180. A box of the full circle, from -180 to 180, gives the longitude 0.
  * - The middle is a place for a label or for the first view of a map. It is not the centroid of a shape in the box.
  *
+ * @param box - The box, in degrees.
  * @throws GeoError - The code is `not-finite`, `longitude-range`, `latitude-range` or `bbox`.
  */
 export function bboxCenter(box: BBox): LatLon {
@@ -236,7 +247,11 @@ export function bboxCenter(box: BBox): LatLon {
   return { lat, lon: arcHas(box.west, box.east, lon) ? lon : box.west };
 }
 
-/** This function gives the GeoJSON form `[west, south, east, north]` of a box. */
+/**
+ * This function gives the GeoJSON form `[west, south, east, north]` of a box.
+ *
+ * @param box - The box, in degrees.
+ */
 export function toGeoJsonBBox(box: BBox): GeoJsonBBox {
   return [box.west, box.south, box.east, box.north];
 }
@@ -272,6 +287,7 @@ function boxLongitudes(west: number, east: number): readonly [west: number, east
  * So `[190, 540]` gives the box of `[-170, 180]`, and `[170, 190]` gives `[170, -170]`, a box that crosses the
  * antimeridian.
  *
+ * @param bbox - The numbers of the box, for example `[west, south, east, north]`.
  * @throws GeoError - The code is `bbox`, `not-finite` or `latitude-range`.
  */
 export function fromGeoJsonBBox(bbox: readonly number[]): BBox {
@@ -323,6 +339,7 @@ function grow(box: BBox, distance: number, sphereRadius: number): BBox {
  * - A result that crosses the antimeridian has a west that is more than its east.
  * - A distance of half the circumference or more gives the box of the full sphere.
  *
+ * @param box - The box, in degrees.
  * @param distance - The distance in metres, 0 or more.
  * @param radiusMeters - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_METERS`.
  * @throws GeoError - The code is `not-finite`, `longitude-range`, `latitude-range`, `bbox` or `radius`.
@@ -335,6 +352,7 @@ export function bboxGrowMeters(box: BBox, distance: number, radiusMeters: number
  * This function gives the smallest box that has each point within a great-circle distance of the box. The distance is
  * in kilometres. `bboxGrowMeters` gives the rules.
  *
+ * @param box - The box, in degrees.
  * @param distance - The distance in kilometres, 0 or more.
  * @param radiusKm - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_KM`.
  * @throws GeoError - The code is `not-finite`, `longitude-range`, `latitude-range`, `bbox` or `radius`.

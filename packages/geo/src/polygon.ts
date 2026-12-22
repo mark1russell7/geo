@@ -111,6 +111,8 @@ export function locateInParts<P extends PartBox>(parts: readonly P[], point: Lat
  * The rules are in the description of this module. A point on the boundary of one part and inside another part is
  * `inside`. A closed polygon contains the point when the result is not `outside`.
  *
+ * @param point - The point.
+ * @param polygon - The Polygon or the MultiPolygon.
  * @throws GeoError - The code is `geojson-type`, `position`, `too-few-positions`, `ring-not-closed`, `not-finite`,
  *   `latitude-range` or `longitude-range`.
  */
@@ -124,6 +126,7 @@ export function locatePoint(point: LatLon, polygon: Polygon | MultiPolygon): Poi
  * The sum uses exact dyadic numbers, so a rounding error cannot change the result. For a ring that crosses itself, the
  * result is the sign of the sum of the signed areas of its loops.
  *
+ * @param ring - The positions of the ring. The first position and the last position are equal.
  * @throws GeoError - The code is `position`, `too-few-positions`, `ring-not-closed`, `not-finite` or `latitude-range`.
  */
 export function ringWinding(ring: readonly Position[]): RingWinding {
@@ -155,6 +158,7 @@ function ringsOf(polygon: Polygon | MultiPolygon): readonly Rings[] {
  * This function gives `true` when the polygon follows the right-hand rule of RFC 7946 (section 3.1.6): each exterior
  * ring is counterclockwise, and each hole is clockwise. A degenerate ring does not follow the rule.
  *
+ * @param polygon - The Polygon or the MultiPolygon.
  * @throws GeoError - As `ringWinding`.
  */
 export function followsRightHandRule(polygon: Polygon | MultiPolygon): boolean {
@@ -176,6 +180,7 @@ function rewindRings(rings: Rings): Rings {
  * exterior ring and each counterclockwise hole. It does not change a degenerate ring. The copy keeps
  * the other members of the object.
  *
+ * @param polygon - The Polygon or the MultiPolygon.
  * @throws GeoError - As `ringWinding`.
  */
 export function rewind<T extends Polygon | MultiPolygon>(polygon: T): T {
@@ -203,6 +208,8 @@ function partsIntersect(a: Part, b: Part): boolean {
  *
  * The time is in proportion to the product of the numbers of edges, with a test of the boxes first.
  *
+ * @param a - The first Polygon or MultiPolygon.
+ * @param b - The second Polygon or MultiPolygon.
  * @throws GeoError - As `locatePoint`.
  */
 export function polygonsIntersect(a: Polygon | MultiPolygon, b: Polygon | MultiPolygon): boolean {
@@ -226,6 +233,8 @@ function rectangle(west: number, south: number, east: number, north: number): Pa
  * This function gives `true` when a closed polygon and a closed box have a common point. A box that crosses the
  * antimeridian is two rectangles, one on each side.
  *
+ * @param polygon - The Polygon or the MultiPolygon.
+ * @param box - The box, in degrees.
  * @throws GeoError - As `locatePoint`, and the codes of a box: `longitude-range` and `bbox`.
  */
 export function polygonIntersectsBBox(polygon: Polygon | MultiPolygon, box: BBox): boolean {

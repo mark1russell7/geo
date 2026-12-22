@@ -151,8 +151,11 @@ export interface RoadEdge {
 
 /** A road graph of one travel mode. Each node in `nodes` is an end of one edge or more. */
 export interface RoadGraph {
+  /** The name of the travel mode. */
   readonly mode: string;
+  /** The nodes, each at its key. */
   readonly nodes: ReadonlyMap<string, RoadNode>;
+  /** The directed edges. A route names an edge by its index in this list. */
   readonly edges: readonly RoadEdge[];
 }
 
@@ -205,6 +208,7 @@ export interface RoadSnap {
 
 /** The result of `routeLine`. */
 export interface RouteLine {
+  /** The line through the edges of the route, as GeoJSON. */
   readonly line: LineString;
   /** The sum of the `meters` of the edges. */
   readonly meters: number;
@@ -273,6 +277,8 @@ function checkMode(mode: TravelMode | string): TravelMode {
  * - With none of these tags, a rule of `mode.impliedOneway` gives `forward`.
  * - The function compares the values in lower case, with no spaces at the ends.
  *
+ * @param tags - The tags of the way. A way with no tags can be `null` or `undefined`.
+ * @param mode - The name of the travel mode, or its table.
  * @throws GeoError - The code is `travel-mode` for a name that is not in `TRAVEL_MODES`, or for an incorrect table.
  */
 export function wayAccess(tags: Readonly<Record<string, unknown>> | null | undefined, mode: TravelMode | "walk" | "drive"): WayAccess {
@@ -403,6 +409,8 @@ export function roadGraph(features: readonly Feature[] | FeatureCollection, opti
  * This function gives the node of a road graph that is nearest to a point, with the distance from `distanceMeters`.
  * Two nodes at the same distance give the first in the order of `graph.nodes`.
  *
+ * @param graph - The road graph.
+ * @param point - The point.
  * @returns The nearest node, or `undefined` for a graph with no nodes.
  * @throws GeoError - The code is `not-finite`, `latitude-range` or `not-a-point`.
  */
@@ -443,6 +451,9 @@ interface EdgeHit {
  * - A nearest point within `toleranceMeters` of an end of its edge goes to that end, with no cut.
  * - The function does not change its arguments. With a cut, the result has a new graph.
  *
+ * @param graph - The road graph.
+ * @param point - The point to connect.
+ * @param options - The tolerance at the ends of an edge.
  * @returns The node of the point, and the graph with that node. The result is `undefined` for a graph with no nodes.
  * @throws GeoError - The code is `not-finite`, `latitude-range`, `not-a-point` or `tolerance`.
  */
@@ -531,6 +542,8 @@ function toPosition(point: LatLon): Position {
  * - `edges` are indices of `graph.edges`, in the order of the route, for example the edge path of a shortest-path search.
  * - The common position of two edges is in the line one time.
  *
+ * @param graph - The road graph of the route.
+ * @param edges - The indices of the edges in `graph.edges`, in the order of the route.
  * @throws GeoError - The code is `route` for no edges, an index that is not an edge, or two edges that do not join.
  */
 export function routeLine(graph: RoadGraph, edges: readonly number[]): RouteLine {

@@ -312,7 +312,9 @@ function circle(center: LatLon, distance: number, sphereRadius: number, options:
  * This function gives a circle on the Earth as a polygon. The radius is a great-circle distance in kilometres. The
  * module documentation gives the rules for the antimeridian and the poles.
  *
+ * @param center - The center of the circle.
  * @param distance - The radius of the circle in kilometres, more than 0.
+ * @param options - The number of the vertices of the circle.
  * @param radiusKm - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_KM`.
  * @throws GeoError - The code is `not-finite`, `latitude-range`, `radius` or `vertices`.
  */
@@ -329,7 +331,9 @@ export function circleKm(
  * This function gives a circle on the Earth as a polygon. The radius is a great-circle distance in metres. The module
  * documentation gives the rules for the antimeridian and the poles.
  *
+ * @param center - The center of the circle.
  * @param distance - The radius of the circle in metres, more than 0.
+ * @param options - The number of the vertices of the circle.
  * @param radiusMeters - The radius of the sphere, more than 0. The default is `EARTH_MEAN_RADIUS_METERS`.
  * @throws GeoError - The code is `not-finite`, `latitude-range`, `radius` or `vertices`.
  */

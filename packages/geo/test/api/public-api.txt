@@ -474,7 +474,16 @@ interface GeohashCell {
 type GeohashDirection = "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw";
 
 ### dist/index.d.ts#GeohashNeighbors
-type GeohashNeighbors = { readonly [direction in GeohashDirection]: string | undefined; };
+type GeohashNeighbors = {
+  readonly n: string | undefined;
+  readonly ne: string | undefined;
+  readonly e: string | undefined;
+  readonly se: string | undefined;
+  readonly s: string | undefined;
+  readonly sw: string | undefined;
+  readonly w: string | undefined;
+  readonly nw: string | undefined;
+};
 
 ### dist/index.d.ts#GridAxis
 interface GridAxis {

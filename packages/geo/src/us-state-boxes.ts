@@ -85,6 +85,7 @@ const BOXES: ReadonlyMap<string, BBox> = new Map(
  * the extreme points of the state and a margin of `US_STATE_BOX_MARGIN_KM`. The box of Alaska crosses the antimeridian, thus
  * its west is more than its east.
  *
+ * @param code - The FIPS code or the postal code.
  * @returns The box, or `undefined` for an unknown code and for the U.S. Minor Outlying Islands, which are far apart.
  */
 export function usStateBox(code: string): BBox | undefined {
