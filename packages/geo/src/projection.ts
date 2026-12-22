@@ -103,6 +103,19 @@ export const WEB_MERCATOR: Projection = Object.freeze({
 });
 
 /**
+ * The largest length of a geodesic that `azimuthalEquidistant` handles with a series, as a part of the equatorial radius.
+ * The error of the series is less than 1e-14. The error of the reduced length at this length is approximately 1e-13.
+ */
+const SERIES_LIMIT = 1e-4;
+
+/** This function gives the Gauss curvature of an ellipsoid at a latitude, in 1 / m^2: `1 / (M N)`, the product of the two radii of curvature. */
+function gaussCurvature(latitudeDegrees: number, ellipsoid: Ellipsoid): number {
+  const e2 = ellipsoid.flattening * (2 - ellipsoid.flattening);
+  const w = 1 - e2 * Math.sin(latitudeDegrees * DEGREE) ** 2;
+  return (w * w) / (ellipsoid.equatorialRadiusMeters ** 2 * (1 - e2));
+}
+
+/**
  * This function gives the azimuthal equidistant projection with a center. The projection is good for a map of the area
  * around the center, for example 20 km around a place.
  *
@@ -112,6 +125,8 @@ export const WEB_MERCATOR: Projection = Object.freeze({
  * - At the center, the y axis points north. North is not up at a point that is far from the center.
  * - The scale along a geodesic from the center is 1. The scale at right angles to it is `s / m12`, with the reduced
  *   length `m12`. At 20 km from the center, the scale is less than 1.000002. At the antipode of the center, it is infinite.
+ *   Within 1e-4 of the equatorial radius from the center (approximately 640 m), `scale` uses the series `1 + K s^2 / 6`
+ *   with the Gauss curvature `K`. Thus the scale is stable next to the center: it is 1 at 1e-16 degrees from it.
  * - Near the antipode of the center, more than one geodesic can be the shortest. Then `toPlane` gives one of them.
  * - `fromPlane` accepts each finite point. For a point at the distance `d` from the center, it gives the end of the
  *   geodesic of the length `d`. A value of `d` that is more than half of a meridian is also correct.
@@ -140,6 +155,12 @@ export function azimuthalEquidistant(center: LatLon, ellipsoid: Ellipsoid = WGS8
     scale(point: LatLon): ProjectionScale {
       const line = geodesicInverse(origin, point, ellipsoid);
       if (line.meters === 0) return { max: 1, min: 1 };
+      if (line.meters < SERIES_LIMIT * ellipsoid.equatorialRadiusMeters) {
+        // The reduced length of a short geodesic is `s - K s^3 / 6` with the Gauss curvature `K` at the center, so the
+        // scale across it is `1 / (1 - K s^2 / 6)`. The quotient `s / m12` of two values with a rounding error is not stable here.
+        const across = 1 / (1 - (gaussCurvature(origin.lat, ellipsoid) * line.meters ** 2) / 6);
+        return { max: across, min: 1 };
+      }
       const reduced = geodesicReducedLength(origin, line.initialBearing, line.meters, ellipsoid);
       // The shortest geodesic does not go past a conjugate point, so its reduced length is not less than 0.
       const across = reduced > 0 ? line.meters / reduced : Number.POSITIVE_INFINITY;

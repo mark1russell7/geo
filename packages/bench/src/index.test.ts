@@ -20,6 +20,7 @@ import {
   report,
   SIMPLIFY,
   speedFaults,
+  type Suite,
   suiteOf,
   TOLERANCE_KM,
 } from "./index.ts";
@@ -182,6 +183,10 @@ describe("the report", () => {
   });
 });
 
+/** A suite with no budget: the three suites of the bench have one. */
+const { budget: _budget, ...WITHOUT_BUDGET } = LOCATE;
+const NO_BUDGET: Suite = WITHOUT_BUDGET;
+
 describe("the suites", () => {
   it("gives each suite by its id, and refuses an id that does not exist", () => {
     expect(suiteOf("simplify")).toBe(SIMPLIFY);
@@ -191,8 +196,10 @@ describe("the suites", () => {
   });
 
   it("reads the suite of R16 against geo 0.4.4, with the growth of one coast over 3 tolerances", () => {
-    expect(BUFFER.enforced).toBe(false);
-    expect(BUFFER.budget).toBeUndefined();
+    expect(BUFFER.enforced).toBe(true);
+    expect(BUFFER.budget).toEqual({ case: "coast-1e3-t0.3", limitMs: 1080, maxDifferenceMs: 24 });
+    expect(BUFFER.growth.maxGrowth).toBe(10);
+    expect(BUFFER.cases).toContain(BUFFER.budget?.case);
     expect(BUFFER.base).toEqual({ module: "geo-buffer-base", version: "0.4.4" });
     expect(SIMPLIFY.base).toEqual({ module: "geo-base", version: "0.3.1" });
     expect(BUFFER.cases).toContain(BUFFER.profileCase);
@@ -201,6 +208,7 @@ describe("the suites", () => {
     const sizes: Record<string, number> = { "coast-1e3-t3": 1 / 3, "coast-1e3-t1": 1, "coast-1e3-t0.3": 1 / 0.3, "coast-1e5-t1": 5, "line-2e3-t1": 2, "points-100-t1": 0.5 };
     const pairs = fakePairs(BUFFER.cases, 7, (arm, id, round) => 100 * (sizes[id] as number) ** 0.8 * (1 + ((round * 7) % 5) / 1000) * (arm === "base" ? 2 : 1));
     const result = report(pairs, [], BUFFER);
+    expect(result.budget.outcome).toBe("within");
     expect(result.growth.steps).toHaveLength(2);
     expect(result.growth.steps.map((step) => step.exponent)).toEqual([expect.closeTo(0.8, 1), expect.closeTo(0.8, 1)]);
     expect(result.growth.outcome).toBe("within");
@@ -208,7 +216,22 @@ describe("the suites", () => {
     expect(speedFaults(result, BUFFER.cases, BUFFER)).toEqual([]);
     const text = markdown(result, BUFFER);
     expect(text).toContain("| Case | Rounds | base (geo 0.4.4) ms | head ms |");
-    expect(text).toContain("The report only reads the speed claims. They do not fail the run.");
+    expect(text).toContain("The speed gate holds the budget and the growth.");
+    expect(text).toContain("- Budget (coast-1e3-t0.3, median of head at most 1080 ms, looks at 6, 12 and 24 rounds): **within**.");
+  });
+
+  it("fails the gate of R16 when the time of head on the budget case is above 1080 ms", () => {
+    const sizes: Record<string, number> = { "coast-1e3-t3": 1 / 3, "coast-1e3-t1": 1, "coast-1e3-t0.3": 1 / 0.3, "coast-1e5-t1": 5, "line-2e3-t1": 2, "points-100-t1": 0.5 };
+    // The base is 1.8 times slower than head, as in the CI runs. The head of the budget case takes 580 ms, or 1200 ms in the slow run.
+    const timeOf = (budgetMs: number) => (arm: string, id: string, round: number) => {
+      const head = (budgetMs * (sizes[id] as number) ** 0.8) / (1 / 0.3) ** 0.8;
+      return head * (1 + ((round * 7) % 5) / 1000) * (arm === "base" || arm === "base~aa" ? 1.8 : 1);
+    };
+    const good = report(fakePairs(BUFFER.cases, 7, timeOf(580)), [], BUFFER);
+    expect(speedFaults(good, BUFFER.cases, BUFFER)).toEqual([]);
+    const slow = report(fakePairs(BUFFER.cases, 7, timeOf(1200)), [], BUFFER);
+    expect(slow.budget.outcome).toBe("beyond");
+    expect(speedFaults(slow, BUFFER.cases, BUFFER)).toEqual([expect.stringContaining('The budget of coast-1e3-t0.3 is "beyond".')]);
   });
 
   it("keeps the limits of the gate of R14", () => {
@@ -280,8 +303,8 @@ describe("the suites", () => {
     });
 
     it("gives no read and asks for no rounds for a suite with no budget", () => {
-      expect(budgetRounds(pairs, BUFFER)).toEqual(NO_ROUNDS);
-      expect(budgetRead(NO_ROUNDS, BUFFER)).toEqual({ outcome: "no read", reason: "The suite has no budget.", cases: [], more: 0 });
+      expect(budgetRounds(pairs, NO_BUDGET)).toEqual(NO_ROUNDS);
+      expect(budgetRead(NO_ROUNDS, NO_BUDGET)).toEqual({ outcome: "no read", reason: "The suite has no budget.", cases: [], more: 0 });
     });
 
     // The fake measure records each ask, and gives the rounds of `copyMs` for head-copy.
@@ -317,7 +340,7 @@ describe("the suites", () => {
       const quietPairs = fakePairs(LOCATE.cases, 7, (_arm, id) => sizes[id] as number);
       const fake = measure(33);
       expect(await addBudgetRounds(quietPairs, LOCATE, fake.run)).toEqual({ records: [], added: NO_ROUNDS });
-      expect(await addBudgetRounds(pairs, BUFFER, fake.run)).toEqual({ records: [], added: NO_ROUNDS });
+      expect(await addBudgetRounds(pairs, NO_BUDGET, fake.run)).toEqual({ records: [], added: NO_ROUNDS });
       expect(fake.asks).toEqual([]);
       const skips: number[] = [];
       const none = await addBudgetRounds(pairs, LOCATE, async (_id, rounds) => (skips.push(rounds), []));

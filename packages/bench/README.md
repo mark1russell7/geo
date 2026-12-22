@@ -4,7 +4,7 @@ This private package is the bench of `@mark1russell7/geo`. It compares the sourc
 
 - The suite `simplify` times `simplifyRegions` (roadmap item R14). Its speed gate holds a budget and a growth.
 - The suite `locate` times `pointLocator` for many places against one large polygon (roadmap item R10). Its speed gate holds a budget and a growth.
-- The suite `buffer` times `bufferKm` (roadmap item R16). At this time, its report only reads the claims.
+- The suite `buffer` times `bufferKm` (roadmap item R16). Its speed gate holds a budget and a growth.
 
 The base of `simplify` and `locate` is geo 0.3.1. The base of `buffer` is geo 0.4.4, the last version before the faster buffer. The file `src/suites.ts` gives the base, the cases and the claims of each suite.
 
@@ -86,7 +86,9 @@ The bench uses `freshRun` of `@mark1russell7/rigor-bench`. Each arm of each pair
 - Each budget verdict looks at 6, 12 and 24 rounds with `budgetLooksVerdict` of `@mark1russell7/rigor-bench`. The three looks together keep the chance of a false outcome below 0.05.
 - A look with an A/A difference above the limit of the suite gives no outcome. Then the bench adds rounds of the case of the budget in the pair (`head`, `head-copy`), with no base. The added records go to `records-budget.jsonl`.
 - A budget with no outcome at 24 rounds does not pass the gate.
-- The report of `buffer` reads the growth of the time on one coast for each 10 times less tolerance. A cost in proportion to the count of the cells gives 10. It has no budget at this time.
+- The budget verdict of `buffer` holds the median of the source on `coast-1e3-t0.3` to 1080 ms. geo 0.4.4 takes 1034 ms on a fast runner. It takes approximately 1500 ms on a slow one.
+- The growth verdict of `buffer` holds the growth of the time on one coast for each 10 times less tolerance to 10. A cost in proportion to the count of the cells gives 10.
+- Each limit of the gate of `buffer` is the worst value of 13 CI runs plus their spread. The runs are on 4 CPU models, from 2026-12-13 to 2026-12-21. The limit is for the slowest model, so it is wide for the fast ones. The ratio of the source to the base is from 0.35 to 0.62 on each model.
 - The hashes show that the source gives the same result as the base on each case. A different hash or a missing hash fails the job.
 - One gate line shows the speed read on the check of the run. It is an error in an enforced suite, and a warning in a suite that only reads its claims.
 
