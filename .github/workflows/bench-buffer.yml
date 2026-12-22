@@ -1,5 +1,5 @@
 # The bench of the buffers (R16 of docs/ROADMAP.md): bufferKm of packages/geo against bufferKm of geo 0.4.4.
-# The job is in bench-suite.yml, with the suite buffer. At this time, its report only reads the claims of packages/bench/src/suites.ts.
+# The job is in bench-suite.yml, with the suite buffer. Its speed gate holds the budget and the growth of packages/bench/src/suites.ts.
 # The job fails when the result of the head is not the same as the result of geo 0.4.4 on a case, or has no read.
 # The result is the class of seeded samples out of the band of the tolerance. A sample on the wrong side stops the arm.
 # Start it on a branch with: gh workflow run bench-buffer.yml -R mark1russell7/geo --ref <branch>
@@ -96,3 +96,4 @@ jobs:
       - uses: mark1russell7/template/.github/actions/gate-summary@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
         with:
           needs: ${{ toJSON(needs) }}
+          gate: speed
