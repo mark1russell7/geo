@@ -133,6 +133,44 @@ describe("azimuthalEquidistant", () => {
     expect(projection.scale(geodesicDirect(center, 70, 20_000).point).max).toBeLessThan(1.000002);
   });
 
+  it("keeps the scale stable at points from 1e-16 to 1e-6 degrees from the center", () => {
+    const centers: LatLon[] = [
+      { lat: 0, lon: 0 },
+      { lat: 45, lon: 10 },
+      { lat: -33.9, lon: 151.2 },
+      { lat: 89.9, lon: -120 },
+    ];
+    for (const ellipsoid of [WGS84, SPHERE]) {
+      for (const center of centers) {
+        const projection = azimuthalEquidistant(center, ellipsoid);
+        for (let exponent = -16; exponent <= -6; exponent += 0.5) {
+          const offset = 10 ** exponent;
+          for (const [dLat, dLon] of [[1, 0], [0, 1], [-1, 1], [0.3, -0.7]] as const) {
+            const point = { lat: center.lat + dLat * offset, lon: center.lon + dLon * offset };
+            const { max, min } = projection.scale(point);
+            // The true scale is 1 + K s^2 / 6, with the Gauss curvature K. At 1e-6 degrees (0.1 m), it differs from 1 by 1e-13.
+            expect(min).toBe(1);
+            expect(max).toBeGreaterThanOrEqual(1);
+            expect(max - 1).toBeLessThan(1e-12);
+          }
+        }
+      }
+    }
+  });
+
+  it("gives the same scale on the two sides of the limit of the series of a short geodesic", () => {
+    const center = { lat: 52, lon: 5 };
+    const projection = azimuthalEquidistant(center);
+    // The Gauss curvature K of the ellipsoid at the center. The scale across a geodesic of the length s is 1 + K s^2 / 6.
+    const w = 1 - E2 * Math.sin((52 * Math.PI) / 180) ** 2;
+    const curvature = (w * w) / (WGS84.equatorialRadiusMeters ** 2 * (1 - E2));
+    // The series is for a geodesic of less than 1e-4 of the radius, approximately 640 m.
+    for (const meters of [10, 100, 600, 630, 640, 650, 700, 1000, 5000]) {
+      const { max } = projection.scale(geodesicDirect(center, 120, meters).point);
+      expect(Math.abs(max - (1 + (curvature * meters ** 2) / 6))).toBeLessThan(1e-12);
+    }
+  });
+
   it("gives the reduced length R sin(s / R) on a sphere", () => {
     const center = { lat: 10, lon: 20 };
     const R = SPHERE.equatorialRadiusMeters;
