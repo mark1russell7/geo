@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.31
+
+### Patch Changes
+
+- c6b1223: The doc comments give a text for each parameter and for each field of the results. A tool that reads the types can show
+  this text. The values and the types do not change.
+
 ## 0.5.30
 
 ### Patch Changes
