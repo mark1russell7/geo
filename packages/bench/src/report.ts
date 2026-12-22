@@ -17,7 +17,9 @@
 import {
   budgetLooksVerdict,
   type BudgetRound,
+  budgetRecordCases,
   type BudgetVerdict,
+  type GateRecordCase,
   growthVerdict,
   type GrowthVerdict,
   type PairedTime,
@@ -167,6 +169,30 @@ export function speedFaults(result: Pick<Report, "budget" | "growth">, ids: read
     faults.push(`The growth is "${result.growth.outcome}". ${result.growth.reason}`);
   }
   return faults;
+}
+
+/**
+ * This function gives the reads of the speed claims of a run, for the check line and for the gate record. The budget has
+ * its median, its interval and its limit in milliseconds. The growth has the step with the largest high end. A claim that
+ * the run cannot read, for example the growth of 1 size, has no entry.
+ */
+export function speedReads(result: Pick<Report, "budget" | "growth">, ids: readonly string[], suite: Suite): GateRecordCase[] {
+  const reads: GateRecordCase[] = [];
+  const claim = suite.budget;
+  if (claim !== undefined && ids.includes(claim.case)) {
+    const own = budgetRecordCases({ limit: claim.limitMs, cases: result.budget.cases }, "ms").find((item) => item.case === claim.case);
+    reads.push({ ...own, case: `budget of ${claim.case}`, outcome: result.budget.outcome });
+  }
+  if (new Set(ids.map(suite.growth.sizeOf).filter((size) => size !== undefined)).size >= 2) {
+    const [first, ...others] = result.growth.steps;
+    const worst = first === undefined ? undefined : others.reduce((a, b) => (b.high > a.high ? b : a), first);
+    reads.push({
+      case: "growth",
+      outcome: result.growth.outcome,
+      ...(worst === undefined ? {} : { value: worst.median, low: worst.low, high: worst.high, limit: suite.growth.maxGrowth, unit: "ratio" }),
+    });
+  }
+  return reads;
 }
 
 /** This function gives `true`, `false` or `undefined` for the hashes of `base` and `head` on one case. */

@@ -231,7 +231,7 @@ importers:
         specifier: workspace:*
         version: link:../geo
       '@mark1russell7/rigor-bench':
-        specifier: ^0.3.1
+        specifier: ^0.3.34
         version: 0.3.38(esbuild@0.28.2)
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
