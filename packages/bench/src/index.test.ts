@@ -1,5 +1,6 @@
 import { type Polygon, type Position, simplifyRegions } from "@mark1russell7/geo";
 import { classifySegments } from "@mark1russell7/predicates";
+import { gateRecord, gateRecordMargin } from "@mark1russell7/rigor-bench";
 import { canonicalHash } from "@mark1russell7/rigor-generators";
 import { simplifyRegions as simplifyBase } from "geo-base";
 import { describe, expect, it } from "vitest";
@@ -20,6 +21,7 @@ import {
   report,
   SIMPLIFY,
   speedFaults,
+  speedReads,
   type Suite,
   suiteOf,
   TOLERANCE_KM,
@@ -172,6 +174,26 @@ describe("the report", () => {
     const noisy = { budget: { outcome: "cannot decide" as const, reason: "", cases: [], more: 0 }, growth: { outcome: "cannot decide" as const, reason: "", steps: [] } };
     expect(speedFaults(noisy, all, SIMPLIFY)).toHaveLength(2);
     expect(speedFaults(noisy, ["grid-30-1e3"], SIMPLIFY)).toEqual([]);
+  });
+
+  it("gives the budget and the growth as the cases of a gate record, with their values and limits", () => {
+    const run = (factor: number) => report(fakePairs(all, 7, (_, id, round) => (sizes[id] as number) * factor * (1 + (round % 3) / 1000)), hashes, SIMPLIFY);
+    const record = (cases: ReturnType<typeof speedReads>) => gateRecord({ gate: "bench-simplify", enforced: true, at: "2026-12-22T00:00:00Z", cases });
+    const fast = record(speedReads(run(1), all, SIMPLIFY));
+    expect(fast).toMatchObject({
+      outcome: "pass",
+      cases: [
+        { case: "budget of tx-552-325k", outcome: "within", value: expect.closeTo(325, 0), limit: SIMPLIFY.budget?.limitMs, unit: "ms" },
+        { case: "growth", outcome: "within", value: expect.closeTo(10, 0), limit: SIMPLIFY.growth.maxGrowth, unit: "ratio" },
+      ],
+    });
+    expect(gateRecordMargin(fast)).toBeGreaterThan(0);
+    const slow = record(speedReads(run(25), all, SIMPLIFY));
+    expect(slow.outcome).toBe("block");
+    expect(gateRecordMargin(slow)).toBeLessThan(0);
+    // A run with no rounds of the budget has a no-read with no value, and a run of 1 size has no growth.
+    const none = { budget: { outcome: "no read" as const, reason: "", cases: [], more: 0 }, growth: { outcome: "no read" as const, reason: "", steps: [] } };
+    expect(record(speedReads(none, ["tx-552-325k"], SIMPLIFY))).toMatchObject({ outcome: "no read", cases: [{ case: "budget of tx-552-325k", outcome: "no read" }] });
   });
 
   it("gives no read for a run with too few cases", () => {

@@ -24,9 +24,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gateLine, writeGateLine } from "@mark1russell7/rigor-bench";
+import { gateLine, gateRecord, gateRunPlace, writeGateLine, writeGateRecord } from "@mark1russell7/rigor-bench";
 import { freshRun } from "@mark1russell7/rigor-bench/fresh";
-import { addBudgetRounds, type HashLine, markdown, report, speedFaults } from "./report.ts";
+import { addBudgetRounds, type HashLine, markdown, report, speedFaults, speedReads } from "./report.ts";
 import { suiteOf } from "./suites.ts";
 
 const USAGE = "Usage: node src/bench.ts --suite <simplify | locate | buffer> --out <folder> [--rounds 7] [--cases <id,id>] [--timeout-ms 180000]";
@@ -116,11 +116,11 @@ if (unsure.length > 0) {
 // The speed claims: the budget and the growth of head. A noisy verdict is a fault, so a noisy run does not pass.
 // The gate line shows the read on the check of the run. Only an enforced suite fails the run on a fault.
 const faults = speedFaults(result, names, suite);
-const sizes = new Set(names.map(suite.growth.sizeOf).filter((size) => size !== undefined)).size;
-const reads = [
-  ...(suite.budget !== undefined && names.includes(suite.budget.case) ? [{ case: `budget of ${suite.budget.case}`, outcome: result.budget.outcome }] : []),
-  ...(sizes >= 2 ? [{ case: "growth", outcome: result.growth.outcome }] : []),
-];
-if (reads.length > 0) writeGateLine(gateLine(reads, { title: suite.title, enforced: suite.enforced }));
+const reads = speedReads(result, names, suite);
+if (reads.length > 0) {
+  writeGateLine(gateLine(reads, { title: suite.title, enforced: suite.enforced }));
+  // With the variable GATE_RECORD_DIR, the reads also go to a record file. A reader outside the job gets the values from it.
+  writeGateRecord(gateRecord({ gate: `bench-${suite.id}`, title: suite.title, enforced: suite.enforced, at: new Date(), ...gateRunPlace(process.env), cases: reads }));
+}
 for (const fault of faults) console.error(`Speed ${suite.enforced ? "gate" : "read"}: ${fault}`);
 if (suite.enforced && faults.length > 0) process.exitCode = 1;

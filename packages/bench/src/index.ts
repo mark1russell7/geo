@@ -38,4 +38,5 @@ export {
   type Report,
   report,
   speedFaults,
+  speedReads,
 } from "./report.ts";
