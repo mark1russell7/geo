@@ -1,0 +1,74 @@
+# The mutation tests of geo (reusable-mutation.yml, CI.md). The lane file mutation.json cuts the package into 4 parts,
+# and each part has its own runner. The lane has no gate yet: the first full run gives the baseline. A run with no score fails.
+# A pull request that changes the lane or the test config starts a dry run: the tests of each part under Stryker, with
+# no mutant. Each other pull request starts the plan only. A person starts a full run on a branch with:
+# gh workflow run mutation.yml --ref <branch>
+#
+# The workflow starts on each pull request, so the summary check "Mutation OK" is always there for the ruleset. The job
+# "changes" decides between the dry run and the plan only (CI.md, "A gate with paths").
+name: Mutation
+
+on:
+  schedule:
+    # Each scheduled heavy run of the account has its own minute.
+    - cron: "7 4 * * 1"
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Start only the tests of each part, with no mutant.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer push cancels the dry run of a pull request. A full run is not cancelled.
+concurrency:
+  group: mutation-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The plan, one runner for each of the 4 parts, and the gate.
+  STATED_JOBS: 6
+  STATED_JOB_MINUTES: 240
+  STATED_REASON: one runner for each of the 4 parts of geo
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      match: ${{ steps.changes.outputs.match }}
+    steps:
+      - id: changes
+        uses: mark1russell7/template/.github/actions/changes@65585918a1ed98de2cc1bcaa236f3e9fb19a7771 # main
+        with:
+          paths: |
+            mutation.json
+            mutation-disables.json
+            .github/workflows/mutation.yml
+            packages/geo/vitest.mutation.config.ts
+            packages/geo/fast-check.config.ts
+
+  mutation:
+    needs: changes
+    uses: mark1russell7/template/.github/workflows/reusable-mutation.yml@65585918a1ed98de2cc1bcaa236f3e9fb19a7771 # main
+    with:
+      dry-run: ${{ (github.event_name == 'pull_request' && needs.changes.outputs.match == 'true') || inputs.dry-run == true }}
+      plan-only: ${{ github.event_name == 'pull_request' && needs.changes.outputs.match != 'true' }}
+
+  mutation-ok:
+    name: Mutation OK
+    if: ${{ !cancelled() }}
+    needs: [changes, mutation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - uses: mark1russell7/template/.github/actions/gate-summary@65585918a1ed98de2cc1bcaa236f3e9fb19a7771 # main
+        with:
+          needs: ${{ toJSON(needs) }}

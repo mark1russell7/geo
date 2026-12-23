@@ -1,0 +1,10 @@
+{
+  "packages": {
+    "geo": {
+      "dir": "packages/geo",
+      "mutate": ["src/**/*.ts", "!src/**/*.test.ts", "!src/index.ts", "!src/admin1-data.ts", "!src/fips-data.ts", "!src/projection-types.ts"],
+      "vitestConfig": "vitest.mutation.config.ts",
+      "cuts": { "all": { "files": ["src/**/*.ts"], "count": 4 } }
+    }
+  }
+}
