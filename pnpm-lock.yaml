@@ -202,7 +202,7 @@ importers:
         version: 6.0.0
       '@mark1russell7/rigor-mutation':
         specifier: ^0.4.1
-        version: 0.4.3
+        version: 0.4.4
       '@mark1russell7/ste-lint':
         specifier: ^0.12.0
         version: 0.12.2
@@ -244,13 +244,13 @@ importers:
         version: link:../geo
       '@mark1russell7/rigor-bench':
         specifier: ^0.5.1
-        version: 0.5.3(esbuild@0.28.2)
+        version: 0.5.4(esbuild@0.28.2)
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
         version: 0.2.12
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.4
-        version: 0.2.48
+        version: 0.2.49
       geo-base:
         specifier: npm:@mark1russell7/geo@0.3.1
         version: '@mark1russell7/geo@0.3.1'
@@ -294,7 +294,7 @@ importers:
         version: 6.0.0
       '@mark1russell7/rigor-testkit':
         specifier: ^0.3.1
-        version: 0.3.1(@opentelemetry/api@1.10.0)(fast-check@4.11.1)(vitest@5.1.2)
+        version: 0.3.2(@opentelemetry/api@1.10.0)(fast-check@4.11.1)(vitest@5.1.2)
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.12
@@ -1119,8 +1119,8 @@ packages:
     resolution: {integrity: sha512-xdwXp7y5ZNnBVr2aIMWVgbFCoZo9NS+G3uOEAdZczyYmHk8dVVX8If9Jd1x5sfgr08tMqLWIWOyUUUN/26JiVg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-bench@0.5.3':
-    resolution: {integrity: sha512-2cdKsEmWg5zIct4tLV2d00FM6oiGqleVooaqtTP3gNx5bJYufY/5TEgHmdrqD7rz4v1aI9kWbfbw7nbQ6p7wjA==}
+  '@mark1russell7/rigor-bench@0.5.4':
+    resolution: {integrity: sha512-pW6nFl4PBYGKDBC+/pBBWCEAoEiC3hXU3JFF9s+4OdlexPOGPk2AI7aZyfRrqamNIq/7IDCtH1qAWdyK89oEdQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1133,22 +1133,22 @@ packages:
     resolution: {integrity: sha512-fxt7BQl4TgTwiG9rWSvJED9Iy5phGlx7EXZ6LSl8y4hAWeKDS7808l/s5smW4BHerFoGCdOxmYpSsiJnbkDeDg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-mutation@0.4.3':
-    resolution: {integrity: sha512-zoSuiRGjVYqH9SENQpZz+M6pijrUgQ5V1jaCZ1xqOCBRUbH2xBGW1gYQCYdKWMldSV7qtSOv2ovwNWG9OKgRjA==}
+  '@mark1russell7/rigor-mutation@0.4.4':
+    resolution: {integrity: sha512-fJ5TONR+ReeRRtTz8v/CUE59/2/Rz1PE8NP75zKsHYgihxnl2S6Wv7iL5f4VZG2lSpeJnNLBzrQNgMplz1SghA==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/rigor-statistics@0.2.48':
-    resolution: {integrity: sha512-liGprgeqbu6bOI5ufSBSwo9MjNc7nkOby4BK/uskE+yzlqBxacDr/wemt/qsT4hSAYfLPL7NEMUCTPMZV/i/Ng==}
+  '@mark1russell7/rigor-statistics@0.2.49':
+    resolution: {integrity: sha512-p0VqXvlfhwuDgb6Or6CEyUk4TX2W0y+RxeZ+8hwUl11ME5c9GCKVkBXTmQ/qfSqfDIDLkyUyoSLxXdIYYvnggg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-testkit@0.3.1':
-    resolution: {integrity: sha512-dOXSKUwGlVzIMYJGGBIL8BbpGwjdHfK3o3cgV+zp0TZGRb/1Ryv09HoUaK985GteB3GSOS+rrcHAjFi299gDNw==}
+  '@mark1russell7/rigor-testkit@0.3.2':
+    resolution: {integrity: sha512-rZ8x6DXXHl4mMv4KsvkGX+UgPUEmbPzIXB9X0O9epg9nBfBJzFxYCmN6YFcurbqxLXYeW6Xld+Ko/DgKHAYDCw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       '@mark1russell7/rigor-chaos': ^0.5.0
-      '@mark1russell7/rigor-proxy': ^0.5.3
+      '@mark1russell7/rigor-proxy': ^0.5.4
       '@opentelemetry/api': ^1.10.0
       '@opentelemetry/api-logs': ^0.213.0 || ^0.223.0
       '@opentelemetry/sdk-logs': ^3.0.0
@@ -3248,7 +3248,7 @@ snapshots:
   '@mark1russell7/algebra@0.9.18(zod@4.6.7)':
     dependencies:
       '@mark1russell7/quantity': 0.5.4(zod@4.6.7)
-      '@mark1russell7/rigor-statistics': 0.2.48
+      '@mark1russell7/rigor-statistics': 0.2.49
     optionalDependencies:
       zod: 4.6.7
 
@@ -3268,7 +3268,7 @@ snapshots:
       '@mark1russell7/algebra': 0.9.18(zod@4.6.7)
       '@mark1russell7/optional': 1.10.1
       '@mark1russell7/otel-ts': 0.16.9
-      '@mark1russell7/rigor-statistics': 0.2.48
+      '@mark1russell7/rigor-statistics': 0.2.49
     transitivePeerDependencies:
       - '@grafana/faro-web-sdk'
       - '@mark1russell7/lag'
@@ -3341,34 +3341,34 @@ snapshots:
     dependencies:
       '@mark1russell7/integer': 0.1.2
 
-  '@mark1russell7/rigor-bench@0.5.3(esbuild@0.28.2)':
+  '@mark1russell7/rigor-bench@0.5.4(esbuild@0.28.2)':
     dependencies:
       '@mark1russell7/optional': 1.10.1
       '@mark1russell7/rigor-generators': 0.2.12
-      '@mark1russell7/rigor-statistics': 0.2.48
+      '@mark1russell7/rigor-statistics': 0.2.49
       '@mark1russell7/text': 0.0.49
     optionalDependencies:
       esbuild: 0.28.2
 
   '@mark1russell7/rigor-generators@0.2.12': {}
 
-  '@mark1russell7/rigor-mutation@0.4.3':
+  '@mark1russell7/rigor-mutation@0.4.4':
     dependencies:
       '@mark1russell7/optional': 1.10.1
-      '@mark1russell7/rigor-statistics': 0.2.48
+      '@mark1russell7/rigor-statistics': 0.2.49
       '@mark1russell7/text': 0.0.49
 
-  '@mark1russell7/rigor-statistics@0.2.48':
+  '@mark1russell7/rigor-statistics@0.2.49':
     dependencies:
       '@mark1russell7/optional': 1.10.1
       '@mark1russell7/rigor-generators': 0.2.12
 
-  '@mark1russell7/rigor-testkit@0.3.1(@opentelemetry/api@1.10.0)(fast-check@4.11.1)(vitest@5.1.2)':
+  '@mark1russell7/rigor-testkit@0.3.2(@opentelemetry/api@1.10.0)(fast-check@4.11.1)(vitest@5.1.2)':
     dependencies:
       '@mark1russell7/files': 0.0.14
       '@mark1russell7/optional': 1.10.1
       '@mark1russell7/rigor-generators': 0.2.12
-      '@mark1russell7/rigor-statistics': 0.2.48
+      '@mark1russell7/rigor-statistics': 0.2.49
       '@mark1russell7/text': 0.0.49
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
@@ -3379,7 +3379,7 @@ snapshots:
     dependencies:
       '@mark1russell7/files': 0.0.13
       '@mark1russell7/optional': 1.10.1
-      '@mark1russell7/rigor-statistics': 0.2.48
+      '@mark1russell7/rigor-statistics': 0.2.49
       '@mark1russell7/text': 0.0.40
 
   '@mark1russell7/ste-lint@0.12.2':
