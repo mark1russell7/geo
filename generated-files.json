@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/@mark1russell7/conventions/schema/generated-files.schema.json",
+  "files": [
+    {
+      "kind": "record",
+      "path": "packages/geo/src/admin1-data.ts",
+      "writer": "node scripts/admin1.ts <admin1CodesASCII.txt> <wikidata.json> <date of the read>",
+      "scope": "package",
+      "reason": "The tables come from files that a person downloads, and a person reviews each new division in the diff."
+    },
+    {
+      "kind": "record",
+      "path": "packages/geo/src/fips-data.ts",
+      "writer": "node scripts/fips.ts <countryInfo.txt> <wikidata.json> <date of the read>",
+      "scope": "package",
+      "reason": "The tables come from files that a person downloads, and a person reviews each new code in the diff."
+    }
+  ]
+}
