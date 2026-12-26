@@ -93,8 +93,8 @@
     "@mark1russell7/predicates": "^0.1.5"
   },
   "devDependencies": {
-    "@mark1russell7/cue": "^2.0.0",
-    "@mark1russell7/rigor-testkit": "^0.2.0",
+    "@mark1russell7/cue": "^7.0.0",
+    "@mark1russell7/rigor-testkit": "^0.3.1",
     "@types/node": "^26.6.5",
     "@vitest/coverage-v8": "^5.0.3",
     "fast-check": "^4.10.2",

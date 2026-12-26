@@ -102,3 +102,7 @@ temp/
 *.tmp
 *.bak
 *.orig
+
+# The mutation tests (rigor-mutation): the reports and the copies of Stryker
+reports/
+.stryker-tmp/
