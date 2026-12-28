@@ -6,407 +6,260 @@
 
 ## . (dist/index.d.ts): names
 
-type BBox: dist/index.d.ts#BBox
-type BufferOptions: dist/index.d.ts#BufferOptions
-COMPASS_POINTS: dist/index.d.ts#COMPASS_POINTS
-type CircleOptions: dist/index.d.ts#CircleOptions
-type CompassPoint: dist/index.d.ts#CompassPoint
-DEFAULT_CIRCLE_VERTICES: dist/index.d.ts#DEFAULT_CIRCLE_VERTICES
-DEFAULT_GEOHASH_PRECISION: dist/index.d.ts#DEFAULT_GEOHASH_PRECISION
-DEFAULT_MAX_BUFFER_CELLS: dist/index.d.ts#DEFAULT_MAX_BUFFER_CELLS
-DEFAULT_MAX_GEOHASH_CELLS: dist/index.d.ts#DEFAULT_MAX_GEOHASH_CELLS
-DEFAULT_REFRACTION: dist/index.d.ts#DEFAULT_REFRACTION
-DEFAULT_SUN_STEP_MINUTES: dist/index.d.ts#DEFAULT_SUN_STEP_MINUTES
-DRIVE: dist/index.d.ts#DRIVE
-EARTH_MEAN_RADIUS_KM: dist/index.d.ts#EARTH_MEAN_RADIUS_KM
-EARTH_MEAN_RADIUS_METERS: dist/index.d.ts#EARTH_MEAN_RADIUS_METERS
-type Ellipsoid: dist/projection.chunk.d.ts#Ellipsoid
-type Feature: dist/geojson.chunk.d.ts#Feature
-type FeatureCollection: dist/geojson.chunk.d.ts#FeatureCollection
-GEOHASH_ALPHABET: dist/index.d.ts#GEOHASH_ALPHABET
-GeoError: dist/point.chunk.d.ts#GeoError
-type GeoErrorCode: dist/point.chunk.d.ts#GeoErrorCode
-type GeoJson: dist/geojson.chunk.d.ts#GeoJson
-type GeoJsonBBox: dist/geojson.chunk.d.ts#GeoJsonBBox
-type GeoJsonObject: dist/geojson.chunk.d.ts#GeoJsonObject
-type GeoJsonProperties: dist/geojson.chunk.d.ts#GeoJsonProperties
-type GeodesicDirect: dist/projection.chunk.d.ts#GeodesicDirect
-type GeodesicInverse: dist/projection.chunk.d.ts#GeodesicInverse
-type GeohashCell: dist/index.d.ts#GeohashCell
-type GeohashDirection: dist/index.d.ts#GeohashDirection
-type GeohashNeighbors: dist/index.d.ts#GeohashNeighbors
-type Geometry: dist/geojson.chunk.d.ts#Geometry
-type GeometryCollection: dist/geojson.chunk.d.ts#GeometryCollection
-type GridAxis: dist/index.d.ts#GridAxis
-type GridRegionOptions: dist/index.d.ts#GridRegionOptions
-type HeightPoint: dist/index.d.ts#HeightPoint
-type HorizonShadeOptions: dist/index.d.ts#HorizonShadeOptions
-type ImpliedOneway: dist/index.d.ts#ImpliedOneway
-type LatLon: dist/point.chunk.d.ts#LatLon
-type LengthNearLines: dist/index.d.ts#LengthNearLines
-type LineOptions: dist/index.d.ts#LineOptions
-type LinePart: dist/index.d.ts#LinePart
-type LineReference: dist/index.d.ts#LineReference
-type LineSide: dist/index.d.ts#LineSide
-type LineString: dist/geojson.chunk.d.ts#LineString
-MAX_CIRCLE_VERTICES: dist/index.d.ts#MAX_CIRCLE_VERTICES
-MAX_DENSIFY_POSITIONS: dist/index.d.ts#MAX_DENSIFY_POSITIONS
-MAX_GEOHASH_PRECISION: dist/index.d.ts#MAX_GEOHASH_PRECISION
-MAX_GEOJSON_DEPTH: dist/geojson.chunk.d.ts#MAX_GEOJSON_DEPTH
-MAX_GEOMETRY_LONGITUDE: dist/index.d.ts#MAX_GEOMETRY_LONGITUDE
-MIN_SUN_STEP_MINUTES: dist/index.d.ts#MIN_SUN_STEP_MINUTES
-type MultiLineString: dist/geojson.chunk.d.ts#MultiLineString
-type MultiPoint: dist/geojson.chunk.d.ts#MultiPoint
-type MultiPolygon: dist/geojson.chunk.d.ts#MultiPolygon
-type NearestNode: dist/index.d.ts#NearestNode
-type NearestOnLine: dist/index.d.ts#NearestOnLine
-ONEWAY_BACKWARD: dist/index.d.ts#ONEWAY_BACKWARD
-ONEWAY_FORWARD: dist/index.d.ts#ONEWAY_FORWARD
-type PlaneFit: dist/index.d.ts#PlaneFit
-type PlaneGradient: dist/index.d.ts#PlaneGradient
-type Point: dist/geojson.chunk.d.ts#Point
-type PointLocation: dist/index.d.ts#PointLocation
-type PointLocator: dist/index.d.ts#PointLocator
-type Polygon: dist/geojson.chunk.d.ts#Polygon
-type Position: dist/point.chunk.d.ts#Position
-type RaySample: dist/index.d.ts#RaySample
-type Region: dist/index.d.ts#Region
-type RingWinding: dist/index.d.ts#RingWinding
-type RoadEdge: dist/index.d.ts#RoadEdge
-type RoadGraph: dist/index.d.ts#RoadGraph
-type RoadGraphOptions: dist/index.d.ts#RoadGraphOptions
-type RoadNode: dist/index.d.ts#RoadNode
-type RoadSnap: dist/index.d.ts#RoadSnap
-type RouteLine: dist/index.d.ts#RouteLine
-type RouteStep: dist/index.d.ts#RouteStep
-type RouteStepsOptions: dist/index.d.ts#RouteStepsOptions
-type RouteTurn: dist/index.d.ts#RouteTurn
-SIMPLIFY_STEP_WORK: dist/index.d.ts#SIMPLIFY_STEP_WORK
-SUNRISE_ALTITUDE_DEG: dist/index.d.ts#SUNRISE_ALTITUDE_DEG
-type Sight: dist/index.d.ts#Sight
-type SightOptions: dist/index.d.ts#SightOptions
-type SimplifySteps: dist/index.d.ts#SimplifySteps
-type SlopeAspect: dist/index.d.ts#SlopeAspect
-type SlopeAspectOptions: dist/index.d.ts#SlopeAspectOptions
-type SnapOptions: dist/index.d.ts#SnapOptions
-type SunDay: dist/index.d.ts#SunDay
-type SunDayOptions: dist/index.d.ts#SunDayOptions
-type SunPathOptions: dist/index.d.ts#SunPathOptions
-type SunPosition: dist/index.d.ts#SunPosition
-type SunStep: dist/index.d.ts#SunStep
-TRAVEL_MODES: dist/index.d.ts#TRAVEL_MODES
-TURN_DEGREES: dist/index.d.ts#TURN_DEGREES
-type TravelMode: dist/index.d.ts#TravelMode
-type TurnDegrees: dist/index.d.ts#TurnDegrees
-US_STATES: dist/index.d.ts#US_STATES
-US_STATE_BOX_MARGIN_KM: dist/index.d.ts#US_STATE_BOX_MARGIN_KM
-type UnitVector: dist/index.d.ts#UnitVector
-type UsState: dist/index.d.ts#UsState
-type UsStateKind: dist/index.d.ts#UsStateKind
-type ValueGrid: dist/index.d.ts#ValueGrid
-type Viewshed: dist/index.d.ts#Viewshed
-WALK: dist/index.d.ts#WALK
-WGS84: dist/projection.chunk.d.ts#WGS84
-type WayAccess: dist/index.d.ts#WayAccess
-areaSquareMeters: dist/index.d.ts#areaSquareMeters
-bboxCenter: dist/index.d.ts#bboxCenter
-bboxContains: dist/index.d.ts#bboxContains
-bboxGrowKm: dist/index.d.ts#bboxGrowKm
-bboxGrowMeters: dist/index.d.ts#bboxGrowMeters
-bboxIntersects: dist/index.d.ts#bboxIntersects
-bboxOfGeoJson: dist/index.d.ts#bboxOfGeoJson
-bboxOfPoints: dist/index.d.ts#bboxOfPoints
-beamRatio: dist/index.d.ts#beamRatio
-bufferKm: dist/index.d.ts#bufferKm
-bufferMeters: dist/index.d.ts#bufferMeters
-centralAngleRadians: dist/index.d.ts#centralAngleRadians
-circleKm: dist/index.d.ts#circleKm
-circleMeters: dist/index.d.ts#circleMeters
-commonAreaSquareMeters: dist/index.d.ts#commonAreaSquareMeters
-compassPoint: dist/index.d.ts#compassPoint
-decodeGeohash: dist/index.d.ts#decodeGeohash
-densify: dist/index.d.ts#densify
-destinationKm: dist/index.d.ts#destinationKm
-destinationMeters: dist/index.d.ts#destinationMeters
-distanceBetweenGeometriesKm: dist/index.d.ts#distanceBetweenGeometriesKm
-distanceBetweenGeometriesMeters: dist/index.d.ts#distanceBetweenGeometriesMeters
-distanceKm: dist/index.d.ts#distanceKm
-distanceMeters: dist/index.d.ts#distanceMeters
-distanceToGeometryKm: dist/index.d.ts#distanceToGeometryKm
-distanceToGeometryMeters: dist/index.d.ts#distanceToGeometryMeters
-followsRightHandRule: dist/index.d.ts#followsRightHandRule
-fromGeoJsonBBox: dist/index.d.ts#fromGeoJsonBBox
-fromPosition: dist/point.chunk.d.ts#fromPosition
-fromUnitVector: dist/index.d.ts#fromUnitVector
-geodesicDirect: dist/projection.chunk.d.ts#geodesicDirect
-geodesicInverse: dist/projection.chunk.d.ts#geodesicInverse
-geohash: dist/index.d.ts#geohash
-geohashNeighbor: dist/index.d.ts#geohashNeighbor
-geohashNeighbors: dist/index.d.ts#geohashNeighbors
-geohashesInBBox: dist/index.d.ts#geohashesInBBox
-gridRegion: dist/index.d.ts#gridRegion
-groupsWithinKm: dist/index.d.ts#groupsWithinKm
-horizonAngle: dist/index.d.ts#horizonAngle
-horizonAt: dist/index.d.ts#horizonAt
-horizonShade: dist/index.d.ts#horizonShade
-initialBearing: dist/index.d.ts#initialBearing
-intermediatePoint: dist/index.d.ts#intermediatePoint
-joinLines: dist/index.d.ts#joinLines
-latLon: dist/point.chunk.d.ts#latLon
-lengthNearLines: dist/index.d.ts#lengthNearLines
-lineOfSight: dist/index.d.ts#lineOfSight
-lineReference: dist/index.d.ts#lineReference
-locatePoint: dist/index.d.ts#locatePoint
-nearestNode: dist/index.d.ts#nearestNode
-nearestOnLine: dist/index.d.ts#nearestOnLine
-normalizeLon: dist/point.chunk.d.ts#normalizeLon
-overlapAreaSquareMeters: dist/index.d.ts#overlapAreaSquareMeters
-parseGeoJson: dist/geojson.chunk.d.ts#parseGeoJson
-parseGeometry: dist/geojson.chunk.d.ts#parseGeometry
-parseLatLon: dist/point.chunk.d.ts#parseLatLon
-planeFit: dist/index.d.ts#planeFit
-pointAlongLine: dist/index.d.ts#pointAlongLine
-pointLocator: dist/index.d.ts#pointLocator
-polygonIntersectsBBox: dist/index.d.ts#polygonIntersectsBBox
-polygonsIntersect: dist/index.d.ts#polygonsIntersect
-regionSimplifier: dist/index.d.ts#regionSimplifier
-rewind: dist/index.d.ts#rewind
-ringWinding: dist/index.d.ts#ringWinding
-roadGraph: dist/index.d.ts#roadGraph
-routeLine: dist/index.d.ts#routeLine
-routeSteps: dist/index.d.ts#routeSteps
-simplifyLines: dist/index.d.ts#simplifyLines
-simplifyRegions: dist/index.d.ts#simplifyRegions
-simplifyRegionsSteps: dist/index.d.ts#simplifyRegionsSteps
-slopeAspect: dist/index.d.ts#slopeAspect
-snapToRoad: dist/index.d.ts#snapToRoad
-sunDay: dist/index.d.ts#sunDay
-sunPath: dist/index.d.ts#sunPath
-sunPosition: dist/index.d.ts#sunPosition
-toGeoJsonBBox: dist/index.d.ts#toGeoJsonBBox
-toPosition: dist/point.chunk.d.ts#toPosition
-toUnitVector: dist/index.d.ts#toUnitVector
-usState: dist/index.d.ts#usState
-usStateBox: dist/index.d.ts#usStateBox
-usStatesNear: dist/index.d.ts#usStatesNear
-viewshed: dist/index.d.ts#viewshed
-wayAccess: dist/index.d.ts#wayAccess
+type BBox: .#BBox
+type BufferOptions: .#BufferOptions
+COMPASS_POINTS: .#COMPASS_POINTS
+type CircleOptions: .#CircleOptions
+type CompassPoint: .#CompassPoint
+DEFAULT_CIRCLE_VERTICES: .#DEFAULT_CIRCLE_VERTICES
+DEFAULT_GEOHASH_PRECISION: .#DEFAULT_GEOHASH_PRECISION
+DEFAULT_MAX_BUFFER_CELLS: .#DEFAULT_MAX_BUFFER_CELLS
+DEFAULT_MAX_GEOHASH_CELLS: .#DEFAULT_MAX_GEOHASH_CELLS
+DEFAULT_REFRACTION: .#DEFAULT_REFRACTION
+DEFAULT_SUN_STEP_MINUTES: .#DEFAULT_SUN_STEP_MINUTES
+DRIVE: .#DRIVE
+EARTH_MEAN_RADIUS_KM: .#EARTH_MEAN_RADIUS_KM
+EARTH_MEAN_RADIUS_METERS: .#EARTH_MEAN_RADIUS_METERS
+type Ellipsoid: .#Ellipsoid
+type Feature: .#Feature
+type FeatureCollection: .#FeatureCollection
+GEOHASH_ALPHABET: .#GEOHASH_ALPHABET
+GeoError: .#GeoError
+type GeoErrorCode: .#GeoErrorCode
+type GeoJson: .#GeoJson
+type GeoJsonBBox: .#GeoJsonBBox
+type GeoJsonObject: .#GeoJsonObject
+type GeoJsonProperties: .#GeoJsonProperties
+type GeodesicDirect: .#GeodesicDirect
+type GeodesicInverse: .#GeodesicInverse
+type GeohashCell: .#GeohashCell
+type GeohashDirection: .#GeohashDirection
+type GeohashNeighbors: .#GeohashNeighbors
+type Geometry: .#Geometry
+type GeometryCollection: .#GeometryCollection
+type GridAxis: .#GridAxis
+type GridRegionOptions: .#GridRegionOptions
+type HeightPoint: .#HeightPoint
+type HorizonShadeOptions: .#HorizonShadeOptions
+type ImpliedOneway: .#ImpliedOneway
+type LatLon: .#LatLon
+type LengthNearLines: .#LengthNearLines
+type LineOptions: .#LineOptions
+type LinePart: .#LinePart
+type LineReference: .#LineReference
+type LineSide: .#LineSide
+type LineString: .#LineString
+MAX_CIRCLE_VERTICES: .#MAX_CIRCLE_VERTICES
+MAX_DENSIFY_POSITIONS: .#MAX_DENSIFY_POSITIONS
+MAX_GEOHASH_PRECISION: .#MAX_GEOHASH_PRECISION
+MAX_GEOJSON_DEPTH: .#MAX_GEOJSON_DEPTH
+MAX_GEOMETRY_LONGITUDE: .#MAX_GEOMETRY_LONGITUDE
+MIN_SUN_STEP_MINUTES: .#MIN_SUN_STEP_MINUTES
+type MultiLineString: .#MultiLineString
+type MultiPoint: .#MultiPoint
+type MultiPolygon: .#MultiPolygon
+type NearestNode: .#NearestNode
+type NearestOnLine: .#NearestOnLine
+ONEWAY_BACKWARD: .#ONEWAY_BACKWARD
+ONEWAY_FORWARD: .#ONEWAY_FORWARD
+type PlaneFit: .#PlaneFit
+type PlaneGradient: .#PlaneGradient
+type Point: .#Point
+type PointLocation: .#PointLocation
+type PointLocator: .#PointLocator
+type Polygon: .#Polygon
+type Position: .#Position
+type RaySample: .#RaySample
+type Region: .#Region
+type RingWinding: .#RingWinding
+type RoadEdge: .#RoadEdge
+type RoadGraph: .#RoadGraph
+type RoadGraphOptions: .#RoadGraphOptions
+type RoadNode: .#RoadNode
+type RoadSnap: .#RoadSnap
+type RouteLine: .#RouteLine
+type RouteStep: .#RouteStep
+type RouteStepsOptions: .#RouteStepsOptions
+type RouteTurn: .#RouteTurn
+SIMPLIFY_STEP_WORK: .#SIMPLIFY_STEP_WORK
+SUNRISE_ALTITUDE_DEG: .#SUNRISE_ALTITUDE_DEG
+type Sight: .#Sight
+type SightOptions: .#SightOptions
+type SimplifySteps: .#SimplifySteps
+type SlopeAspect: .#SlopeAspect
+type SlopeAspectOptions: .#SlopeAspectOptions
+type SnapOptions: .#SnapOptions
+type SunDay: .#SunDay
+type SunDayOptions: .#SunDayOptions
+type SunPathOptions: .#SunPathOptions
+type SunPosition: .#SunPosition
+type SunStep: .#SunStep
+TRAVEL_MODES: .#TRAVEL_MODES
+TURN_DEGREES: .#TURN_DEGREES
+type TravelMode: .#TravelMode
+type TurnDegrees: .#TurnDegrees
+US_STATES: .#US_STATES
+US_STATE_BOX_MARGIN_KM: .#US_STATE_BOX_MARGIN_KM
+type UnitVector: .#UnitVector
+type UsState: .#UsState
+type UsStateKind: .#UsStateKind
+type ValueGrid: .#ValueGrid
+type Viewshed: .#Viewshed
+WALK: .#WALK
+WGS84: .#WGS84
+type WayAccess: .#WayAccess
+areaSquareMeters: .#areaSquareMeters
+bboxCenter: .#bboxCenter
+bboxContains: .#bboxContains
+bboxGrowKm: .#bboxGrowKm
+bboxGrowMeters: .#bboxGrowMeters
+bboxIntersects: .#bboxIntersects
+bboxOfGeoJson: .#bboxOfGeoJson
+bboxOfPoints: .#bboxOfPoints
+beamRatio: .#beamRatio
+bufferKm: .#bufferKm
+bufferMeters: .#bufferMeters
+centralAngleRadians: .#centralAngleRadians
+circleKm: .#circleKm
+circleMeters: .#circleMeters
+commonAreaSquareMeters: .#commonAreaSquareMeters
+compassPoint: .#compassPoint
+decodeGeohash: .#decodeGeohash
+densify: .#densify
+destinationKm: .#destinationKm
+destinationMeters: .#destinationMeters
+distanceBetweenGeometriesKm: .#distanceBetweenGeometriesKm
+distanceBetweenGeometriesMeters: .#distanceBetweenGeometriesMeters
+distanceKm: .#distanceKm
+distanceMeters: .#distanceMeters
+distanceToGeometryKm: .#distanceToGeometryKm
+distanceToGeometryMeters: .#distanceToGeometryMeters
+followsRightHandRule: .#followsRightHandRule
+fromGeoJsonBBox: .#fromGeoJsonBBox
+fromPosition: .#fromPosition
+fromUnitVector: .#fromUnitVector
+geodesicDirect: .#geodesicDirect
+geodesicInverse: .#geodesicInverse
+geohash: .#geohash
+geohashNeighbor: .#geohashNeighbor
+geohashNeighbors: .#geohashNeighbors
+geohashesInBBox: .#geohashesInBBox
+gridRegion: .#gridRegion
+groupsWithinKm: .#groupsWithinKm
+horizonAngle: .#horizonAngle
+horizonAt: .#horizonAt
+horizonShade: .#horizonShade
+initialBearing: .#initialBearing
+intermediatePoint: .#intermediatePoint
+joinLines: .#joinLines
+latLon: .#latLon
+lengthNearLines: .#lengthNearLines
+lineOfSight: .#lineOfSight
+lineReference: .#lineReference
+locatePoint: .#locatePoint
+nearestNode: .#nearestNode
+nearestOnLine: .#nearestOnLine
+normalizeLon: .#normalizeLon
+overlapAreaSquareMeters: .#overlapAreaSquareMeters
+parseGeoJson: .#parseGeoJson
+parseGeometry: .#parseGeometry
+parseLatLon: .#parseLatLon
+planeFit: .#planeFit
+pointAlongLine: .#pointAlongLine
+pointLocator: .#pointLocator
+polygonIntersectsBBox: .#polygonIntersectsBBox
+polygonsIntersect: .#polygonsIntersect
+regionSimplifier: .#regionSimplifier
+rewind: .#rewind
+ringWinding: .#ringWinding
+roadGraph: .#roadGraph
+routeLine: .#routeLine
+routeSteps: .#routeSteps
+simplifyLines: .#simplifyLines
+simplifyRegions: .#simplifyRegions
+simplifyRegionsSteps: .#simplifyRegionsSteps
+slopeAspect: .#slopeAspect
+snapToRoad: .#snapToRoad
+sunDay: .#sunDay
+sunPath: .#sunPath
+sunPosition: .#sunPosition
+toGeoJsonBBox: .#toGeoJsonBBox
+toPosition: .#toPosition
+toUnitVector: .#toUnitVector
+usState: .#usState
+usStateBox: .#usStateBox
+usStatesNear: .#usStatesNear
+viewshed: .#viewshed
+wayAccess: .#wayAccess
 
 ## ./projection (dist/projection.d.ts): names
 
-type ConformalDefinition: dist/projection.chunk.d.ts#ConformalDefinition
-GRS80: dist/projection.chunk.d.ts#GRS80
-type LambertConformalConicDefinition: dist/projection.chunk.d.ts#LambertConformalConicDefinition
-PLANE_UNIT_METERS: dist/projection.chunk.d.ts#PLANE_UNIT_METERS
-type PlanePoint: dist/projection.chunk.d.ts#PlanePoint
-type PlaneUnit: dist/projection.chunk.d.ts#PlaneUnit
-type Projection: dist/projection.chunk.d.ts#Projection
-type ProjectionScale: dist/projection.chunk.d.ts#ProjectionScale
-STATE_PLANE_ZONES: dist/projection.chunk.d.ts#STATE_PLANE_ZONES
-type StatePlaneZone: dist/projection.chunk.d.ts#StatePlaneZone
-type TransverseMercatorDefinition: dist/projection.chunk.d.ts#TransverseMercatorDefinition
-WEB_MERCATOR: dist/projection.chunk.d.ts#WEB_MERCATOR
-WEB_MERCATOR_MAX_LATITUDE: dist/projection.chunk.d.ts#WEB_MERCATOR_MAX_LATITUDE
-WEB_MERCATOR_MAX_METERS: dist/projection.chunk.d.ts#WEB_MERCATOR_MAX_METERS
-azimuthalEquidistant: dist/projection.chunk.d.ts#azimuthalEquidistant
-conformalProjection: dist/projection.chunk.d.ts#conformalProjection
-fromStatePlane: dist/projection.chunk.d.ts#fromStatePlane
-lambertConformalConic: dist/projection.chunk.d.ts#lambertConformalConic
-statePlaneProjection: dist/projection.chunk.d.ts#statePlaneProjection
-statePlaneZone: dist/projection.chunk.d.ts#statePlaneZone
-toStatePlane: dist/projection.chunk.d.ts#toStatePlane
-transverseMercator: dist/projection.chunk.d.ts#transverseMercator
+type ConformalDefinition: ./projection#ConformalDefinition
+GRS80: ./projection#GRS80
+type LambertConformalConicDefinition: ./projection#LambertConformalConicDefinition
+PLANE_UNIT_METERS: ./projection#PLANE_UNIT_METERS
+type PlanePoint: ./projection#PlanePoint
+type PlaneUnit: ./projection#PlaneUnit
+type Projection: ./projection#Projection
+type ProjectionScale: ./projection#ProjectionScale
+STATE_PLANE_ZONES: ./projection#STATE_PLANE_ZONES
+type StatePlaneZone: ./projection#StatePlaneZone
+type TransverseMercatorDefinition: ./projection#TransverseMercatorDefinition
+WEB_MERCATOR: ./projection#WEB_MERCATOR
+WEB_MERCATOR_MAX_LATITUDE: ./projection#WEB_MERCATOR_MAX_LATITUDE
+WEB_MERCATOR_MAX_METERS: ./projection#WEB_MERCATOR_MAX_METERS
+azimuthalEquidistant: ./projection#azimuthalEquidistant
+conformalProjection: ./projection#conformalProjection
+fromStatePlane: ./projection#fromStatePlane
+lambertConformalConic: ./projection#lambertConformalConic
+statePlaneProjection: ./projection#statePlaneProjection
+statePlaneZone: ./projection#statePlaneZone
+toStatePlane: ./projection#toStatePlane
+transverseMercator: ./projection#transverseMercator
 
 ## ./shapefile (dist/shapefile.d.ts): names
 
-DbfField: dist/shapefile.d.ts#DbfField
-DbfHeader: dist/shapefile.d.ts#DbfHeader
-DbfValue: dist/shapefile.d.ts#DbfValue
-SHAPE_TYPES: dist/shapefile.d.ts#SHAPE_TYPES
-SHP_HEADER_BYTES: dist/shapefile.d.ts#SHP_HEADER_BYTES
-SHP_RECORD_HEADER_BYTES: dist/shapefile.d.ts#SHP_RECORD_HEADER_BYTES
-ShapeBox: dist/shapefile.d.ts#ShapeBox
-ShapeKind: dist/shapefile.d.ts#ShapeKind
-ShpHeader: dist/shapefile.d.ts#ShpHeader
-ShpRecord: dist/shapefile.d.ts#ShpRecord
-dbfRecordOffset: dist/shapefile.d.ts#dbfRecordOffset
-readDbfHeader: dist/shapefile.d.ts#readDbfHeader
-readDbfRecord: dist/shapefile.d.ts#readDbfRecord
-readShpHeader: dist/shapefile.d.ts#readShpHeader
-readShpRecord: dist/shapefile.d.ts#readShpRecord
-shapeGeometry: dist/shapefile.d.ts#shapeGeometry
-shapeKind: dist/shapefile.d.ts#shapeKind
-shpRecordBytes: dist/shapefile.d.ts#shpRecordBytes
+DbfField: ./shapefile#DbfField
+DbfHeader: ./shapefile#DbfHeader
+DbfValue: ./shapefile#DbfValue
+SHAPE_TYPES: ./shapefile#SHAPE_TYPES
+SHP_HEADER_BYTES: ./shapefile#SHP_HEADER_BYTES
+SHP_RECORD_HEADER_BYTES: ./shapefile#SHP_RECORD_HEADER_BYTES
+ShapeBox: ./shapefile#ShapeBox
+ShapeKind: ./shapefile#ShapeKind
+ShpHeader: ./shapefile#ShpHeader
+ShpRecord: ./shapefile#ShpRecord
+dbfRecordOffset: ./shapefile#dbfRecordOffset
+readDbfHeader: ./shapefile#readDbfHeader
+readDbfRecord: ./shapefile#readDbfRecord
+readShpHeader: ./shapefile#readShpHeader
+readShpRecord: ./shapefile#readShpRecord
+shapeGeometry: ./shapefile#shapeGeometry
+shapeKind: ./shapefile#shapeKind
+shpRecordBytes: ./shapefile#shpRecordBytes
 
 ## ./admin1 (dist/admin1.d.ts): names
 
-ADMIN1: dist/admin1.d.ts#ADMIN1
-ADMIN1_SOURCES: dist/admin1.d.ts#ADMIN1_SOURCES
-Admin1: dist/admin1.d.ts#Admin1
-Admin1Source: dist/admin1.d.ts#Admin1Source
-admin1OfGeonameId: dist/admin1.d.ts#admin1OfGeonameId
-admin1OfIso3166: dist/admin1.d.ts#admin1OfIso3166
+ADMIN1: ./admin1#ADMIN1
+ADMIN1_SOURCES: ./admin1#ADMIN1_SOURCES
+Admin1: ./admin1#Admin1
+Admin1Source: ./admin1#Admin1Source
+admin1OfGeonameId: ./admin1#admin1OfGeonameId
+admin1OfIso3166: ./admin1#admin1OfIso3166
 
 ## ./fips (dist/fips.d.ts): names
 
-FIPS_COUNTRIES: dist/fips.d.ts#FIPS_COUNTRIES
-FIPS_SOURCES: dist/fips.d.ts#FIPS_SOURCES
-FipsCountry: dist/fips.d.ts#FipsCountry
-FipsRule: dist/fips.d.ts#FipsRule
-FipsSource: dist/fips.d.ts#FipsSource
-countryOfFips: dist/fips.d.ts#countryOfFips
-fipsOfCountry: dist/fips.d.ts#fipsOfCountry
+FIPS_COUNTRIES: ./fips#FIPS_COUNTRIES
+FIPS_SOURCES: ./fips#FIPS_SOURCES
+FipsCountry: ./fips#FipsCountry
+FipsRule: ./fips#FipsRule
+FipsSource: ./fips#FipsSource
+countryOfFips: ./fips#countryOfFips
+fipsOfCountry: ./fips#fipsOfCountry
 
 ## Declarations
 
-### dist/admin1.d.ts#ADMIN1
-export declare const ADMIN1: readonly Admin1[];
-
-### dist/admin1.d.ts#ADMIN1_SOURCES
-export declare const ADMIN1_SOURCES: readonly Admin1Source[];
-
-### dist/admin1.d.ts#Admin1
-export interface Admin1 {
-  readonly geonameId: string;
-  readonly country: string;
-  readonly code: string;
-  readonly iso3166?: string;
-  readonly name: string;
-}
-
-### dist/admin1.d.ts#Admin1Source
-export interface Admin1Source {
-  readonly name: string;
-  readonly url: string;
-  readonly license: string;
-  readonly licenseUrl: string;
-  readonly read: string;
-}
-
-### dist/admin1.d.ts#admin1OfGeonameId
-export declare function admin1OfGeonameId(geonameId: string): Admin1 | undefined;
-
-### dist/admin1.d.ts#admin1OfIso3166
-export declare function admin1OfIso3166(code: string): readonly Admin1[];
-
-### dist/fips.d.ts#FIPS_COUNTRIES
-export declare const FIPS_COUNTRIES: readonly FipsCountry[];
-
-### dist/fips.d.ts#FIPS_SOURCES
-export declare const FIPS_SOURCES: readonly FipsSource[];
-
-### dist/fips.d.ts#FipsCountry
-export interface FipsCountry {
-  readonly fips: string;
-  readonly iso3166: string;
-  readonly subdivision?: string;
-  readonly rule: FipsRule;
-  readonly name: string;
-}
-
-### dist/fips.d.ts#FipsRule
-export type FipsRule = "geonames" | "subdivision" | "country";
-
-### dist/fips.d.ts#FipsSource
-export interface FipsSource {
-  readonly name: string;
-  readonly url: string;
-  readonly license: string;
-  readonly licenseUrl: string;
-  readonly read: string;
-}
-
-### dist/fips.d.ts#countryOfFips
-export declare function countryOfFips(code: string): FipsCountry | undefined;
-
-### dist/fips.d.ts#fipsOfCountry
-export declare function fipsOfCountry(code: string): readonly FipsCountry[];
-
-### dist/geojson.chunk.d.ts#Feature
-export interface Feature<G extends Geometry | null = Geometry | null, P extends GeoJsonProperties = GeoJsonProperties> extends GeoJsonObject {
-  readonly type: "Feature";
-  readonly geometry: G;
-  readonly properties: P;
-  readonly id?: string | number;
-}
-
-### dist/geojson.chunk.d.ts#FeatureCollection
-export interface FeatureCollection<F extends Feature = Feature> extends GeoJsonObject {
-  readonly type: "FeatureCollection";
-  readonly features: readonly F[];
-}
-
-### dist/geojson.chunk.d.ts#GeoJson
-export type GeoJson = Geometry | Feature | FeatureCollection;
-
-### dist/geojson.chunk.d.ts#GeoJsonBBox
-export type GeoJsonBBox = readonly [west: number, south: number, east: number, north: number] | readonly [west: number, south: number, low: number, east: number, north: number, high: number];
-
-### dist/geojson.chunk.d.ts#GeoJsonObject
-export interface GeoJsonObject {
-  readonly bbox?: GeoJsonBBox;
-}
-
-### dist/geojson.chunk.d.ts#GeoJsonProperties
-export type GeoJsonProperties = {
-  readonly [name: string]: unknown;
-} | null;
-
-### dist/geojson.chunk.d.ts#Geometry
-export type Geometry = Point | MultiPoint | LineString | MultiLineString | Polygon | MultiPolygon | GeometryCollection;
-
-### dist/geojson.chunk.d.ts#GeometryCollection
-export interface GeometryCollection extends GeoJsonObject {
-  readonly type: "GeometryCollection";
-  readonly geometries: readonly Geometry[];
-}
-
-### dist/geojson.chunk.d.ts#LineString
-export interface LineString extends GeoJsonObject {
-  readonly type: "LineString";
-  readonly coordinates: readonly Position[];
-}
-
-### dist/geojson.chunk.d.ts#MAX_GEOJSON_DEPTH
-export declare const MAX_GEOJSON_DEPTH = 32;
-
-### dist/geojson.chunk.d.ts#MultiLineString
-export interface MultiLineString extends GeoJsonObject {
-  readonly type: "MultiLineString";
-  readonly coordinates: readonly (readonly Position[])[];
-}
-
-### dist/geojson.chunk.d.ts#MultiPoint
-export interface MultiPoint extends GeoJsonObject {
-  readonly type: "MultiPoint";
-  readonly coordinates: readonly Position[];
-}
-
-### dist/geojson.chunk.d.ts#MultiPolygon
-export interface MultiPolygon extends GeoJsonObject {
-  readonly type: "MultiPolygon";
-  readonly coordinates: readonly (readonly (readonly Position[])[])[];
-}
-
-### dist/geojson.chunk.d.ts#Point
-export interface Point extends GeoJsonObject {
-  readonly type: "Point";
-  readonly coordinates: Position;
-}
-
-### dist/geojson.chunk.d.ts#Polygon
-export interface Polygon extends GeoJsonObject {
-  readonly type: "Polygon";
-  readonly coordinates: readonly (readonly Position[])[];
-}
-
-### dist/geojson.chunk.d.ts#parseGeoJson
-export declare function parseGeoJson(value: unknown): Result<GeoJson, GeoError>;
-
-### dist/geojson.chunk.d.ts#parseGeometry
-export declare function parseGeometry(value: unknown): Result<Geometry, GeoError>;
-
-### dist/index.d.ts#BBox
+### .#BBox
 interface BBox {
   readonly west: number;
   readonly south: number;
@@ -414,54 +267,113 @@ interface BBox {
   readonly north: number;
 }
 
-### dist/index.d.ts#BufferOptions
+### .#BufferOptions
 interface BufferOptions {
   readonly tolerance?: number;
   readonly maxCells?: number;
 }
 
-### dist/index.d.ts#COMPASS_POINTS
+### .#COMPASS_POINTS
 export declare const COMPASS_POINTS: readonly CompassPoint[];
 
-### dist/index.d.ts#CircleOptions
+### .#CircleOptions
 interface CircleOptions {
   readonly vertices?: number;
 }
 
-### dist/index.d.ts#CompassPoint
+### .#CompassPoint
 type CompassPoint = "N" | "NE" | "E" | "SE" | "S" | "SW" | "W" | "NW";
 
-### dist/index.d.ts#DEFAULT_CIRCLE_VERTICES
+### .#DEFAULT_CIRCLE_VERTICES
 export declare const DEFAULT_CIRCLE_VERTICES = 64;
 
-### dist/index.d.ts#DEFAULT_GEOHASH_PRECISION
+### .#DEFAULT_GEOHASH_PRECISION
 export declare const DEFAULT_GEOHASH_PRECISION = 7;
 
-### dist/index.d.ts#DEFAULT_MAX_BUFFER_CELLS
+### .#DEFAULT_MAX_BUFFER_CELLS
 export declare const DEFAULT_MAX_BUFFER_CELLS = 1e6;
 
-### dist/index.d.ts#DEFAULT_MAX_GEOHASH_CELLS
+### .#DEFAULT_MAX_GEOHASH_CELLS
 export declare const DEFAULT_MAX_GEOHASH_CELLS = 1e4;
 
-### dist/index.d.ts#DEFAULT_REFRACTION
+### .#DEFAULT_REFRACTION
 export declare const DEFAULT_REFRACTION = .13;
 
-### dist/index.d.ts#DEFAULT_SUN_STEP_MINUTES
+### .#DEFAULT_SUN_STEP_MINUTES
 export declare const DEFAULT_SUN_STEP_MINUTES = 10;
 
-### dist/index.d.ts#DRIVE
+### .#DRIVE
 export declare const DRIVE: TravelMode;
 
-### dist/index.d.ts#EARTH_MEAN_RADIUS_KM
+### .#EARTH_MEAN_RADIUS_KM
 export declare const EARTH_MEAN_RADIUS_KM = 6371.0088;
 
-### dist/index.d.ts#EARTH_MEAN_RADIUS_METERS
+### .#EARTH_MEAN_RADIUS_METERS
 export declare const EARTH_MEAN_RADIUS_METERS = 6371008.8;
 
-### dist/index.d.ts#GEOHASH_ALPHABET
+### .#Ellipsoid
+export interface Ellipsoid {
+  readonly equatorialRadiusMeters: number;
+  readonly flattening: number;
+}
+
+### .#Feature
+export interface Feature<G extends Geometry | null = Geometry | null, P extends GeoJsonProperties = GeoJsonProperties> extends GeoJsonObject {
+  readonly type: "Feature";
+  readonly geometry: G;
+  readonly properties: P;
+  readonly id?: string | number;
+}
+
+### .#FeatureCollection
+export interface FeatureCollection<F extends Feature = Feature> extends GeoJsonObject {
+  readonly type: "FeatureCollection";
+  readonly features: readonly F[];
+}
+
+### .#GEOHASH_ALPHABET
 export declare const GEOHASH_ALPHABET = "0123456789bcdefghjkmnpqrstuvwxyz";
 
-### dist/index.d.ts#GeohashCell
+### .#GeoError
+export declare class GeoError extends RangeError {
+  readonly code: GeoErrorCode;
+  readonly path: string;
+  constructor(code: GeoErrorCode, message: string, path?: string);
+}
+
+### .#GeoErrorCode
+export type GeoErrorCode = "not-finite" | "latitude-range" | "longitude-range" | "not-a-point" | "geojson-type" | "geojson-member" | "position" | "too-few-positions" | "ring-not-closed" | "too-deep" | "bbox" | "geohash-precision" | "geohash-length" | "geohash-character" | "too-many-cells" | "max-cells" | "radius" | "tolerance" | "vertices" | "vector" | "step" | "travel-mode" | "route" | "date" | "altitude" | "shapefile" | "horizon" | "projection";
+
+### .#GeoJson
+export type GeoJson = Geometry | Feature | FeatureCollection;
+
+### .#GeoJsonBBox
+export type GeoJsonBBox = readonly [west: number, south: number, east: number, north: number] | readonly [west: number, south: number, low: number, east: number, north: number, high: number];
+
+### .#GeoJsonObject
+export interface GeoJsonObject {
+  readonly bbox?: GeoJsonBBox;
+}
+
+### .#GeoJsonProperties
+export type GeoJsonProperties = {
+  readonly [name: string]: unknown;
+} | null;
+
+### .#GeodesicDirect
+export interface GeodesicDirect {
+  readonly point: LatLon;
+  readonly finalBearing: number;
+}
+
+### .#GeodesicInverse
+export interface GeodesicInverse {
+  readonly meters: number;
+  readonly initialBearing: number;
+  readonly finalBearing: number;
+}
+
+### .#GeohashCell
 interface GeohashCell {
   readonly south: number;
   readonly west: number;
@@ -470,10 +382,10 @@ interface GeohashCell {
   readonly center: LatLon;
 }
 
-### dist/index.d.ts#GeohashDirection
+### .#GeohashDirection
 type GeohashDirection = "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw";
 
-### dist/index.d.ts#GeohashNeighbors
+### .#GeohashNeighbors
 type GeohashNeighbors = {
   readonly n: string | undefined;
   readonly ne: string | undefined;
@@ -485,56 +397,71 @@ type GeohashNeighbors = {
   readonly nw: string | undefined;
 };
 
-### dist/index.d.ts#GridAxis
+### .#Geometry
+export type Geometry = Point | MultiPoint | LineString | MultiLineString | Polygon | MultiPolygon | GeometryCollection;
+
+### .#GeometryCollection
+export interface GeometryCollection extends GeoJsonObject {
+  readonly type: "GeometryCollection";
+  readonly geometries: readonly Geometry[];
+}
+
+### .#GridAxis
 interface GridAxis {
   readonly start: number;
   readonly stop: number;
   readonly num: number;
 }
 
-### dist/index.d.ts#GridRegionOptions
+### .#GridRegionOptions
 interface GridRegionOptions {
   readonly toleranceKm?: number;
   readonly radiusKm?: number;
 }
 
-### dist/index.d.ts#HeightPoint
+### .#HeightPoint
 interface HeightPoint {
   readonly x: number;
   readonly y: number;
   readonly z: number;
 }
 
-### dist/index.d.ts#HorizonShadeOptions
+### .#HorizonShadeOptions
 interface HorizonShadeOptions {
   readonly base?: readonly number[] | undefined;
 }
 
-### dist/index.d.ts#ImpliedOneway
+### .#ImpliedOneway
 interface ImpliedOneway {
   readonly tag: string;
   readonly values: readonly string[];
 }
 
-### dist/index.d.ts#LengthNearLines
+### .#LatLon
+export interface LatLon {
+  readonly lat: number;
+  readonly lon: number;
+}
+
+### .#LengthNearLines
 interface LengthNearLines {
   readonly meters: number;
   readonly lengthMeters: number;
   readonly parts: readonly LinePart[];
 }
 
-### dist/index.d.ts#LineOptions
+### .#LineOptions
 interface LineOptions {
   readonly projection?: Projection;
 }
 
-### dist/index.d.ts#LinePart
+### .#LinePart
 interface LinePart {
   readonly fromMeters: number;
   readonly toMeters: number;
 }
 
-### dist/index.d.ts#LineReference
+### .#LineReference
 interface LineReference {
   readonly projection: Projection;
   readonly lengthMeters: number;
@@ -542,31 +469,58 @@ interface LineReference {
   readonly pointAt: (alongMeters: number, offsetMeters?: number) => LatLon;
 }
 
-### dist/index.d.ts#LineSide
+### .#LineSide
 type LineSide = -1 | 0 | 1;
 
-### dist/index.d.ts#MAX_CIRCLE_VERTICES
+### .#LineString
+export interface LineString extends GeoJsonObject {
+  readonly type: "LineString";
+  readonly coordinates: readonly Position[];
+}
+
+### .#MAX_CIRCLE_VERTICES
 export declare const MAX_CIRCLE_VERTICES = 65536;
 
-### dist/index.d.ts#MAX_DENSIFY_POSITIONS
+### .#MAX_DENSIFY_POSITIONS
 export declare const MAX_DENSIFY_POSITIONS = 1e6;
 
-### dist/index.d.ts#MAX_GEOHASH_PRECISION
+### .#MAX_GEOHASH_PRECISION
 export declare const MAX_GEOHASH_PRECISION = 12;
 
-### dist/index.d.ts#MAX_GEOMETRY_LONGITUDE
+### .#MAX_GEOJSON_DEPTH
+export declare const MAX_GEOJSON_DEPTH = 32;
+
+### .#MAX_GEOMETRY_LONGITUDE
 export declare const MAX_GEOMETRY_LONGITUDE = 540;
 
-### dist/index.d.ts#MIN_SUN_STEP_MINUTES
+### .#MIN_SUN_STEP_MINUTES
 export declare const MIN_SUN_STEP_MINUTES = .01;
 
-### dist/index.d.ts#NearestNode
+### .#MultiLineString
+export interface MultiLineString extends GeoJsonObject {
+  readonly type: "MultiLineString";
+  readonly coordinates: readonly (readonly Position[])[];
+}
+
+### .#MultiPoint
+export interface MultiPoint extends GeoJsonObject {
+  readonly type: "MultiPoint";
+  readonly coordinates: readonly Position[];
+}
+
+### .#MultiPolygon
+export interface MultiPolygon extends GeoJsonObject {
+  readonly type: "MultiPolygon";
+  readonly coordinates: readonly (readonly (readonly Position[])[])[];
+}
+
+### .#NearestNode
 interface NearestNode {
   readonly node: RoadNode;
   readonly meters: number;
 }
 
-### dist/index.d.ts#NearestOnLine
+### .#NearestOnLine
 interface NearestOnLine {
   readonly point: LatLon;
   readonly meters: number;
@@ -574,42 +528,57 @@ interface NearestOnLine {
   readonly side: LineSide;
 }
 
-### dist/index.d.ts#ONEWAY_BACKWARD
+### .#ONEWAY_BACKWARD
 export declare const ONEWAY_BACKWARD: readonly string[];
 
-### dist/index.d.ts#ONEWAY_FORWARD
+### .#ONEWAY_FORWARD
 export declare const ONEWAY_FORWARD: readonly string[];
 
-### dist/index.d.ts#PlaneFit
+### .#PlaneFit
 interface PlaneFit extends PlaneGradient {
   readonly rmsMeters: number;
 }
 
-### dist/index.d.ts#PlaneGradient
+### .#PlaneGradient
 interface PlaneGradient {
   readonly east: number;
   readonly north: number;
 }
 
-### dist/index.d.ts#PointLocation
+### .#Point
+export interface Point extends GeoJsonObject {
+  readonly type: "Point";
+  readonly coordinates: Position;
+}
+
+### .#PointLocation
 type PointLocation = "inside" | "boundary" | "outside";
 
-### dist/index.d.ts#PointLocator
+### .#PointLocator
 type PointLocator = (point: LatLon) => PointLocation;
 
-### dist/index.d.ts#RaySample
+### .#Polygon
+export interface Polygon extends GeoJsonObject {
+  readonly type: "Polygon";
+  readonly coordinates: readonly (readonly Position[])[];
+}
+
+### .#Position
+export type Position = readonly [lon: number, lat: number, ...rest: number[]];
+
+### .#RaySample
 interface RaySample {
   readonly distanceMeters: number;
   readonly heightMeters: number | null;
 }
 
-### dist/index.d.ts#Region
+### .#Region
 type Region = Polygon | MultiPolygon;
 
-### dist/index.d.ts#RingWinding
+### .#RingWinding
 type RingWinding = "counterclockwise" | "clockwise" | "degenerate";
 
-### dist/index.d.ts#RoadEdge
+### .#RoadEdge
 interface RoadEdge {
   readonly from: string;
   readonly to: string;
@@ -620,27 +589,27 @@ interface RoadEdge {
   readonly segment: number;
 }
 
-### dist/index.d.ts#RoadGraph
+### .#RoadGraph
 interface RoadGraph {
   readonly mode: string;
   readonly nodes: ReadonlyMap<string, RoadNode>;
   readonly edges: readonly RoadEdge[];
 }
 
-### dist/index.d.ts#RoadGraphOptions
+### .#RoadGraphOptions
 interface RoadGraphOptions {
   readonly mode: TravelMode | "walk" | "drive";
   readonly tags?: (feature: Feature) => Readonly<Record<string, unknown>> | null | undefined;
   readonly vertexKey?: (position: Position, feature: Feature, index: number, part: number) => string;
 }
 
-### dist/index.d.ts#RoadNode
+### .#RoadNode
 interface RoadNode {
   readonly id: string;
   readonly point: LatLon;
 }
 
-### dist/index.d.ts#RoadSnap
+### .#RoadSnap
 interface RoadSnap {
   readonly graph: RoadGraph;
   readonly node: RoadNode;
@@ -648,13 +617,13 @@ interface RoadSnap {
   readonly split: boolean;
 }
 
-### dist/index.d.ts#RouteLine
+### .#RouteLine
 interface RouteLine {
   readonly line: LineString;
   readonly meters: number;
 }
 
-### dist/index.d.ts#RouteStep
+### .#RouteStep
 interface RouteStep {
   readonly turn: RouteTurn;
   readonly bearingChange: number;
@@ -665,7 +634,7 @@ interface RouteStep {
   readonly endIndex: number;
 }
 
-### dist/index.d.ts#RouteStepsOptions
+### .#RouteStepsOptions
 interface RouteStepsOptions {
   readonly features?: readonly Feature[] | FeatureCollection;
   readonly tags?: (feature: Feature) => Readonly<Record<string, unknown>> | null | undefined;
@@ -673,19 +642,19 @@ interface RouteStepsOptions {
   readonly minLegMeters?: number;
 }
 
-### dist/index.d.ts#RouteTurn
+### .#RouteTurn
 type RouteTurn = "depart" | "straight" | "slight-left" | "left" | "sharp-left" | "slight-right" | "right" | "sharp-right" | "u-turn" | "arrive";
 
-### dist/index.d.ts#SIMPLIFY_STEP_WORK
+### .#SIMPLIFY_STEP_WORK
 export declare const SIMPLIFY_STEP_WORK = 4096;
 
-### dist/index.d.ts#SUNRISE_ALTITUDE_DEG
+### .#SUNRISE_ALTITUDE_DEG
 export declare const SUNRISE_ALTITUDE_DEG = -.833;
 
-### dist/index.d.ts#Sight
+### .#Sight
 type Sight = "visible" | "hidden" | "unknown";
 
-### dist/index.d.ts#SightOptions
+### .#SightOptions
 interface SightOptions {
   readonly eyeHeightMeters?: number;
   readonly targetHeightMeters?: number;
@@ -696,28 +665,28 @@ interface SightOptions {
   readonly cover?: ValueGrid;
 }
 
-### dist/index.d.ts#SimplifySteps
+### .#SimplifySteps
 type SimplifySteps<T> = Generator<undefined, T, undefined>;
 
-### dist/index.d.ts#SlopeAspect
+### .#SlopeAspect
 interface SlopeAspect {
   readonly slopePercent: number;
   readonly slopeDegrees: number;
   readonly aspectDegrees: number | null;
 }
 
-### dist/index.d.ts#SlopeAspectOptions
+### .#SlopeAspectOptions
 interface SlopeAspectOptions {
   readonly flatPercent?: number | undefined;
 }
 
-### dist/index.d.ts#SnapOptions
+### .#SnapOptions
 interface SnapOptions {
   readonly toleranceMeters?: number;
   readonly id?: string;
 }
 
-### dist/index.d.ts#SunDay
+### .#SunDay
 type SunDay = {
   readonly kind: "rise-set";
   readonly rise: number;
@@ -734,37 +703,37 @@ type SunDay = {
   readonly daylightHours: 0;
 };
 
-### dist/index.d.ts#SunDayOptions
+### .#SunDayOptions
 interface SunDayOptions {
   readonly altitudeDeg?: number | undefined;
 }
 
-### dist/index.d.ts#SunPathOptions
+### .#SunPathOptions
 interface SunPathOptions {
   readonly stepMinutes?: number | undefined;
 }
 
-### dist/index.d.ts#SunPosition
+### .#SunPosition
 interface SunPosition {
   readonly declinationDeg: number;
   readonly rightAscensionDeg: number;
   readonly equationOfTimeMin: number;
 }
 
-### dist/index.d.ts#SunStep
+### .#SunStep
 interface SunStep {
   readonly minutes: number;
   readonly altitudeDeg: number;
   readonly azimuthDeg: number;
 }
 
-### dist/index.d.ts#TRAVEL_MODES
+### .#TRAVEL_MODES
 export declare const TRAVEL_MODES: Readonly<Record<"walk" | "drive", TravelMode>>;
 
-### dist/index.d.ts#TURN_DEGREES
+### .#TURN_DEGREES
 export declare const TURN_DEGREES: TurnDegrees;
 
-### dist/index.d.ts#TravelMode
+### .#TravelMode
 interface TravelMode {
   readonly name: string;
   readonly highways: readonly string[];
@@ -774,7 +743,7 @@ interface TravelMode {
   readonly impliedOneway: readonly ImpliedOneway[];
 }
 
-### dist/index.d.ts#TurnDegrees
+### .#TurnDegrees
 interface TurnDegrees {
   readonly straight: number;
   readonly slight: number;
@@ -782,20 +751,20 @@ interface TurnDegrees {
   readonly sharp: number;
 }
 
-### dist/index.d.ts#US_STATES
+### .#US_STATES
 export declare const US_STATES: readonly UsState[];
 
-### dist/index.d.ts#US_STATE_BOX_MARGIN_KM
+### .#US_STATE_BOX_MARGIN_KM
 export declare const US_STATE_BOX_MARGIN_KM = 10;
 
-### dist/index.d.ts#UnitVector
+### .#UnitVector
 interface UnitVector {
   readonly x: number;
   readonly y: number;
   readonly z: number;
 }
 
-### dist/index.d.ts#UsState
+### .#UsState
 interface UsState {
   readonly fips: string;
   readonly usps: string;
@@ -803,17 +772,17 @@ interface UsState {
   readonly kind: UsStateKind;
 }
 
-### dist/index.d.ts#UsStateKind
+### .#UsStateKind
 type UsStateKind = "state" | "district" | "territory";
 
-### dist/index.d.ts#ValueGrid
+### .#ValueGrid
 interface ValueGrid {
   readonly x: GridAxis;
   readonly y: GridAxis;
   readonly values: ArrayLike<number | null>;
 }
 
-### dist/index.d.ts#Viewshed
+### .#Viewshed
 interface Viewshed {
   readonly sights: readonly Sight[];
   readonly visible: number;
@@ -822,294 +791,334 @@ interface Viewshed {
   readonly share: number | null;
 }
 
-### dist/index.d.ts#WALK
+### .#WALK
 export declare const WALK: TravelMode;
 
-### dist/index.d.ts#WayAccess
+### .#WGS84
+export declare const WGS84: Ellipsoid;
+
+### .#WayAccess
 type WayAccess = "closed" | "both" | "forward" | "backward";
 
-### dist/index.d.ts#areaSquareMeters
+### .#areaSquareMeters
 export declare function areaSquareMeters(polygon: Polygon | MultiPolygon, ellipsoid?: Ellipsoid): number;
 
-### dist/index.d.ts#bboxCenter
+### .#bboxCenter
 export declare function bboxCenter(box: BBox): LatLon;
 
-### dist/index.d.ts#bboxContains
+### .#bboxContains
 export declare function bboxContains(box: BBox, point: LatLon): boolean;
 
-### dist/index.d.ts#bboxGrowKm
+### .#bboxGrowKm
 export declare function bboxGrowKm(box: BBox, distance: number, radiusKm?: number): BBox;
 
-### dist/index.d.ts#bboxGrowMeters
+### .#bboxGrowMeters
 export declare function bboxGrowMeters(box: BBox, distance: number, radiusMeters?: number): BBox;
 
-### dist/index.d.ts#bboxIntersects
+### .#bboxIntersects
 export declare function bboxIntersects(a: BBox, b: BBox): boolean;
 
-### dist/index.d.ts#bboxOfGeoJson
+### .#bboxOfGeoJson
 export declare function bboxOfGeoJson(geojson: GeoJson): BBox | undefined;
 
-### dist/index.d.ts#bboxOfPoints
+### .#bboxOfPoints
 export declare function bboxOfPoints(points: readonly LatLon[]): BBox | undefined;
 
-### dist/index.d.ts#beamRatio
+### .#beamRatio
 export declare function beamRatio(plane: PlaneGradient, steps: readonly SunStep[]): number | null;
 
-### dist/index.d.ts#bufferKm
+### .#bufferKm
 export declare function bufferKm(geometry: Geometry, distance: number, options?: BufferOptions, radiusKm?: number): Polygon | MultiPolygon;
 
-### dist/index.d.ts#bufferMeters
+### .#bufferMeters
 export declare function bufferMeters(geometry: Geometry, distance: number, options?: BufferOptions, radiusMeters?: number): Polygon | MultiPolygon;
 
-### dist/index.d.ts#centralAngleRadians
+### .#centralAngleRadians
 export declare function centralAngleRadians(a: LatLon, b: LatLon): number;
 
-### dist/index.d.ts#circleKm
+### .#circleKm
 export declare function circleKm(center: LatLon, distance: number, options?: CircleOptions, radiusKm?: number): Polygon | MultiPolygon;
 
-### dist/index.d.ts#circleMeters
+### .#circleMeters
 export declare function circleMeters(center: LatLon, distance: number, options?: CircleOptions, radiusMeters?: number): Polygon | MultiPolygon;
 
-### dist/index.d.ts#commonAreaSquareMeters
+### .#commonAreaSquareMeters
 export declare function commonAreaSquareMeters(polygons: readonly (Polygon | MultiPolygon)[], ellipsoid?: Ellipsoid): number;
 
-### dist/index.d.ts#compassPoint
+### .#compassPoint
 export declare function compassPoint(azimuthDeg: number): CompassPoint;
 
-### dist/index.d.ts#decodeGeohash
+### .#decodeGeohash
 export declare function decodeGeohash(hash: string): GeohashCell;
 
-### dist/index.d.ts#densify
+### .#densify
 export declare function densify<G extends Geometry>(geometry: G, maxStep: number): G;
 
-### dist/index.d.ts#destinationKm
+### .#destinationKm
 export declare function destinationKm(from: LatLon, bearingDegrees: number, distance: number, radiusKm?: number): LatLon;
 
-### dist/index.d.ts#destinationMeters
+### .#destinationMeters
 export declare function destinationMeters(from: LatLon, bearingDegrees: number, distance: number, radiusMeters?: number): LatLon;
 
-### dist/index.d.ts#distanceBetweenGeometriesKm
+### .#distanceBetweenGeometriesKm
 export declare function distanceBetweenGeometriesKm(a: Geometry, b: Geometry, radiusKm?: number): number;
 
-### dist/index.d.ts#distanceBetweenGeometriesMeters
+### .#distanceBetweenGeometriesMeters
 export declare function distanceBetweenGeometriesMeters(a: Geometry, b: Geometry, radiusMeters?: number): number;
 
-### dist/index.d.ts#distanceKm
+### .#distanceKm
 export declare function distanceKm(a: LatLon, b: LatLon, radiusKm?: number): number;
 
-### dist/index.d.ts#distanceMeters
+### .#distanceMeters
 export declare function distanceMeters(a: LatLon, b: LatLon, radiusMeters?: number): number;
 
-### dist/index.d.ts#distanceToGeometryKm
+### .#distanceToGeometryKm
 export declare function distanceToGeometryKm(point: LatLon, geometry: Geometry, radiusKm?: number): number;
 
-### dist/index.d.ts#distanceToGeometryMeters
+### .#distanceToGeometryMeters
 export declare function distanceToGeometryMeters(point: LatLon, geometry: Geometry, radiusMeters?: number): number;
 
-### dist/index.d.ts#followsRightHandRule
+### .#followsRightHandRule
 export declare function followsRightHandRule(polygon: Polygon | MultiPolygon): boolean;
 
-### dist/index.d.ts#fromGeoJsonBBox
+### .#fromGeoJsonBBox
 export declare function fromGeoJsonBBox(bbox: readonly number[]): BBox;
 
-### dist/index.d.ts#fromUnitVector
-export declare function fromUnitVector(vector: UnitVector): LatLon;
-
-### dist/index.d.ts#geohash
-export declare function geohash(point: LatLon, precision?: number): string;
-
-### dist/index.d.ts#geohashNeighbor
-export declare function geohashNeighbor(hash: string, direction: GeohashDirection): string | undefined;
-
-### dist/index.d.ts#geohashNeighbors
-export declare function geohashNeighbors(hash: string): GeohashNeighbors;
-
-### dist/index.d.ts#geohashesInBBox
-export declare function geohashesInBBox(box: BBox, precision: number, maxCells?: number): readonly string[];
-
-### dist/index.d.ts#gridRegion
-export declare function gridRegion(grid: ValueGrid, level: number, options?: GridRegionOptions): Polygon | MultiPolygon;
-
-### dist/index.d.ts#groupsWithinKm
-export declare function groupsWithinKm(points: readonly LatLon[], km: number, radiusKm?: number): number[][];
-
-### dist/index.d.ts#horizonAngle
-export declare function horizonAngle(eyeHeightMeters: number, samples: readonly RaySample[]): number | null;
-
-### dist/index.d.ts#horizonAt
-export declare function horizonAt(angles: readonly number[], azimuthDeg: number): number;
-
-### dist/index.d.ts#horizonShade
-export declare function horizonShade(steps: readonly SunStep[], horizon: readonly number[], options?: HorizonShadeOptions): number | null;
-
-### dist/index.d.ts#initialBearing
-export declare function initialBearing(from: LatLon, to: LatLon): number;
-
-### dist/index.d.ts#intermediatePoint
-export declare function intermediatePoint(from: LatLon, to: LatLon, part: number): LatLon;
-
-### dist/index.d.ts#joinLines
-export declare function joinLines(lines: readonly (readonly Position[])[]): Position[][];
-
-### dist/index.d.ts#lengthNearLines
-export declare function lengthNearLines(line: readonly Position[], others: readonly (readonly Position[])[], withinMeters: number, options?: LineOptions): LengthNearLines;
-
-### dist/index.d.ts#lineOfSight
-export declare function lineOfSight(grid: ValueGrid, eye: LatLon, target: LatLon, options?: SightOptions): Sight;
-
-### dist/index.d.ts#lineReference
-export declare function lineReference(line: readonly Position[], options?: LineOptions): LineReference;
-
-### dist/index.d.ts#locatePoint
-export declare function locatePoint(point: LatLon, polygon: Polygon | MultiPolygon): PointLocation;
-
-### dist/index.d.ts#nearestNode
-export declare function nearestNode(graph: RoadGraph, point: LatLon): NearestNode | undefined;
-
-### dist/index.d.ts#nearestOnLine
-export declare function nearestOnLine(line: readonly Position[], point: LatLon, options?: LineOptions): NearestOnLine;
-
-### dist/index.d.ts#overlapAreaSquareMeters
-export declare function overlapAreaSquareMeters(a: Polygon | MultiPolygon, b: Polygon | MultiPolygon, ellipsoid?: Ellipsoid): number;
-
-### dist/index.d.ts#planeFit
-export declare function planeFit(points: readonly HeightPoint[]): PlaneFit | null;
-
-### dist/index.d.ts#pointAlongLine
-export declare function pointAlongLine(line: readonly Position[], alongMeters: number, offsetMeters?: number, options?: LineOptions): LatLon;
-
-### dist/index.d.ts#pointLocator
-export declare function pointLocator(polygon: Polygon | MultiPolygon): PointLocator;
-
-### dist/index.d.ts#polygonIntersectsBBox
-export declare function polygonIntersectsBBox(polygon: Polygon | MultiPolygon, box: BBox): boolean;
-
-### dist/index.d.ts#polygonsIntersect
-export declare function polygonsIntersect(a: Polygon | MultiPolygon, b: Polygon | MultiPolygon): boolean;
-
-### dist/index.d.ts#regionSimplifier
-export declare function regionSimplifier(regions: readonly Region[], radiusKm?: number): (toleranceKm: number) => Region[];
-
-### dist/index.d.ts#rewind
-export declare function rewind<T extends Polygon | MultiPolygon>(polygon: T): T;
-
-### dist/index.d.ts#ringWinding
-export declare function ringWinding(ring: readonly Position[]): RingWinding;
-
-### dist/index.d.ts#roadGraph
-export declare function roadGraph(features: readonly Feature[] | FeatureCollection, options: RoadGraphOptions): RoadGraph;
-
-### dist/index.d.ts#routeLine
-export declare function routeLine(graph: RoadGraph, edges: readonly number[]): RouteLine;
-
-### dist/index.d.ts#routeSteps
-export declare function routeSteps(graph: RoadGraph, edges: readonly number[], options?: RouteStepsOptions): RouteStep[];
-
-### dist/index.d.ts#simplifyLines
-export declare function simplifyLines(lines: readonly (readonly Position[])[], toleranceKm: number, radiusKm?: number): Position[][];
-
-### dist/index.d.ts#simplifyRegions
-export declare function simplifyRegions(regions: readonly Region[], toleranceKm: number, radiusKm?: number): Region[];
-
-### dist/index.d.ts#simplifyRegionsSteps
-export declare function simplifyRegionsSteps(regions: readonly Region[], toleranceKm: number, radiusKm?: number): SimplifySteps<Region[]>;
-
-### dist/index.d.ts#slopeAspect
-export declare function slopeAspect(plane: PlaneGradient, options?: SlopeAspectOptions): SlopeAspect;
-
-### dist/index.d.ts#snapToRoad
-export declare function snapToRoad(graph: RoadGraph, point: LatLon, options?: SnapOptions): RoadSnap | undefined;
-
-### dist/index.d.ts#sunDay
-export declare function sunDay(point: LatLon, date: string, options?: SunDayOptions): SunDay;
-
-### dist/index.d.ts#sunPath
-export declare function sunPath(latitudeDeg: number, declinationDeg: number, options?: SunPathOptions): SunStep[];
-
-### dist/index.d.ts#sunPosition
-export declare function sunPosition(at: number): SunPosition;
-
-### dist/index.d.ts#toGeoJsonBBox
-export declare function toGeoJsonBBox(box: BBox): GeoJsonBBox;
-
-### dist/index.d.ts#toUnitVector
-export declare function toUnitVector(point: LatLon): UnitVector;
-
-### dist/index.d.ts#usState
-export declare function usState(code: string): UsState | undefined;
-
-### dist/index.d.ts#usStateBox
-export declare function usStateBox(code: string): BBox | undefined;
-
-### dist/index.d.ts#usStatesNear
-export declare function usStatesNear(point: LatLon, km: number): readonly UsState[];
-
-### dist/index.d.ts#viewshed
-export declare function viewshed(grid: ValueGrid, eyes: readonly LatLon[], targets: readonly LatLon[], options?: SightOptions): Viewshed;
-
-### dist/index.d.ts#wayAccess
-export declare function wayAccess(tags: Readonly<Record<string, unknown>> | null | undefined, mode: TravelMode | "walk" | "drive"): WayAccess;
-
-### dist/point.chunk.d.ts#GeoError
-export declare class GeoError extends RangeError {
-  readonly code: GeoErrorCode;
-  readonly path: string;
-  constructor(code: GeoErrorCode, message: string, path?: string);
-}
-
-### dist/point.chunk.d.ts#GeoErrorCode
-export type GeoErrorCode = "not-finite" | "latitude-range" | "longitude-range" | "not-a-point" | "geojson-type" | "geojson-member" | "position" | "too-few-positions" | "ring-not-closed" | "too-deep" | "bbox" | "geohash-precision" | "geohash-length" | "geohash-character" | "too-many-cells" | "max-cells" | "radius" | "tolerance" | "vertices" | "vector" | "step" | "travel-mode" | "route" | "date" | "altitude" | "shapefile" | "horizon" | "projection";
-
-### dist/point.chunk.d.ts#LatLon
-export interface LatLon {
-  readonly lat: number;
-  readonly lon: number;
-}
-
-### dist/point.chunk.d.ts#Position
-export type Position = readonly [lon: number, lat: number, ...rest: number[]];
-
-### dist/point.chunk.d.ts#fromPosition
+### .#fromPosition
 export declare function fromPosition(position: readonly number[]): LatLon;
 
-### dist/point.chunk.d.ts#latLon
+### .#fromUnitVector
+export declare function fromUnitVector(vector: UnitVector): LatLon;
+
+### .#geodesicDirect
+export declare function geodesicDirect(from: LatLon, bearingDegrees: number, meters: number, ellipsoid?: Ellipsoid): GeodesicDirect;
+
+### .#geodesicInverse
+export declare function geodesicInverse(from: LatLon, to: LatLon, ellipsoid?: Ellipsoid): GeodesicInverse;
+
+### .#geohash
+export declare function geohash(point: LatLon, precision?: number): string;
+
+### .#geohashNeighbor
+export declare function geohashNeighbor(hash: string, direction: GeohashDirection): string | undefined;
+
+### .#geohashNeighbors
+export declare function geohashNeighbors(hash: string): GeohashNeighbors;
+
+### .#geohashesInBBox
+export declare function geohashesInBBox(box: BBox, precision: number, maxCells?: number): readonly string[];
+
+### .#gridRegion
+export declare function gridRegion(grid: ValueGrid, level: number, options?: GridRegionOptions): Polygon | MultiPolygon;
+
+### .#groupsWithinKm
+export declare function groupsWithinKm(points: readonly LatLon[], km: number, radiusKm?: number): number[][];
+
+### .#horizonAngle
+export declare function horizonAngle(eyeHeightMeters: number, samples: readonly RaySample[]): number | null;
+
+### .#horizonAt
+export declare function horizonAt(angles: readonly number[], azimuthDeg: number): number;
+
+### .#horizonShade
+export declare function horizonShade(steps: readonly SunStep[], horizon: readonly number[], options?: HorizonShadeOptions): number | null;
+
+### .#initialBearing
+export declare function initialBearing(from: LatLon, to: LatLon): number;
+
+### .#intermediatePoint
+export declare function intermediatePoint(from: LatLon, to: LatLon, part: number): LatLon;
+
+### .#joinLines
+export declare function joinLines(lines: readonly (readonly Position[])[]): Position[][];
+
+### .#latLon
 export declare function latLon(lat: number, lon: number): LatLon;
 
-### dist/point.chunk.d.ts#normalizeLon
+### .#lengthNearLines
+export declare function lengthNearLines(line: readonly Position[], others: readonly (readonly Position[])[], withinMeters: number, options?: LineOptions): LengthNearLines;
+
+### .#lineOfSight
+export declare function lineOfSight(grid: ValueGrid, eye: LatLon, target: LatLon, options?: SightOptions): Sight;
+
+### .#lineReference
+export declare function lineReference(line: readonly Position[], options?: LineOptions): LineReference;
+
+### .#locatePoint
+export declare function locatePoint(point: LatLon, polygon: Polygon | MultiPolygon): PointLocation;
+
+### .#nearestNode
+export declare function nearestNode(graph: RoadGraph, point: LatLon): NearestNode | undefined;
+
+### .#nearestOnLine
+export declare function nearestOnLine(line: readonly Position[], point: LatLon, options?: LineOptions): NearestOnLine;
+
+### .#normalizeLon
 export declare function normalizeLon(lon: number): number;
 
-### dist/point.chunk.d.ts#parseLatLon
+### .#overlapAreaSquareMeters
+export declare function overlapAreaSquareMeters(a: Polygon | MultiPolygon, b: Polygon | MultiPolygon, ellipsoid?: Ellipsoid): number;
+
+### .#parseGeoJson
+export declare function parseGeoJson(value: unknown): Result<GeoJson, GeoError>;
+
+### .#parseGeometry
+export declare function parseGeometry(value: unknown): Result<Geometry, GeoError>;
+
+### .#parseLatLon
 export declare function parseLatLon(value: unknown): Result<LatLon, GeoError>;
 
-### dist/point.chunk.d.ts#toPosition
+### .#planeFit
+export declare function planeFit(points: readonly HeightPoint[]): PlaneFit | null;
+
+### .#pointAlongLine
+export declare function pointAlongLine(line: readonly Position[], alongMeters: number, offsetMeters?: number, options?: LineOptions): LatLon;
+
+### .#pointLocator
+export declare function pointLocator(polygon: Polygon | MultiPolygon): PointLocator;
+
+### .#polygonIntersectsBBox
+export declare function polygonIntersectsBBox(polygon: Polygon | MultiPolygon, box: BBox): boolean;
+
+### .#polygonsIntersect
+export declare function polygonsIntersect(a: Polygon | MultiPolygon, b: Polygon | MultiPolygon): boolean;
+
+### .#regionSimplifier
+export declare function regionSimplifier(regions: readonly Region[], radiusKm?: number): (toleranceKm: number) => Region[];
+
+### .#rewind
+export declare function rewind<T extends Polygon | MultiPolygon>(polygon: T): T;
+
+### .#ringWinding
+export declare function ringWinding(ring: readonly Position[]): RingWinding;
+
+### .#roadGraph
+export declare function roadGraph(features: readonly Feature[] | FeatureCollection, options: RoadGraphOptions): RoadGraph;
+
+### .#routeLine
+export declare function routeLine(graph: RoadGraph, edges: readonly number[]): RouteLine;
+
+### .#routeSteps
+export declare function routeSteps(graph: RoadGraph, edges: readonly number[], options?: RouteStepsOptions): RouteStep[];
+
+### .#simplifyLines
+export declare function simplifyLines(lines: readonly (readonly Position[])[], toleranceKm: number, radiusKm?: number): Position[][];
+
+### .#simplifyRegions
+export declare function simplifyRegions(regions: readonly Region[], toleranceKm: number, radiusKm?: number): Region[];
+
+### .#simplifyRegionsSteps
+export declare function simplifyRegionsSteps(regions: readonly Region[], toleranceKm: number, radiusKm?: number): SimplifySteps<Region[]>;
+
+### .#slopeAspect
+export declare function slopeAspect(plane: PlaneGradient, options?: SlopeAspectOptions): SlopeAspect;
+
+### .#snapToRoad
+export declare function snapToRoad(graph: RoadGraph, point: LatLon, options?: SnapOptions): RoadSnap | undefined;
+
+### .#sunDay
+export declare function sunDay(point: LatLon, date: string, options?: SunDayOptions): SunDay;
+
+### .#sunPath
+export declare function sunPath(latitudeDeg: number, declinationDeg: number, options?: SunPathOptions): SunStep[];
+
+### .#sunPosition
+export declare function sunPosition(at: number): SunPosition;
+
+### .#toGeoJsonBBox
+export declare function toGeoJsonBBox(box: BBox): GeoJsonBBox;
+
+### .#toPosition
 export declare function toPosition(point: LatLon): Position;
 
-### dist/projection.chunk.d.ts#ConformalDefinition
+### .#toUnitVector
+export declare function toUnitVector(point: LatLon): UnitVector;
+
+### .#usState
+export declare function usState(code: string): UsState | undefined;
+
+### .#usStateBox
+export declare function usStateBox(code: string): BBox | undefined;
+
+### .#usStatesNear
+export declare function usStatesNear(point: LatLon, km: number): readonly UsState[];
+
+### .#viewshed
+export declare function viewshed(grid: ValueGrid, eyes: readonly LatLon[], targets: readonly LatLon[], options?: SightOptions): Viewshed;
+
+### .#wayAccess
+export declare function wayAccess(tags: Readonly<Record<string, unknown>> | null | undefined, mode: TravelMode | "walk" | "drive"): WayAccess;
+
+### ./admin1#ADMIN1
+export declare const ADMIN1: readonly Admin1[];
+
+### ./admin1#ADMIN1_SOURCES
+export declare const ADMIN1_SOURCES: readonly Admin1Source[];
+
+### ./admin1#Admin1
+export interface Admin1 {
+  readonly geonameId: string;
+  readonly country: string;
+  readonly code: string;
+  readonly iso3166?: string;
+  readonly name: string;
+}
+
+### ./admin1#Admin1Source
+export interface Admin1Source {
+  readonly name: string;
+  readonly url: string;
+  readonly license: string;
+  readonly licenseUrl: string;
+  readonly read: string;
+}
+
+### ./admin1#admin1OfGeonameId
+export declare function admin1OfGeonameId(geonameId: string): Admin1 | undefined;
+
+### ./admin1#admin1OfIso3166
+export declare function admin1OfIso3166(code: string): readonly Admin1[];
+
+### ./fips#FIPS_COUNTRIES
+export declare const FIPS_COUNTRIES: readonly FipsCountry[];
+
+### ./fips#FIPS_SOURCES
+export declare const FIPS_SOURCES: readonly FipsSource[];
+
+### ./fips#FipsCountry
+export interface FipsCountry {
+  readonly fips: string;
+  readonly iso3166: string;
+  readonly subdivision?: string;
+  readonly rule: FipsRule;
+  readonly name: string;
+}
+
+### ./fips#FipsRule
+export type FipsRule = "geonames" | "subdivision" | "country";
+
+### ./fips#FipsSource
+export interface FipsSource {
+  readonly name: string;
+  readonly url: string;
+  readonly license: string;
+  readonly licenseUrl: string;
+  readonly read: string;
+}
+
+### ./fips#countryOfFips
+export declare function countryOfFips(code: string): FipsCountry | undefined;
+
+### ./fips#fipsOfCountry
+export declare function fipsOfCountry(code: string): readonly FipsCountry[];
+
+### ./projection#ConformalDefinition
 export type ConformalDefinition = TransverseMercatorDefinition | LambertConformalConicDefinition;
 
-### dist/projection.chunk.d.ts#Ellipsoid
-export interface Ellipsoid {
-  readonly equatorialRadiusMeters: number;
-  readonly flattening: number;
-}
-
-### dist/projection.chunk.d.ts#GRS80
+### ./projection#GRS80
 export declare const GRS80: Ellipsoid;
 
-### dist/projection.chunk.d.ts#GeodesicDirect
-export interface GeodesicDirect {
-  readonly point: LatLon;
-  readonly finalBearing: number;
-}
-
-### dist/projection.chunk.d.ts#GeodesicInverse
-export interface GeodesicInverse {
-  readonly meters: number;
-  readonly initialBearing: number;
-  readonly finalBearing: number;
-}
-
-### dist/projection.chunk.d.ts#LambertConformalConicDefinition
+### ./projection#LambertConformalConicDefinition
 export interface LambertConformalConicDefinition {
   readonly kind: "lambert-conformal-conic";
   readonly standardParallel1: number;
@@ -1121,19 +1130,19 @@ export interface LambertConformalConicDefinition {
   readonly ellipsoid?: Ellipsoid;
 }
 
-### dist/projection.chunk.d.ts#PLANE_UNIT_METERS
+### ./projection#PLANE_UNIT_METERS
 export declare const PLANE_UNIT_METERS: Readonly<Record<PlaneUnit, number>>;
 
-### dist/projection.chunk.d.ts#PlanePoint
+### ./projection#PlanePoint
 export interface PlanePoint {
   readonly x: number;
   readonly y: number;
 }
 
-### dist/projection.chunk.d.ts#PlaneUnit
+### ./projection#PlaneUnit
 export type PlaneUnit = "meter" | "us-survey-foot" | "international-foot";
 
-### dist/projection.chunk.d.ts#Projection
+### ./projection#Projection
 export interface Projection {
   readonly name: string;
   readonly toPlane: (point: LatLon) => PlanePoint;
@@ -1141,16 +1150,16 @@ export interface Projection {
   readonly scale: (point: LatLon) => ProjectionScale;
 }
 
-### dist/projection.chunk.d.ts#ProjectionScale
+### ./projection#ProjectionScale
 export interface ProjectionScale {
   readonly max: number;
   readonly min: number;
 }
 
-### dist/projection.chunk.d.ts#STATE_PLANE_ZONES
+### ./projection#STATE_PLANE_ZONES
 export declare const STATE_PLANE_ZONES: readonly StatePlaneZone[];
 
-### dist/projection.chunk.d.ts#StatePlaneZone
+### ./projection#StatePlaneZone
 export interface StatePlaneZone {
   readonly fips: string;
   readonly name: string;
@@ -1160,7 +1169,7 @@ export interface StatePlaneZone {
   readonly definition: ConformalDefinition;
 }
 
-### dist/projection.chunk.d.ts#TransverseMercatorDefinition
+### ./projection#TransverseMercatorDefinition
 export interface TransverseMercatorDefinition {
   readonly kind: "transverse-mercator";
   readonly latitudeOfOrigin: number;
@@ -1171,49 +1180,40 @@ export interface TransverseMercatorDefinition {
   readonly ellipsoid?: Ellipsoid;
 }
 
-### dist/projection.chunk.d.ts#WEB_MERCATOR
+### ./projection#WEB_MERCATOR
 export declare const WEB_MERCATOR: Projection;
 
-### dist/projection.chunk.d.ts#WEB_MERCATOR_MAX_LATITUDE
+### ./projection#WEB_MERCATOR_MAX_LATITUDE
 export declare const WEB_MERCATOR_MAX_LATITUDE: number;
 
-### dist/projection.chunk.d.ts#WEB_MERCATOR_MAX_METERS
+### ./projection#WEB_MERCATOR_MAX_METERS
 export declare const WEB_MERCATOR_MAX_METERS: number;
 
-### dist/projection.chunk.d.ts#WGS84
-export declare const WGS84: Ellipsoid;
-
-### dist/projection.chunk.d.ts#azimuthalEquidistant
+### ./projection#azimuthalEquidistant
 export declare function azimuthalEquidistant(center: LatLon, ellipsoid?: Ellipsoid): Projection;
 
-### dist/projection.chunk.d.ts#conformalProjection
+### ./projection#conformalProjection
 export declare function conformalProjection(definition: ConformalDefinition): Projection;
 
-### dist/projection.chunk.d.ts#fromStatePlane
+### ./projection#fromStatePlane
 export declare function fromStatePlane(zone: StatePlaneZone, point: PlanePoint, unit?: PlaneUnit): LatLon;
 
-### dist/projection.chunk.d.ts#geodesicDirect
-export declare function geodesicDirect(from: LatLon, bearingDegrees: number, meters: number, ellipsoid?: Ellipsoid): GeodesicDirect;
-
-### dist/projection.chunk.d.ts#geodesicInverse
-export declare function geodesicInverse(from: LatLon, to: LatLon, ellipsoid?: Ellipsoid): GeodesicInverse;
-
-### dist/projection.chunk.d.ts#lambertConformalConic
+### ./projection#lambertConformalConic
 export declare function lambertConformalConic(definition: LambertConformalConicDefinition): Projection;
 
-### dist/projection.chunk.d.ts#statePlaneProjection
+### ./projection#statePlaneProjection
 export declare function statePlaneProjection(zone: StatePlaneZone): Projection;
 
-### dist/projection.chunk.d.ts#statePlaneZone
+### ./projection#statePlaneZone
 export declare function statePlaneZone(fips: string): StatePlaneZone | undefined;
 
-### dist/projection.chunk.d.ts#toStatePlane
+### ./projection#toStatePlane
 export declare function toStatePlane(zone: StatePlaneZone, point: LatLon, unit?: PlaneUnit): PlanePoint;
 
-### dist/projection.chunk.d.ts#transverseMercator
+### ./projection#transverseMercator
 export declare function transverseMercator(definition: TransverseMercatorDefinition): Projection;
 
-### dist/shapefile.d.ts#DbfField
+### ./shapefile#DbfField
 export interface DbfField {
   readonly name: string;
   readonly type: string;
@@ -1222,7 +1222,7 @@ export interface DbfField {
   readonly offset: number;
 }
 
-### dist/shapefile.d.ts#DbfHeader
+### ./shapefile#DbfHeader
 export interface DbfHeader {
   readonly records: number;
   readonly headerBytes: number;
@@ -1230,10 +1230,10 @@ export interface DbfHeader {
   readonly fields: readonly DbfField[];
 }
 
-### dist/shapefile.d.ts#DbfValue
+### ./shapefile#DbfValue
 export type DbfValue = string | number | boolean | null;
 
-### dist/shapefile.d.ts#SHAPE_TYPES
+### ./shapefile#SHAPE_TYPES
 export declare const SHAPE_TYPES: {
   readonly null: 0;
   readonly point: 1;
@@ -1250,26 +1250,26 @@ export declare const SHAPE_TYPES: {
   readonly multipointM: 28;
 };
 
-### dist/shapefile.d.ts#SHP_HEADER_BYTES
+### ./shapefile#SHP_HEADER_BYTES
 export declare const SHP_HEADER_BYTES = 100;
 
-### dist/shapefile.d.ts#SHP_RECORD_HEADER_BYTES
+### ./shapefile#SHP_RECORD_HEADER_BYTES
 export declare const SHP_RECORD_HEADER_BYTES = 8;
 
-### dist/shapefile.d.ts#ShapeBox
+### ./shapefile#ShapeBox
 export type ShapeBox = readonly [number, number, number, number];
 
-### dist/shapefile.d.ts#ShapeKind
+### ./shapefile#ShapeKind
 export type ShapeKind = "null" | "point" | "polyline" | "polygon" | "multipoint";
 
-### dist/shapefile.d.ts#ShpHeader
+### ./shapefile#ShpHeader
 export interface ShpHeader {
   readonly shapeType: number;
   readonly fileBytes: number;
   readonly bbox: ShapeBox;
 }
 
-### dist/shapefile.d.ts#ShpRecord
+### ./shapefile#ShpRecord
 export interface ShpRecord {
   readonly number: number;
   readonly shapeType: number;
@@ -1277,26 +1277,26 @@ export interface ShpRecord {
   readonly parts: readonly (readonly Position[])[];
 }
 
-### dist/shapefile.d.ts#dbfRecordOffset
+### ./shapefile#dbfRecordOffset
 export declare function dbfRecordOffset(header: DbfHeader, index: number): number;
 
-### dist/shapefile.d.ts#readDbfHeader
+### ./shapefile#readDbfHeader
 export declare function readDbfHeader(bytes: Uint8Array): DbfHeader;
 
-### dist/shapefile.d.ts#readDbfRecord
+### ./shapefile#readDbfRecord
 export declare function readDbfRecord(bytes: Uint8Array, header: DbfHeader, offset: number): Readonly<Record<string, DbfValue>> | null;
 
-### dist/shapefile.d.ts#readShpHeader
+### ./shapefile#readShpHeader
 export declare function readShpHeader(bytes: Uint8Array): ShpHeader;
 
-### dist/shapefile.d.ts#readShpRecord
+### ./shapefile#readShpRecord
 export declare function readShpRecord(bytes: Uint8Array, offset: number): ShpRecord;
 
-### dist/shapefile.d.ts#shapeGeometry
+### ./shapefile#shapeGeometry
 export declare function shapeGeometry(record: ShpRecord): Point | MultiPoint | LineString | MultiLineString | Polygon | MultiPolygon | null;
 
-### dist/shapefile.d.ts#shapeKind
+### ./shapefile#shapeKind
 export declare function shapeKind(shapeType: number): ShapeKind;
 
-### dist/shapefile.d.ts#shpRecordBytes
+### ./shapefile#shpRecordBytes
 export declare function shpRecordBytes(bytes: Uint8Array, offset: number): number | null;
