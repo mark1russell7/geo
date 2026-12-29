@@ -48,7 +48,7 @@
  * - The value of a position and an edge does not depend on the pairs that the function examined before it.
  * - The bound of a box has a margin for the rounding, so it is not more than the value of each edge in the box.
  * - Thus the function skips only pairs that cannot change the smallest value. A property test compares the result with
- *   the smallest `distanceToGeometryKm` of all positions, with no tolerance.
+ *   the smallest value of all pairs of a position and an edge, with no tolerance.
  *
  * @packageDocumentation
  */

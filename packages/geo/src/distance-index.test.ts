@@ -1,12 +1,13 @@
 /**
  * These tests compare `distanceBetweenGeometriesKm` with its plain form, which examines each pair of a position and an
  * edge. The two values must be equal, with no tolerance: the index can skip only a pair that does not change the result.
+ * The plain form uses no bound of a box, so a bound that is too large cannot hide in the two forms.
  */
 import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
-import { distanceBetweenGeometriesKm, distanceToGeometryKm, type Geometry, type Position } from "./index.ts";
-import { shapesOf, type Shapes } from "./distance.ts";
+import { angleToEdge, scale, shapesOf, type Shapes, viewerAt } from "./distance.ts";
+import { distanceBetweenGeometriesKm, distanceToGeometryKm, EARTH_MEAN_RADIUS_KM, type Geometry, locatePoint, type Position } from "./index.ts";
 import { edgesMeet, overlappingShifts, type Part } from "./planar.ts";
 
 const partsOf = (shapes: Shapes): Part[] => [...shapes.lines, ...shapes.polygons];
@@ -18,14 +19,32 @@ function partsTouch(a: Part, b: Part): boolean {
   return overlappingShifts(a.minX, a.maxX, b.minX, b.maxX).some((shift) => edgesMeet(a, b, shift));
 }
 
+/** The smallest distance from a position to each point and each edge of the shapes, one after the other. No pair is skipped. */
+function plainFrom(position: Position, shapes: Shapes): number {
+  const [lon, lat] = position;
+  const point = { lat, lon };
+  if (shapes.polygons.some((part) => locatePoint(point, { type: "Polygon", coordinates: part.rings as Position[][] }) !== "outside")) return 0;
+  let best = Number.POSITIVE_INFINITY;
+  for (const other of shapes.points) best = Math.min(best, distanceToGeometryKm(point, { type: "Point", coordinates: other }));
+  const viewer = viewerAt(position);
+  let angle = Number.POSITIVE_INFINITY;
+  for (const part of partsOf(shapes)) {
+    for (const ring of part.rings) for (let k = 0; k + 1 < ring.length; k += 1) angle = Math.min(angle, angleToEdge(viewer, ring[k] as Position, ring[k + 1] as Position));
+  }
+  // A position on an edge gives 0 by the exact test. Each other position gives a distance that is more than 0.
+  const onEdge = shapes.lines.some((part) => part.rings.some((ring) => distanceToGeometryKm(point, { type: "LineString", coordinates: ring as Position[] }) === 0));
+  if (onEdge) return 0;
+  return angle === Number.POSITIVE_INFINITY ? best : Math.min(best, scale(Math.max(Number.MIN_VALUE, angle), EARTH_MEAN_RADIUS_KM));
+}
+
 /** The plain form: 0 when two edges meet, or the smallest distance from a position of one geometry to the other geometry. */
 function plainKm(a: Geometry, b: Geometry): number {
   const shapesA = shapesOf(a, "a");
   const shapesB = shapesOf(b, "b");
   if (partsOf(shapesA).some((partA) => partsOf(shapesB).some((partB) => partsTouch(partA, partB)))) return 0;
   let best = Number.POSITIVE_INFINITY;
-  for (const [lon, lat] of positionsOf(shapesA)) best = Math.min(best, distanceToGeometryKm({ lat, lon }, b));
-  for (const [lon, lat] of positionsOf(shapesB)) best = Math.min(best, distanceToGeometryKm({ lat, lon }, a));
+  for (const position of positionsOf(shapesA)) best = Math.min(best, plainFrom(position, shapesB));
+  for (const position of positionsOf(shapesB)) best = Math.min(best, plainFrom(position, shapesA));
   return best;
 }
 
@@ -89,6 +108,18 @@ describe("the index of the distance between two geometries", () => {
     // The test is empty when the pairs are of one kind only.
     expect(zeros).toBeGreaterThan(20);
     expect(apart).toBeGreaterThan(500);
+  }, 60_000);
+
+  it("gives the value of the plain form for one point also, which uses the bounds of the parts and the edges", async () => {
+    await fc.assert(
+      fc.property(center, geometry, ([lon, lat], b) => {
+        const position: Position = [Math.max(-180, Math.min(180, lon)), lat];
+        const expected = plainFrom(position, shapesOf(b, "b"));
+        expect(distanceToGeometryKm({ lon: position[0], lat }, b)).toBe(expected);
+        expect(distanceBetweenGeometriesKm({ type: "Point", coordinates: position }, b)).toBe(expected);
+      }),
+      { numRuns: 1500 },
+    );
   }, 60_000);
 
   it("gives the value of the plain form for two near coasts of the same form", async () => {

@@ -152,8 +152,8 @@ async function armOf(geo: "base" | "head", id: string): Promise<{ readonly ms: n
 }
 
 describe("the arms of the suite distance", () => {
-  // The base examines 2e8 pairs on a case of 10,000 vertices. That run is for CI only.
-  const cases = PAIR_CASES.filter((spec) => process.env["CI"] !== undefined || spec.vertices < 10_000).map((spec) => spec.id);
+  // The base examines 2e8 pairs on the case of 10,000 vertices. One such case starts in CI only: it gives the time of the form with no index.
+  const cases = PAIR_CASES.map((spec) => spec.id).filter((id) => !id.endsWith("1e4") || (id === "apart-1e4" && process.env["CI"] !== undefined));
   it.each(cases)("give the same distance in head and in geo 0.4.4 on %s", async (id) => {
     const base = await armOf("base", id);
     const head = await armOf("head", id);
