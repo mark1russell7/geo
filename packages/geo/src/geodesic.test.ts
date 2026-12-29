@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import {
@@ -340,8 +340,8 @@ const pair: fc.Arbitrary<readonly [LatLon, LatLon]> = fc.oneof(
 const anyEllipsoid = fc.constantFrom(WGS84, ellipsoid(6.4e6, 1 / 150), ellipsoid(6.4e6, -1 / 150), ellipsoid(6378137, 1 / 50), ellipsoid(6378137, -1 / 50), ellipsoid(6378137, 0));
 
 describe("geodesic properties", () => {
-  it("the direct problem of an inverse result gives the second point back", () => {
-    fc.assert(
+  it("the direct problem of an inverse result gives the second point back", async () => {
+    await fc.assert(
       fc.property(pair, anyEllipsoid, ([from, to], ellipsoidOf) => {
         const inverse = geodesicInverse(from, to, ellipsoidOf);
         const back = geodesicDirect(from, inverse.initialBearing, inverse.meters, ellipsoidOf);
@@ -351,8 +351,8 @@ describe("geodesic properties", () => {
     );
   });
 
-  it("the sphere distance is within 0.6 % of the distance on WGS84, for points that are not almost antipodal", () => {
-    fc.assert(
+  it("the sphere distance is within 0.6 % of the distance on WGS84, for points that are not almost antipodal", async () => {
+    await fc.assert(
       fc.property(point, point, (a, b) => {
         fc.pre(centralAngleRadians(a, b) < Math.PI - (Math.PI / 180) * 1);
         const meters = geodesicInverse(a, b).meters;
@@ -363,8 +363,8 @@ describe("geodesic properties", () => {
     );
   });
 
-  it("gives bearings from 0 to less than 360 and a normalized longitude", () => {
-    fc.assert(
+  it("gives bearings from 0 to less than 360 and a normalized longitude", async () => {
+    await fc.assert(
       fc.property(point, uniformDouble({ min: -720, max: 720 }), uniformDouble({ min: -1e8, max: 1e8 }), anyEllipsoid, (from, bearing, meters, ellipsoidOf) => {
         const result = geodesicDirect(from, bearing, meters, ellipsoidOf);
         expect(result.finalBearing).toBeGreaterThanOrEqual(0);

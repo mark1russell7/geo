@@ -4,7 +4,7 @@
  *
  * To examine other cases, set the variable `FC_SEED` to a different integer for one run.
  */
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 /** The seed of the property tests when the variable `FC_SEED` is not set. */
 export const PROPERTY_SEED = 20_261_126;

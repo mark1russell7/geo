@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import {
@@ -63,12 +63,12 @@ describe("the unit vector of a point", () => {
     }
   });
 
-  it("has the length 1", () => {
-    fc.assert(fc.property(point, (a) => Math.abs(lengthOf(toUnitVector(a)) - 1) <= 1e-15));
+  it("has the length 1", async () => {
+    await fc.assert(fc.property(point, (a) => Math.abs(lengthOf(toUnitVector(a)) - 1) <= 1e-15));
   });
 
-  it("has a dot product with a second vector that is the cosine of the central angle", () => {
-    fc.assert(
+  it("has a dot product with a second vector that is the cosine of the central angle", async () => {
+    await fc.assert(
       fc.property(point, point, (a, b) => {
         const u = toUnitVector(a);
         const v = toUnitVector(b);
@@ -78,8 +78,8 @@ describe("the unit vector of a point", () => {
     );
   });
 
-  it("does not change when the longitude moves by 360", () => {
-    fc.assert(
+  it("does not change when the longitude moves by 360", async () => {
+    await fc.assert(
       fc.property(point, (a) => {
         const u = toUnitVector(a);
         const v = toUnitVector({ lat: a.lat, lon: a.lon + 360 });
@@ -96,8 +96,8 @@ describe("the unit vector of a point", () => {
 });
 
 describe("the point of a vector", () => {
-  it("is the point of the unit vector", () => {
-    fc.assert(fc.property(point, (a) => distanceKm(fromUnitVector(toUnitVector(a)), a) <= MILLIMETRE));
+  it("is the point of the unit vector", async () => {
+    await fc.assert(fc.property(point, (a) => distanceKm(fromUnitVector(toUnitVector(a)), a) <= MILLIMETRE));
   });
 
   it("gives the poles and a longitude of 0 for a vector along the axis of the poles", () => {
@@ -120,8 +120,8 @@ describe("the point of a vector", () => {
     expect(middle.lon).toBeCloseTo(45, 12);
   });
 
-  it("gives a normalized longitude", () => {
-    fc.assert(
+  it("gives a normalized longitude", async () => {
+    await fc.assert(
       fc.property(point, (a) => {
         const result = fromUnitVector(toUnitVector(a));
         return result.lon >= -180 && result.lon < 180 && result.lat >= -90 && result.lat <= 90;
@@ -130,9 +130,9 @@ describe("the point of a vector", () => {
     expect(fromUnitVector({ x: -1, y: 0, z: 0 })).toEqual({ lat: 0, lon: -180 });
   });
 
-  it("does not use the length of the vector", () => {
+  it("does not use the length of the vector", async () => {
     const factor = fc.constantFrom(1e-300, 1e-150, 0.5, 3, 1e150, 1e300);
-    fc.assert(
+    await fc.assert(
       fc.property(point, factor, (a, k) => distanceKm(fromUnitVector(times(toUnitVector(a), k)), a) <= MILLIMETRE),
     );
     const largest = fromUnitVector({ x: Number.MAX_VALUE, y: Number.MAX_VALUE, z: 0 });
@@ -153,8 +153,8 @@ describe("the point of a vector", () => {
 });
 
 describe("the intermediate point", () => {
-  it("is the start at 0 and the end at 1", () => {
-    fc.assert(
+  it("is the start at 0 and the end at 1", async () => {
+    await fc.assert(
       fc.property(point, bearing, distance, (from, theta, d) => {
         const to = destinationKm(from, theta, d);
         return (
@@ -165,8 +165,8 @@ describe("the intermediate point", () => {
     );
   });
 
-  it("divides the distance by the part", () => {
-    fc.assert(
+  it("divides the distance by the part", async () => {
+    await fc.assert(
       fc.property(point, bearing, distance, part, (from, theta, d, t) => {
         const to = destinationKm(from, theta, d);
         const all = distanceKm(from, to);
@@ -179,8 +179,8 @@ describe("the intermediate point", () => {
     );
   });
 
-  it("is the same point from the two ends", () => {
-    fc.assert(
+  it("is the same point from the two ends", async () => {
+    await fc.assert(
       fc.property(point, bearing, distance, part, (from, theta, d, t) => {
         const to = destinationKm(from, theta, d);
         return distanceKm(intermediatePoint(from, to, t), intermediatePoint(to, from, 1 - t)) <= MILLIMETRE;
@@ -188,8 +188,8 @@ describe("the intermediate point", () => {
     );
   });
 
-  it("is the point when the start and the end are equal", () => {
-    fc.assert(fc.property(point, part, (a, t) => distanceKm(intermediatePoint(a, a, t), a) <= MILLIMETRE));
+  it("is the point when the start and the end are equal", async () => {
+    await fc.assert(fc.property(point, part, (a, t) => distanceKm(intermediatePoint(a, a, t), a) <= MILLIMETRE));
   });
 
   it("gives known points on the equator and on a meridian", () => {

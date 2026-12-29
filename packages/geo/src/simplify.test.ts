@@ -1,5 +1,5 @@
 import { classifySegments } from "@mark1russell7/predicates";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { distanceToGeometryKm } from "./distance.ts";
@@ -305,9 +305,9 @@ describe("simplifyRegions", () => {
     }
   });
 
-  it("gives the same result for each order of the tolerances", () => {
+  it("gives the same result for each order of the tolerances", async () => {
     // The simplifier makes the nodes of its tree when it reads them. Thus the order of the tolerances must not change a result.
-    fc.assert(
+    await fc.assert(
       fc.property(noise, fc.shuffledSubarray([0, 0.3, 1, 4, 20], { minLength: 5, maxLength: 5 }), (values, order) => {
         const { regions } = tiling(values, 2, 2);
         const simplify = regionSimplifier(regions);
@@ -347,8 +347,8 @@ describe("simplifyRegions", () => {
     expect(code(() => simplifyRegions("regions" as unknown as Region[], 1))).toBe("geojson-member ");
   });
 
-  it("keeps the error bound, the borders and the topology of generated maps", () => {
-    fc.assert(
+  it("keeps the error bound, the borders and the topology of generated maps", async () => {
+    await fc.assert(
       fc.property(noise, fc.integer({ min: 1, max: 3 }), fc.integer({ min: 1, max: 3 }), uniformDouble({ min: 0, max: 6 }), (values, columns, rows, toleranceKm) => {
         const { regions, area } = tiling(values, columns, rows);
         const result = simplifyRegions(regions, toleranceKm);
@@ -359,8 +359,8 @@ describe("simplifyRegions", () => {
     );
   });
 
-  it("puts each sample point in one region at most", () => {
-    fc.assert(
+  it("puts each sample point in one region at most", async () => {
+    await fc.assert(
       fc.property(noise, uniformDouble({ min: 0.5, max: 6 }), (values, toleranceKm) => {
         const { regions } = tiling(values, 2, 2);
         const result = simplifyRegions(regions, toleranceKm);
@@ -385,8 +385,8 @@ describe("simplifyRegionsSteps", () => {
     }
   };
 
-  it("gives the result of simplifyRegions for generated maps", () => {
-    fc.assert(
+  it("gives the result of simplifyRegions for generated maps", async () => {
+    await fc.assert(
       fc.property(noise, fc.integer({ min: 1, max: 3 }), fc.integer({ min: 1, max: 3 }), uniformDouble({ min: 0, max: 6 }), (values, columns, rows, toleranceKm) => {
         const { regions } = tiling(values, columns, rows);
         expect(run(regions, toleranceKm).result).toEqual(simplifyRegions(regions, toleranceKm));

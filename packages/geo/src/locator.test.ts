@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { GeoError, locatePoint, pointLocator, type LatLon, type MultiPolygon, type Polygon, type Position } from "./index.ts";
@@ -85,8 +85,8 @@ function coast(count: number, cx: number, cy: number): Position[] {
 }
 
 describe("pointLocator", () => {
-  it("gives the result of locatePoint for each point, with holes, parts, poles and the antimeridian", () => {
-    fc.assert(
+  it("gives the result of locatePoint for each point, with holes, parts, poles and the antimeridian", async () => {
+    await fc.assert(
       fc.property(geometry, fc.array(extraPoint, { maxLength: 20 }), (polygon, extra) => {
         const locate = pointLocator(polygon);
         for (const point of pointsOf(polygon, extra)) {

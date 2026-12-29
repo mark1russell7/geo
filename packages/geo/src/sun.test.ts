@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { GeoError, type GeoErrorCode } from "./errors.ts";
@@ -182,10 +182,10 @@ describe("sunPath", () => {
     expect(sunPath(-80, -23, { stepMinutes: 720 })).toHaveLength(3);
   });
 
-  it("agrees with the rotation of the sun vector to the local axes, and is symmetric about the noon", () => {
+  it("agrees with the rotation of the sun vector to the local axes, and is symmetric about the noon", async () => {
     const latitude = uniformDouble({ min: -90, max: 90 });
     const declination = uniformDouble({ min: -23.5, max: 23.5 });
-    fc.assert(
+    await fc.assert(
       fc.property(latitude, declination, (phi, delta) => {
         const path = sunPath(phi, delta, { stepMinutes: 15 });
         for (const s of path) {

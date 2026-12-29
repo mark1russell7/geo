@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import {
@@ -266,8 +266,8 @@ describe("the properties of densify", () => {
   const positions = fc.array(position, { maxLength: 8 });
   const step = uniformDouble({ min: 0.5, max: 40 });
 
-  it("keeps the positions of the geometry, in the same sequence", () => {
-    fc.assert(
+  it("keeps the positions of the geometry, in the same sequence", async () => {
+    await fc.assert(
       fc.property(positions, step, (input, maxStep) => {
         const old = new Set<Position>(input);
         const kept = densify(line(input), maxStep).coordinates.filter((item) => old.has(item));
@@ -276,8 +276,8 @@ describe("the properties of densify", () => {
     );
   });
 
-  it("gives no part that is longer than the step", () => {
-    fc.assert(
+  it("gives no part that is longer than the step", async () => {
+    await fc.assert(
       fc.property(positions, step, (input, maxStep) => {
         const result = densify(line(input), maxStep).coordinates;
         return result.every((item, index) => {
@@ -290,8 +290,8 @@ describe("the properties of densify", () => {
     );
   });
 
-  it("puts each new position on its edge, at equal parts", () => {
-    fc.assert(
+  it("puts each new position on its edge, at equal parts", async () => {
+    await fc.assert(
       fc.property(positions, step, (input, maxStep) => {
         const old = new Set<Position>(input);
         const result = densify(line(input), maxStep).coordinates;
@@ -315,8 +315,8 @@ describe("the properties of densify", () => {
     );
   });
 
-  it("gives the same positions for the two directions of a line", () => {
-    fc.assert(
+  it("gives the same positions for the two directions of a line", async () => {
+    await fc.assert(
       fc.property(positions, step, (input, maxStep) => {
         const forward = densify(line(input), maxStep).coordinates;
         const backward = densify(line([...input].reverse()), maxStep).coordinates;
@@ -325,8 +325,8 @@ describe("the properties of densify", () => {
     );
   });
 
-  it("does not change the bounding box", () => {
-    fc.assert(
+  it("does not change the bounding box", async () => {
+    await fc.assert(
       fc.property(positions, step, (input, maxStep) => {
         expect(bboxOfGeoJson(densify(line(input), maxStep))).toEqual(bboxOfGeoJson(line(input)));
       }),

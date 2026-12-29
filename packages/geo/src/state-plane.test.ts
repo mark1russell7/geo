@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { GeoError } from "./errors.ts";
@@ -36,11 +36,11 @@ describe("STATE_PLANE_ZONES", () => {
     expect(statePlaneProjection(zone).scale({ lat: 41 + 2 / 60, lon: -72 }).max).toBeCloseTo(1, 12);
   });
 
-  it("gives the point back from the plane in each unit", () => {
+  it("gives the point back from the plane in each unit", async () => {
     const units: PlaneUnit[] = ["meter", "us-survey-foot", "international-foot"];
     for (const zone of STATE_PLANE_ZONES) {
       const lat0 = zone.definition.kind === "transverse-mercator" ? 43 : 40.8;
-      fc.assert(
+      await fc.assert(
         fc.property(uniformDouble({ min: -1.5, max: 1.5 }), uniformDouble({ min: -2, max: 2 }), fc.constantFrom(...units), (dLat, dLon, unit) => {
           const point = { lat: lat0 + dLat, lon: zone.definition.centralMeridian + dLon };
           const back = fromStatePlane(zone, toStatePlane(zone, point, unit), unit);

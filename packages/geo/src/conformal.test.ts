@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { lambertConformalConic, transverseMercator, conformalProjection, GRS80, type LambertConformalConicDefinition, type TransverseMercatorDefinition } from "./conformal.ts";
@@ -69,9 +69,9 @@ describe("transverseMercator", () => {
     expect(grid.fromPlane({ x: 400_000, y: -100_000 }).lat).toBeCloseTo(49, 12);
   });
 
-  it("gives the point back from the plane within 10 degrees of the central meridian", () => {
+  it("gives the point back from the plane within 10 degrees of the central meridian", async () => {
     const tm = transverseMercator({ kind: "transverse-mercator", latitudeOfOrigin: 0, centralMeridian: -75, scaleFactor: 0.9996, falseEasting: 500_000, falseNorthing: 0 });
-    fc.assert(
+    await fc.assert(
       fc.property(uniformDouble({ min: -84, max: 84 }), uniformDouble({ min: -85, max: -65 }), (lat, lon) => {
         const point: LatLon = { lat, lon };
         const back = tm.fromPlane(tm.toPlane(point));
@@ -123,10 +123,10 @@ describe("lambertConformalConic", () => {
     expect(texas.scale({ lat: 25, lon: -99 }).max).toBeGreaterThan(1);
   });
 
-  it("gives the point back from the plane, also in the south", () => {
+  it("gives the point back from the plane, also in the south", async () => {
     const south = conformalProjection({ ...TEXAS_SOUTH_CENTRAL, standardParallel1: -28, standardParallel2: -36, latitudeOfOrigin: -32, centralMeridian: 135 });
     for (const [projection, lat0, lon0] of [[texas, 29, -99], [south, -32, 135]] as const) {
-      fc.assert(
+      await fc.assert(
         fc.property(uniformDouble({ min: -10, max: 10 }), uniformDouble({ min: -15, max: 15 }), (dLat, dLon) => {
           const point: LatLon = { lat: lat0 + dLat, lon: lon0 + dLon };
           const back = projection.fromPlane(projection.toPlane(point));

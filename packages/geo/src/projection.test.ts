@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { GeoError } from "./errors.ts";
@@ -39,8 +39,8 @@ describe("WEB_MERCATOR", () => {
     expect(WEB_MERCATOR.fromPlane(WEB_MERCATOR.toPlane({ lat: 10, lon: -180 })).lon).toBe(-180);
   });
 
-  it("gives the point back from the plane", () => {
-    fc.assert(
+  it("gives the point back from the plane", async () => {
+    await fc.assert(
       fc.property(uniformDouble({ min: -WEB_MERCATOR_MAX_LATITUDE, max: WEB_MERCATOR_MAX_LATITUDE }), uniformDouble({ min: -180, max: 179.999 }), (lat, lon) => {
         const back = WEB_MERCATOR.fromPlane(WEB_MERCATOR.toPlane({ lat, lon }));
         expect(back.lat).toBeCloseTo(lat, 9);
@@ -101,9 +101,9 @@ describe("azimuthalEquidistant", () => {
     expect(north.y).toBeCloseTo(1000, 6);
   });
 
-  it("gives the point back from the plane", () => {
+  it("gives the point back from the plane", async () => {
     const projections = centers.map((center) => azimuthalEquidistant(center));
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: centers.length - 1 }), uniformDouble({ min: -50_000, max: 50_000 }), uniformDouble({ min: -50_000, max: 50_000 }), (i, x, y) => {
         const projection = projections[i]!;
         const point = projection.fromPlane({ x, y });
