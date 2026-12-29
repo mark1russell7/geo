@@ -1,5 +1,5 @@
 import { dyadic } from "@mark1russell7/predicates";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { overlappingShifts, shiftsInto } from "./planar.ts";
@@ -19,11 +19,11 @@ describe("the shifts", () => {
     expect(overlappingShifts(232 + 2 ** -45, 300, -200, low)).toEqual([360]);
   });
 
-  it("are the negatives of the shifts in the other order", () => {
+  it("are the negatives of the shifts in the other order", async () => {
     const range = fc
       .tuple(uniformDouble({ min: -540, max: 540 }), uniformDouble({ min: -540, max: 540 }))
       .map(([p, q]): readonly [number, number] => (p <= q ? [p, q] : [q, p]));
-    fc.assert(
+    await fc.assert(
       fc.property(range, range, ([minA, maxA], [minB, maxB]) => {
         const forward = overlappingShifts(minA, maxA, minB, maxB).map((s) => 0 - s);
         expect([...overlappingShifts(minB, maxB, minA, maxA)].sort((p, q) => p - q)).toEqual(forward.sort((p, q) => p - q));
@@ -31,11 +31,11 @@ describe("the shifts", () => {
     );
   });
 
-  it("include each shift that moves the value into the range, and no other shift", () => {
+  it("include each shift that moves the value into the range, and no other shift", async () => {
     const value = uniformDouble({ min: -180, max: 180 });
     const min = uniformDouble({ min: -540, max: 540 });
     const width = fc.oneof(fc.constant(0), uniformDouble({ min: 0, max: 400 }));
-    fc.assert(
+    await fc.assert(
       fc.property(value, min, width, (x, low, size) => {
         const high = low + size;
         const shifts = shiftsInto(x, low, high);

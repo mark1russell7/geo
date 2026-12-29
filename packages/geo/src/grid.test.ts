@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { followsRightHandRule, GeoError, gridRegion, locatePoint, type MultiPolygon, type Polygon, type ValueGrid } from "./index.ts";
 
@@ -76,8 +76,8 @@ describe("gridRegion", () => {
     expect(at(region, 10.1, 20.1)).toBe("inside");
   });
 
-  it("puts each point of the grid at the level or more in the region, and each other point out of it", () => {
-    fc.assert(
+  it("puts each point of the grid at the level or more in the region, and each other point out of it", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 2, max: 6 }),
         fc.integer({ min: 2, max: 6 }),

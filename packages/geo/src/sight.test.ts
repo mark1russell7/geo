@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_REFRACTION, GeoError, lineOfSight, viewshed, type LatLon, type ValueGrid } from "./index.ts";
@@ -186,12 +186,12 @@ describe("the properties of the line of sight", () => {
     values,
   });
 
-  it("is never unknown on a grid with each height", () => {
-    fc.assert(fc.property(heights, point, point, (values, eye, target) => lineOfSight(gridFrom(values), eye, target) !== "unknown"));
+  it("is never unknown on a grid with each height", async () => {
+    await fc.assert(fc.property(heights, point, point, (values, eye, target) => lineOfSight(gridFrom(values), eye, target) !== "unknown"));
   });
 
-  it("does not hide a visible target when the eye goes up", () => {
-    fc.assert(
+  it("does not hide a visible target when the eye goes up", async () => {
+    await fc.assert(
       fc.property(heights, point, point, height, lift, (values, eye, target, h, up) => {
         const grid = gridFrom(values);
         const low = lineOfSight(grid, eye, target, { eyeHeightMeters: h });
@@ -200,8 +200,8 @@ describe("the properties of the line of sight", () => {
     );
   });
 
-  it("does not hide a visible target when the target goes up", () => {
-    fc.assert(
+  it("does not hide a visible target when the target goes up", async () => {
+    await fc.assert(
       fc.property(heights, point, point, height, lift, (values, eye, target, h, up) => {
         const grid = gridFrom(values);
         const low = lineOfSight(grid, eye, target, { eyeHeightMeters: 1, targetHeightMeters: h });
@@ -210,9 +210,9 @@ describe("the properties of the line of sight", () => {
     );
   });
 
-  it("sees each target on a flat grid with no curve", () => {
+  it("sees each target on a flat grid with no curve", async () => {
     const flat = gridFrom(Array.from({ length: SIZE * SIZE }, () => 7));
-    fc.assert(fc.property(point, point, (eye, target) => lineOfSight(flat, eye, target, { curvature: false }) === "visible"));
+    await fc.assert(fc.property(point, point, (eye, target) => lineOfSight(flat, eye, target, { curvature: false }) === "visible"));
   });
 });
 
@@ -272,13 +272,13 @@ describe("the cover", () => {
       values: heights,
     });
 
-    it("gives the result of no cover for a cover of 0", () => {
+    it("gives the result of no cover for a cover of 0", async () => {
       const zero = gridFrom(Array.from({ length: SIZE * SIZE }, () => 0));
-      fc.assert(fc.property(values, point, point, (ground, eye, target) => lineOfSight(gridFrom(ground), eye, target, { ...PERSON, cover: zero }) === lineOfSight(gridFrom(ground), eye, target, PERSON)));
+      await fc.assert(fc.property(values, point, point, (ground, eye, target) => lineOfSight(gridFrom(ground), eye, target, { ...PERSON, cover: zero }) === lineOfSight(gridFrom(ground), eye, target, PERSON)));
     });
 
-    it("does not make a hidden target visible when the cover goes up", () => {
-      fc.assert(
+    it("does not make a hidden target visible when the cover goes up", async () => {
+      await fc.assert(
         fc.property(values, values, values, point, point, (ground, low, extra, eye, target) => {
           const grid = gridFrom(ground);
           const before = lineOfSight(grid, eye, target, { ...PERSON, cover: gridFrom(low) });

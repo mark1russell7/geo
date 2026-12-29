@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import {
@@ -217,8 +217,8 @@ describe("the properties of a circle", () => {
   const center: fc.Arbitrary<LatLon> = fc.record({ lat, lon });
   const radius = uniformDouble({ min: 0.001, max: HALF * 1.01 });
 
-  it("is valid GeoJSON with each longitude from -180 to 180", () => {
-    fc.assert(
+  it("is valid GeoJSON with each longitude from -180 to 180", async () => {
+    await fc.assert(
       fc.property(center, radius, fc.integer({ min: 3, max: 200 }), (c, r, vertices) => {
         const circle = circleKm(c, r, { vertices });
         expect(parseGeometry(circle).tag).toBe("ok");
@@ -230,8 +230,8 @@ describe("the properties of a circle", () => {
     );
   });
 
-  it("follows the right-hand rule, has its vertices on the circle, and contains its center", () => {
-    fc.assert(
+  it("follows the right-hand rule, has its vertices on the circle, and contains its center", async () => {
+    await fc.assert(
       fc.property(center, uniformDouble({ min: 0.01, max: HALF - 1 }), fc.integer({ min: 16, max: 200 }), (c, r, vertices) => {
         const circle = circleKm(c, r, { vertices });
         expect(followsRightHandRule(circle)).toBe(true);
@@ -245,8 +245,8 @@ describe("the properties of a circle", () => {
     );
   });
 
-  it("contains a pole when the pole is in the circle, and not when it is far out", () => {
-    fc.assert(
+  it("contains a pole when the pole is in the circle, and not when it is far out", async () => {
+    await fc.assert(
       fc.property(center, uniformDouble({ min: 1, max: HALF - 1 }), (c, r) => {
         const circle = circleKm(c, r);
         for (const pole of [at(90, 0), at(-90, 0)]) {
@@ -258,8 +258,8 @@ describe("the properties of a circle", () => {
     );
   });
 
-  it("contains the points near the center and not the points far out, away from the poles", () => {
-    fc.assert(
+  it("contains the points near the center and not the points far out, away from the poles", async () => {
+    await fc.assert(
       fc.property(
         center,
         uniformDouble({ min: 1, max: 3000 }),

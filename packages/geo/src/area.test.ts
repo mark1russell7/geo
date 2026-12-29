@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { areaSquareMeters, commonAreaSquareMeters, overlapAreaSquareMeters } from "./area.ts";
@@ -137,10 +137,10 @@ describe("overlapAreaSquareMeters", () => {
     expect(relative(overlapAreaSquareMeters(multi, band), expected)).toBeLessThan(1e-9);
   });
 
-  it("is symmetric and not more than each area, for random triangles", () => {
+  it("is symmetric and not more than each area, for random triangles", async () => {
     const corner = fc.tuple(uniformDouble({ min: -71.01, max: -71 }), uniformDouble({ min: 44, max: 44.01 }));
     const triangle = fc.tuple(corner, corner, corner).map(([p, q, r]) => polygon([p, q, r]));
-    fc.assert(
+    await fc.assert(
       fc.property(triangle, triangle, (a, b) => {
         const ab = overlapAreaSquareMeters(a, b);
         const tolerance = 1e-9 * Math.max(1, areaSquareMeters(a), areaSquareMeters(b));
@@ -150,9 +150,9 @@ describe("overlapAreaSquareMeters", () => {
     );
   });
 
-  it("gives the area of the common box, for random boxes", () => {
+  it("gives the area of the common box, for random boxes", async () => {
     const span = fc.tuple(uniformDouble({ min: 0, max: 1 }), uniformDouble({ min: 0, max: 1 })).map(([u, v]) => [Math.min(u, v), Math.max(u, v)] as const);
-    fc.assert(
+    await fc.assert(
       fc.property(span, span, span, span, ([w1, e1], [s1, n1], [w2, e2], [s2, n2]) => {
         const west = Math.max(w1, w2);
         const east = Math.min(e1, e2);
@@ -195,11 +195,12 @@ describe("commonAreaSquareMeters", () => {
     expect(relative(union, expected)).toBeLessThan(1e-9);
   });
 
-  it("agrees with the common box of random boxes, and does not depend on the order", () => {
+  it("agrees with the common box of random boxes, and does not depend on the order", async () => {
     const span = fc.tuple(uniformDouble({ min: 0, max: 1 }), uniformDouble({ min: 0, max: 1 })).map(([u, v]) => [Math.min(u, v), Math.max(u, v)] as const);
     const boxArb = fc.tuple(span, span);
-    fc.assert(
-      fc.property(boxArb, boxArb, boxArb, (...boxes) => {
+    await fc.assert(
+      fc.property(boxArb, boxArb, boxArb, (first, second, third) => {
+        const boxes = [first, second, third];
         const west = Math.max(...boxes.map(([[w]]) => w));
         const east = Math.min(...boxes.map(([[, e]]) => e));
         const south = Math.max(...boxes.map(([, [s]]) => s));

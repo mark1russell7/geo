@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import {
@@ -64,10 +64,10 @@ describe("planeFit", () => {
     expect(planeFit([0, 1, 2, 3].map((t) => ({ x: t, y: 2 * t, z: t })))).toBeNull();
   });
 
-  it("does not change with the origin of the plane", () => {
+  it("does not change with the origin of the plane", async () => {
     const gradient = uniformDouble({ min: -1, max: 1 });
     const shift = uniformDouble({ min: -1e4, max: 1e4 });
-    fc.assert(
+    await fc.assert(
       fc.property(gradient, gradient, shift, shift, shift, (east, north, dx, dy, dz) => {
         const points = gridOn(east, north).map((p, k) => ({ x: p.x + dx, y: p.y + dy, z: p.z + dz + (k % 2 === 0 ? 0.3 : -0.3) }));
         const base = planeFit(gridOn(east, north).map((p, k) => ({ ...p, z: p.z + (k % 2 === 0 ? 0.3 : -0.3) })));
@@ -153,11 +153,11 @@ describe("beamRatio", () => {
     expect(beamRatio({ east: -0.3, north: 0 }, JUNE)).toBeCloseTo(beamRatio({ east: 0.3, north: 0 }, JUNE) ?? Number.NaN, 9);
   });
 
-  it("agrees with the angle of incidence from the slope and the aspect", () => {
+  it("agrees with the angle of incidence from the slope and the aspect", async () => {
     const gradient = uniformDouble({ min: -2, max: 2 });
     const declination = uniformDouble({ min: -23.4, max: 23.4 });
     const latitude = uniformDouble({ min: -66, max: 66 });
-    fc.assert(
+    await fc.assert(
       fc.property(gradient, gradient, latitude, declination, (east, north, phi, delta) => {
         const steps = sunPath(phi, delta, { stepMinutes: 20 });
         const slope = Math.atan(Math.hypot(east, north));
@@ -251,9 +251,9 @@ describe("horizonShade", () => {
     expect(some).toBeLessThan(1);
   });
 
-  it("gives more shade for a higher horizon", () => {
+  it("gives more shade for a higher horizon", async () => {
     const angle = uniformDouble({ min: -5, max: 60 });
-    fc.assert(
+    await fc.assert(
       fc.property(angle, angle, (a, b) => {
         const low = horizonShade(JUNE, flat(Math.min(a, b))) ?? Number.NaN;
         const high = horizonShade(JUNE, flat(Math.max(a, b))) ?? Number.NaN;

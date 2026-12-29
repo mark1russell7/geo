@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import { GeoError } from "./errors.ts";
@@ -80,11 +80,11 @@ describe("joinLines", () => {
     expect(code(() => joinLines([7 as unknown as Position[]]))).toBe("geojson-member");
   });
 
-  it("gives the line back from its parts in each order and direction", () => {
+  it("gives the line back from its parts in each order and direction", async () => {
     const line = fc
       .array(fc.tuple(uniformDouble({ min: -10, max: 10 }), uniformDouble({ min: -10, max: 10 })), { minLength: 2, maxLength: 12 })
       .filter((list) => new Set(list.map(([lon, lat]) => `${lat},${lon}`)).size === list.length);
-    fc.assert(
+    await fc.assert(
       fc.property(line, fc.array(fc.boolean(), { minLength: 12, maxLength: 12 }), fc.array(fc.boolean(), { minLength: 12, maxLength: 12 }), fc.integer(), (positions, cuts, flips, seed) => {
         // The parts of the line, cut at some inner positions.
         const parts: Position[][] = [];
@@ -215,9 +215,9 @@ describe("lineReference", () => {
     expect(code(() => lineReference(east).pointAt(1, Number.POSITIVE_INFINITY))).toBe("not-finite");
   });
 
-  it("gives back the distance and the offset of a point along a segment", () => {
+  it("gives back the distance and the offset of a point along a segment", async () => {
     const place = fc.record({ lat: uniformDouble({ min: -60, max: 60 }), lon: uniformDouble({ min: -180, max: 179 }) });
-    fc.assert(
+    await fc.assert(
       fc.property(
         place,
         uniformDouble({ min: -0.01, max: 0.01 }),
@@ -308,10 +308,10 @@ describe("lengthNearLines", () => {
     expect(lengthNearLines(line, [], 10, { projection: FLAT })).toEqual({ meters: 0, lengthMeters: 50, parts: [] });
   });
 
-  it("is equal to a dense sample of the line, for random lines", () => {
+  it("is equal to a dense sample of the line, for random lines", async () => {
     const position = fc.tuple(uniformDouble({ min: -40, max: 40 }), uniformDouble({ min: -40, max: 40 })) as fc.Arbitrary<Position>;
     const polyline = fc.array(position, { minLength: 2, maxLength: 5 });
-    fc.assert(
+    await fc.assert(
       fc.property(polyline, fc.array(polyline, { minLength: 1, maxLength: 3 }), uniformDouble({ min: 0.5, max: 15 }), (line, others, within) => {
         const near = lengthNearLines(line, others, within, { projection: FLAT });
         const steps = 2000;

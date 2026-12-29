@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { GeoError, distanceKm, groupsWithinKm, type GeoErrorCode, type LatLon } from "./index.ts";
 
@@ -53,8 +53,8 @@ describe("groupsWithinKm", () => {
     expect(codeOf(() => groupsWithinKm([{ lat: 91, lon: 0 }], 10))).toBe("latitude-range");
   });
 
-  it("gives a partition, with a near point of each member in its group, and no near pair across two groups", () => {
-    fc.assert(
+  it("gives a partition, with a near point of each member in its group, and no near pair across two groups", async () => {
+    await fc.assert(
       fc.property(fc.array(point, { maxLength: 30 }), fc.double({ min: 0, max: 5000, noNaN: true }), (points, km) => {
         const groups = groupsWithinKm(points, km);
         const all = groups.flat().sort((a, b) => a - b);
@@ -74,8 +74,8 @@ describe("groupsWithinKm", () => {
     );
   });
 
-  it("gives the same groups for each order of the points", () => {
-    fc.assert(
+  it("gives the same groups for each order of the points", async () => {
+    await fc.assert(
       fc.property(fc.array(point, { maxLength: 20 }), fc.double({ min: 0, max: 3000, noNaN: true }), fc.integer(), (points, km, seed) => {
         const order = points.map((_, index) => index).sort((a, b) => ((a * 7919 + seed) % 101) - ((b * 7919 + seed) % 101) || a - b);
         const shuffled = order.map((index) => points[index]!);

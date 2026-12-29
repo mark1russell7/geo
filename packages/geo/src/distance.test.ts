@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import {
@@ -299,8 +299,8 @@ const viewerFor = ([a, b]: readonly [Position, Position]): fc.Arbitrary<LatLon> 
   );
 
 describe("the distance to an edge, against a dense reference", () => {
-  it("is not more than the reference, and not less than the sample by more than half a step", () => {
-    fc.assert(
+  it("is not more than the reference, and not less than the sample by more than half a step", async () => {
+    await fc.assert(
       fc.property(
         edge.chain((ab) => fc.tuple(fc.constant(ab), viewerFor(ab))),
         ([[a, b], from]) => {
@@ -314,8 +314,8 @@ describe("the distance to an edge, against a dense reference", () => {
     );
   });
 
-  it("does not change when the edge moves by 360", () => {
-    fc.assert(
+  it("does not change when the edge moves by 360", async () => {
+    await fc.assert(
       fc.property(
         edge.chain((ab) => fc.tuple(fc.constant(ab), viewerFor(ab))),
         ([[a, b], from]) => {
@@ -330,8 +330,8 @@ describe("the distance to an edge, against a dense reference", () => {
 });
 
 describe("the bound of the angle to an edge", () => {
-  it("is not less than the angle, and is the same for the two directions of the edge", () => {
-    fc.assert(
+  it("is not less than the angle, and is the same for the two directions of the edge", async () => {
+    await fc.assert(
       fc.property(
         edge.chain((ab) => fc.tuple(fc.constant(ab), viewerFor(ab))),
         ([[a, b], from]) => {
@@ -372,8 +372,8 @@ const coarseRing: fc.Arbitrary<Position[]> = fc
   .map((positions) => [...positions, positions[0] as [number, number]]);
 
 describe("the zero of the distance", () => {
-  it("agrees with locatePoint for a polygon", () => {
-    fc.assert(
+  it("agrees with locatePoint for a polygon", async () => {
+    await fc.assert(
       fc.property(coarseRing, gridPoint, (ring, from) => {
         const polygon: Polygon = { type: "Polygon", coordinates: [ring] };
         const d = distanceToGeometryKm(from, polygon);
@@ -383,9 +383,9 @@ describe("the zero of the distance", () => {
     );
   });
 
-  it("is 0 for each vertex and for the middle of each edge of a line, and not 0 off the line", () => {
+  it("is 0 for each vertex and for the middle of each edge of a line, and not 0 off the line", async () => {
     const small = fc.integer({ min: -6, max: 6 });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(fc.tuple(small, small), { minLength: 2, maxLength: 5 }), small, small, (positions, y, x) => {
         const path = line(...positions);
         for (let index = 0; index + 1 < positions.length; index += 1) {
@@ -610,8 +610,8 @@ const nearEdge = ([a, b]: readonly [Position, Position]): fc.Arbitrary<readonly 
 
 describe("the distance between two edges, against a dense reference", () => {
   // The test makes 150 pairs with a dense reference each. Under coverage on a busy runner, it takes more than 5 s.
-  it("is not more than the reference, and not less than the sample by more than half the steps", () => {
-    fc.assert(
+  it("is not more than the reference, and not less than the sample by more than half the steps", async () => {
+    await fc.assert(
       fc.property(
         edge.chain((ab) => fc.tuple(fc.constant(ab), fc.oneof(edge, nearEdge(ab)))),
         ([ab, cd]) => {

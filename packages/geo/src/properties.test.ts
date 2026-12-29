@@ -1,5 +1,5 @@
 import { classifySegments, dyadic, orient2dSign } from "@mark1russell7/predicates";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { uniformDouble } from "@mark1russell7/rigor-testkit/arbitrary";
 import { describe, expect, it } from "vitest";
 import {
@@ -46,16 +46,16 @@ const angleGap = (a: number, b: number): number => {
 };
 
 describe("the distance", () => {
-  it("is the same when the points change places", () => {
-    fc.assert(fc.property(point, point, (a, b) => distanceKm(a, b) === distanceKm(b, a)));
+  it("is the same when the points change places", async () => {
+    await fc.assert(fc.property(point, point, (a, b) => distanceKm(a, b) === distanceKm(b, a)));
   });
 
-  it("is 0 for the same point", () => {
-    fc.assert(fc.property(point, (a) => distanceKm(a, a) === 0));
+  it("is 0 for the same point", async () => {
+    await fc.assert(fc.property(point, (a) => distanceKm(a, a) === 0));
   });
 
-  it("is from 0 to pi times the radius", () => {
-    fc.assert(
+  it("is from 0 to pi times the radius", async () => {
+    await fc.assert(
       fc.property(point, point, (a, b) => {
         const d = distanceKm(a, b);
         return d >= 0 && d <= Math.PI * EARTH_MEAN_RADIUS_KM;
@@ -63,8 +63,8 @@ describe("the distance", () => {
     );
   });
 
-  it("does not change when a longitude moves by 360", () => {
-    fc.assert(
+  it("does not change when a longitude moves by 360", async () => {
+    await fc.assert(
       fc.property(point, point, (a, b) => {
         const moved = { lat: b.lat, lon: b.lon + 360 };
         return Math.abs(distanceKm(a, b) - distanceKm(a, moved)) <= 1e-6;
@@ -77,8 +77,8 @@ describe("the destination", () => {
   const bearing = uniformDouble({ min: 0, max: 360 }).filter((value) => value < 360);
   const distance = uniformDouble({ min: 0, max: 19_000 });
 
-  it("is at the distance from the start", () => {
-    fc.assert(
+  it("is at the distance from the start", async () => {
+    await fc.assert(
       fc.property(point, bearing, distance, (from, theta, d) => {
         const end = destinationKm(from, theta, d);
         return Math.abs(distanceKm(from, end) - d) <= 1e-6;
@@ -86,9 +86,9 @@ describe("the destination", () => {
     );
   });
 
-  it("is on the initial bearing from the start", () => {
+  it("is on the initial bearing from the start", async () => {
     const start = fc.record({ lat: uniformDouble({ min: -89, max: 89 }), lon });
-    fc.assert(
+    await fc.assert(
       fc.property(start, bearing, uniformDouble({ min: 1, max: 19_000 }), (from, theta, d) => {
         const end = destinationKm(from, theta, d);
         return angleGap(initialBearing(from, end), theta) <= 1e-6;
@@ -96,8 +96,8 @@ describe("the destination", () => {
     );
   });
 
-  it("has a normalized longitude", () => {
-    fc.assert(
+  it("has a normalized longitude", async () => {
+    await fc.assert(
       fc.property(point, bearing, distance, (from, theta, d) => {
         const end = destinationKm(from, theta, d);
         return end.lon >= -180 && end.lon < 180 && end.lat >= -90 && end.lat <= 90;
@@ -109,8 +109,8 @@ describe("the destination", () => {
 describe("the geohash", () => {
   const precision = fc.integer({ min: 1, max: 12 });
 
-  it("decodes to a cell that has the point", () => {
-    fc.assert(
+  it("decodes to a cell that has the point", async () => {
+    await fc.assert(
       fc.property(point, precision, (p, k) => {
         const cell = decodeGeohash(geohash(p, k));
         return cell.south <= p.lat && p.lat <= cell.north && cell.west <= p.lon && p.lon <= cell.east;
@@ -118,8 +118,8 @@ describe("the geohash", () => {
     );
   });
 
-  it("gives the same geohash for the center of its cell", () => {
-    fc.assert(
+  it("gives the same geohash for the center of its cell", async () => {
+    await fc.assert(
       fc.property(point, precision, (p, k) => {
         const hash = geohash(p, k);
         return geohash(decodeGeohash(hash).center, k) === hash;
@@ -127,7 +127,7 @@ describe("the geohash", () => {
     );
   });
 
-  it("has neighbors that come back in the opposite direction", () => {
+  it("has neighbors that come back in the opposite direction", async () => {
     const opposite: Readonly<Record<GeohashDirection, GeohashDirection>> = {
       n: "s",
       ne: "sw",
@@ -139,7 +139,7 @@ describe("the geohash", () => {
       nw: "se",
     };
     const direction = fc.constantFrom<GeohashDirection>("n", "ne", "e", "se", "s", "sw", "w", "nw");
-    fc.assert(
+    await fc.assert(
       fc.property(point, precision, direction, (p, k, d) => {
         const hash = geohash(p, k);
         const next = geohashNeighbor(hash, d);
@@ -148,8 +148,8 @@ describe("the geohash", () => {
     );
   });
 
-  it("has neighbors that share an edge or a corner with the cell", () => {
-    fc.assert(
+  it("has neighbors that share an edge or a corner with the cell", async () => {
+    await fc.assert(
       fc.property(point, precision, (p, k) => {
         const hash = geohash(p, k);
         const cell = decodeGeohash(hash);
@@ -163,7 +163,7 @@ describe("the geohash", () => {
     );
   });
 
-  it("gives each cell one time, also for a box that crosses the antimeridian", () => {
+  it("gives each cell one time, also for a box that crosses the antimeridian", async () => {
     const box = fc.record({
       west: lon,
       // Wide boxes that cross the antimeridian often have the east column at or past the west column.
@@ -172,7 +172,7 @@ describe("the geohash", () => {
       height: uniformDouble({ min: 0, max: 10 }),
       precision: fc.integer({ min: 1, max: 2 }),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(box, ({ west, width, south, height, precision: k }) => {
         const end = west + width;
         const bbox = { west, south, east: end > 180 ? normalizeLon(end) : end, north: Math.min(90, south + height) };
@@ -182,7 +182,7 @@ describe("the geohash", () => {
     );
   });
 
-  it("covers each point of a box", () => {
+  it("covers each point of a box", async () => {
     const box = fc.record({
       west: lon,
       width: uniformDouble({ min: 0, max: 20 }),
@@ -192,7 +192,7 @@ describe("the geohash", () => {
       t: uniformDouble({ min: 0, max: 1 }),
       precision: fc.integer({ min: 1, max: 3 }),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(box, ({ west, width, south, height, s, t, precision: k }) => {
         const wrap = (x: number): number => (x > 180 ? normalizeLon(x) : x);
         const north = Math.min(90, south + height);
@@ -282,8 +282,8 @@ const rotate = (closed: readonly Position[], by: number): Position[] => {
 };
 
 describe("the point in polygon", () => {
-  it("gives the same result after a cyclic shift and a reversal of the ring", () => {
-    fc.assert(
+  it("gives the same result after a cyclic shift and a reversal of the ring", async () => {
+    await fc.assert(
       fc.property(ring, gridPoint, fc.nat(), (positions, p, by) => {
         const where = locatePoint(p, polygonOf(positions));
         expect(locatePoint(p, polygonOf(rotate(positions, by)))).toBe(where);
@@ -292,8 +292,8 @@ describe("the point in polygon", () => {
     );
   });
 
-  it("puts each vertex and the middle of each edge on the boundary", () => {
-    fc.assert(
+  it("puts each vertex and the middle of each edge on the boundary", async () => {
+    await fc.assert(
       fc.property(ring, (positions) => {
         const polygon = polygonOf(positions);
         for (let index = 0; index + 1 < positions.length; index += 1) {
@@ -306,9 +306,9 @@ describe("the point in polygon", () => {
     );
   });
 
-  it("gives the same result for a point and for the point moved by 360 against the sign of its longitude", () => {
+  it("gives the same result for a point and for the point moved by 360 against the sign of its longitude", async () => {
     // The ring is near 150, so each point of it has a longitude of 128 or more, and lon - 360 has no rounding.
-    fc.assert(
+    await fc.assert(
       fc.property(coarseRing, fc.nat(), edgeFraction, finePoint, (near, edge, k, offset) => {
         const positions = moved(near, 150);
         const polygon = polygonOf(positions);
@@ -324,8 +324,8 @@ describe("the point in polygon", () => {
 });
 
 describe("a polygon moved by 360 degrees", () => {
-  it("has each point of an edge on its boundary, for a point given near 0", () => {
-    fc.assert(
+  it("has each point of an edge on its boundary, for a point given near 0", async () => {
+    await fc.assert(
       fc.property(coarseRing, farShift, fc.nat(), edgeFraction, (near, shift, edge, k) => {
         const { point, a, b } = onEdge(near, edge, k);
         // The point is exactly on the edge: the exact orientation is 0.
@@ -336,8 +336,8 @@ describe("a polygon moved by 360 degrees", () => {
     );
   });
 
-  it("has each vertex on its boundary, for vertices with fine bits", () => {
-    fc.assert(
+  it("has each vertex on its boundary, for vertices with fine bits", async () => {
+    await fc.assert(
       fc.property(farRing, (positions) => {
         const polygon = polygonOf(positions);
         for (const [x, y] of positions) expect(locatePoint({ lat: y, lon: x }, polygon)).toBe("boundary");
@@ -345,8 +345,8 @@ describe("a polygon moved by 360 degrees", () => {
     );
   });
 
-  it("gives the same result as the polygon before the move", () => {
-    fc.assert(
+  it("gives the same result as the polygon before the move", async () => {
+    await fc.assert(
       fc.property(coarseRing, farShift, finePoint, gridPoint, fc.nat(), edgeFraction, (near, shift, fine, grid, edge, k) => {
         for (const point of [fine, grid, onEdge(near, edge, k).point]) {
           expect(locatePoint(point, polygonOf(moved(near, shift)))).toBe(locatePoint(point, polygonOf(near)));
@@ -357,9 +357,9 @@ describe("a polygon moved by 360 degrees", () => {
 });
 
 describe("the winding", () => {
-  it("is the opposite after a reversal, and the same after a cyclic shift", () => {
+  it("is the opposite after a reversal, and the same after a cyclic shift", async () => {
     const flip = { counterclockwise: "clockwise", clockwise: "counterclockwise", degenerate: "degenerate" } as const;
-    fc.assert(
+    await fc.assert(
       fc.property(ring, fc.nat(), (positions, by) => {
         const winding = ringWinding(positions);
         expect(ringWinding([...positions].reverse())).toBe(flip[winding]);
@@ -385,13 +385,13 @@ const touchingPair: fc.Arbitrary<readonly [Polygon, Polygon]> = fc
 const randomPair = fc.tuple(fineRing(-60, 60).map(polygonOf), fc.oneof(farRing, fineRing(100, 420)).map(polygonOf));
 
 describe("the overlap", () => {
-  it("is the same in the two orders, for polygons on the two sides of the antimeridian", () => {
+  it("is the same in the two orders, for polygons on the two sides of the antimeridian", async () => {
     // The polygon b is past 180 or past -180, or it is wide and no move of it is exact. Or the two polygons touch.
-    fc.assert(fc.property(fc.oneof(randomPair, touchingPair), ([a, b]) => polygonsIntersect(a, b) === polygonsIntersect(b, a)));
+    await fc.assert(fc.property(fc.oneof(randomPair, touchingPair), ([a, b]) => polygonsIntersect(a, b) === polygonsIntersect(b, a)));
   });
 
-  it("finds a polygon that touches a polygon moved by 360 at one point, in the two orders", () => {
-    fc.assert(
+  it("finds a polygon that touches a polygon moved by 360 at one point, in the two orders", async () => {
+    await fc.assert(
       fc.property(touchingPair, ([far, touching]) => {
         expect(polygonsIntersect(far, touching)).toBe(true);
         expect(polygonsIntersect(touching, far)).toBe(true);
@@ -399,8 +399,8 @@ describe("the overlap", () => {
     );
   });
 
-  it("is found when a point of one polygon is in the other", () => {
-    fc.assert(
+  it("is found when a point of one polygon is in the other", async () => {
+    await fc.assert(
       fc.property(ring, ring, gridPoint, (a, b, p) => {
         const inA = locatePoint(p, polygonOf(a)) !== "outside";
         const inB = locatePoint(p, polygonOf(b)) !== "outside";
@@ -409,8 +409,8 @@ describe("the overlap", () => {
     );
   });
 
-  it("includes each polygon with itself", () => {
-    fc.assert(fc.property(ring, (a) => polygonsIntersect(polygonOf(a), polygonOf(a))));
+  it("includes each polygon with itself", async () => {
+    await fc.assert(fc.property(ring, (a) => polygonsIntersect(polygonOf(a), polygonOf(a))));
   });
 });
 
@@ -461,17 +461,17 @@ const fineGeometry: fc.Arbitrary<Geometry> = fc.oneof(
 const integerLine = fc.array(fc.tuple(fc.integer({ min: -6, max: 6 }), fc.integer({ min: -6, max: 6 })), { minLength: 2, maxLength: 5 });
 
 describe("the distance between two geometries", () => {
-  it("does not change when the two geometries change places", () => {
+  it("does not change when the two geometries change places", async () => {
     const pair = fc.oneof(fc.tuple(coarseGeometry, coarseGeometry), fc.tuple(fineGeometry, fineGeometry), randomPair, touchingPair);
-    fc.assert(
+    await fc.assert(
       fc.property(pair, ([a, b]) => {
         expect(distanceBetweenGeometriesKm(a, b)).toBe(distanceBetweenGeometriesKm(b, a));
       }),
     );
   });
 
-  it("is the distance of distanceToGeometryKm for a Point, in the two orders", () => {
-    fc.assert(
+  it("is the distance of distanceToGeometryKm for a Point, in the two orders", async () => {
+    await fc.assert(
       fc.property(fc.oneof(gridPoint, finePoint, point), fc.oneof(coarseGeometry, fineGeometry), (p, geometry) => {
         const expected = distanceToGeometryKm(p, geometry);
         expect(distanceBetweenGeometriesKm(pointOf(p), geometry)).toBe(expected);
@@ -480,14 +480,14 @@ describe("the distance between two geometries", () => {
     );
   });
 
-  it("is 0 exactly when polygonsIntersect gives true", () => {
+  it("is 0 exactly when polygonsIntersect gives true", async () => {
     const pair = fc.oneof(
       fc.tuple(ring.map(polygonOf), ring.map(polygonOf)),
       fc.tuple(coarseRing.map(polygonOf), coarseRing.map(polygonOf)),
       randomPair,
       touchingPair,
     );
-    fc.assert(
+    await fc.assert(
       fc.property(pair, ([a, b]) => {
         expect(distanceBetweenGeometriesKm(a, b) === 0).toBe(polygonsIntersect(a, b));
         expect(distanceBetweenGeometriesKm(a, b)).toBeGreaterThanOrEqual(0);
@@ -495,8 +495,8 @@ describe("the distance between two geometries", () => {
     );
   });
 
-  it("is 0 for a polygon that touches a polygon moved by 360 at one point, in the two orders", () => {
-    fc.assert(
+  it("is 0 for a polygon that touches a polygon moved by 360 at one point, in the two orders", async () => {
+    await fc.assert(
       fc.property(touchingPair, ([far, touching]) => {
         expect(distanceBetweenGeometriesKm(far, touching)).toBe(0);
         expect(distanceBetweenGeometriesKm(touching, far)).toBe(0);
@@ -504,16 +504,16 @@ describe("the distance between two geometries", () => {
     );
   });
 
-  it("is 0 exactly when two lines meet, by an exact test of their segments", () => {
-    fc.assert(
+  it("is 0 exactly when two lines meet, by an exact test of their segments", async () => {
+    await fc.assert(
       fc.property(integerLine, integerLine, (a, b) => {
         expect(distanceBetweenGeometriesKm(lineOf(a), lineOf(b)) === 0).toBe(linesMeet(a, b));
       }),
     );
   });
 
-  it("is 0 exactly when a line meets an edge of a polygon or has a position in the polygon", () => {
-    fc.assert(
+  it("is 0 exactly when a line meets an edge of a polygon or has a position in the polygon", async () => {
+    await fc.assert(
       fc.property(integerLine, ring, (a, positions) => {
         const polygon = polygonOf(positions);
         const meet = linesMeet(a, positions) || a.some(([x, y]) => locatePoint({ lat: y, lon: x }, polygon) !== "outside");
@@ -523,8 +523,8 @@ describe("the distance between two geometries", () => {
     );
   });
 
-  it("is 0 when a point is on the two geometries or in them", () => {
-    fc.assert(
+  it("is 0 when a point is on the two geometries or in them", async () => {
+    await fc.assert(
       fc.property(coarseGeometry, coarseGeometry, gridPoint, (a, b, p) => {
         const onBoth = distanceToGeometryKm(p, a) === 0 && distanceToGeometryKm(p, b) === 0;
         return !onBoth || distanceBetweenGeometriesKm(a, b) === 0;
@@ -534,17 +534,17 @@ describe("the distance between two geometries", () => {
 });
 
 describe("normalizeLon", () => {
-  it("does not change a longitude from -180 to less than 180, other than -0", () => {
-    fc.assert(fc.property(uniformDouble({ min: -180, max: 180 }).filter((value) => value < 180), (x) => Object.is(normalizeLon(x), x + 0)));
+  it("does not change a longitude from -180 to less than 180, other than -0", async () => {
+    await fc.assert(fc.property(uniformDouble({ min: -180, max: 180 }).filter((value) => value < 180), (x) => Object.is(normalizeLon(x), x + 0)));
   });
 
-  it("is x - 360 from 180 to less than 540, and x + 360 from -540 to less than -180, with no rounding", () => {
-    fc.assert(fc.property(uniformDouble({ min: 180, max: 540 }).filter((value) => value < 540), (x) => normalizeLon(x) === x - 360));
-    fc.assert(fc.property(uniformDouble({ min: -540, max: -180 }).filter((value) => value < -180), (x) => normalizeLon(x) === x + 360));
+  it("is x - 360 from 180 to less than 540, and x + 360 from -540 to less than -180, with no rounding", async () => {
+    await fc.assert(fc.property(uniformDouble({ min: 180, max: 540 }).filter((value) => value < 540), (x) => normalizeLon(x) === x - 360));
+    await fc.assert(fc.property(uniformDouble({ min: -540, max: -180 }).filter((value) => value < -180), (x) => normalizeLon(x) === x + 360));
   });
 
-  it("gives a longitude from -180 to less than 180 for each finite value", () => {
-    fc.assert(
+  it("gives a longitude from -180 to less than 180 for each finite value", async () => {
+    await fc.assert(
       fc.property(fc.double({ noNaN: true, noDefaultInfinity: true }), (x) => {
         const result = normalizeLon(x);
         return result >= -180 && result < 180 && !Object.is(result, -0);
@@ -554,14 +554,14 @@ describe("normalizeLon", () => {
 });
 
 describe("the bounding box", () => {
-  it("has its middle, at the same angle from its west and from its east", () => {
+  it("has its middle, at the same angle from its west and from its east", async () => {
     const edges = fc.record({
       west: uniformDouble({ min: -180, max: 180 }),
       east: uniformDouble({ min: -180, max: 180 }),
       a: uniformDouble({ min: -90, max: 90 }),
       b: uniformDouble({ min: -90, max: 90 }),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(edges, ({ west, east, a, b }) => {
         const box = { west, south: Math.min(a, b), east, north: Math.max(a, b) };
         const center = bboxCenter(box);
@@ -578,8 +578,8 @@ describe("the bounding box", () => {
     );
   });
 
-  it("has each of its points", () => {
-    fc.assert(
+  it("has each of its points", async () => {
+    await fc.assert(
       fc.property(fc.array(point, { minLength: 1, maxLength: 20 }), (points) => {
         const box = bboxOfPoints(points);
         return box !== undefined && points.every((p) => bboxContains(box, p));
@@ -587,8 +587,8 @@ describe("the bounding box", () => {
     );
   });
 
-  it("is the same for points and for a MultiPoint", () => {
-    fc.assert(
+  it("is the same for points and for a MultiPoint", async () => {
+    await fc.assert(
       fc.property(fc.array(point, { maxLength: 20 }), (points) => {
         const multi = { type: "MultiPoint" as const, coordinates: points.map((p): Position => [p.lon, p.lat]) };
         expect(bboxOfGeoJson(multi)).toEqual(bboxOfPoints(points));
@@ -596,8 +596,8 @@ describe("the bounding box", () => {
     );
   });
 
-  it("is no wider than 180 degrees for two points", () => {
-    fc.assert(
+  it("is no wider than 180 degrees for two points", async () => {
+    await fc.assert(
       fc.property(point, point, (a, b) => {
         const box = bboxOfPoints([a, b]);
         if (box === undefined) return false;
@@ -634,8 +634,8 @@ describe("the GeoJSON bounding box with longitudes past 180", () => {
   /** The numbers with -0 as 0. */
   const plain = (numbers: readonly number[]): number[] => numbers.map((x) => x + 0);
 
-  it("gives the RFC form back after a shift of 360 k of the two longitudes", () => {
-    fc.assert(
+  it("gives the RFC form back after a shift of 360 k of the two longitudes", async () => {
+    await fc.assert(
       fc.property(westLon, eastLon, latitudes, turns, (w, e, [south, north], k) => {
         const shift = 360 * k;
         const west = onGrid(w, shift, Math.floor);
@@ -647,8 +647,8 @@ describe("the GeoJSON bounding box with longitudes past 180", () => {
     );
   });
 
-  it("gives the RFC form back for a box that crosses the antimeridian, with its east written past its west", () => {
-    fc.assert(
+  it("gives the RFC form back for a box that crosses the antimeridian, with its east written past its west", async () => {
+    await fc.assert(
       fc.property(westLon, eastLon, latitudes, turns, (w, e, [south, north], k) => {
         const shift = 360 * k;
         const west = onGrid(w, Math.abs(shift) + 360, Math.floor);
@@ -664,8 +664,8 @@ describe("the GeoJSON bounding box with longitudes past 180", () => {
 });
 
 describe("the GeoJSON parser", () => {
-  it("accepts each polygon with closed rings, and refuses it when the last position moves", () => {
-    fc.assert(
+  it("accepts each polygon with closed rings, and refuses it when the last position moves", async () => {
+    await fc.assert(
       fc.property(ring, (positions) => {
         expect(parseGeoJson(polygonOf(positions)).tag).toBe("ok");
         const last = positions[positions.length - 1] as Position;
@@ -750,8 +750,8 @@ function crossingEdges(shape: Polygon | MultiPolygon): string[] {
 
 describe("the buffer", () => {
   // Each test makes 40 buffers. The limit of 30 s keeps a test on a busy runner from a false failure.
-  it("includes each point within the distance less the tolerance, and no point past the distance plus the tolerance", () => {
-    fc.assert(
+  it("includes each point within the distance less the tolerance, and no point past the distance plus the tolerance", async () => {
+    await fc.assert(
       fc.property(bufferGeometry, bufferDistance, probes, (geometry, distance, samples) => {
         const tolerance = distance / 10;
         const shape = bufferKm(geometry, distance, { tolerance });
@@ -768,8 +768,8 @@ describe("the buffer", () => {
     );
   }, 30_000);
 
-  it("is a valid polygon with the right-hand rule and no crossing edges", () => {
-    fc.assert(
+  it("is a valid polygon with the right-hand rule and no crossing edges", async () => {
+    await fc.assert(
       fc.property(bufferGeometry, bufferDistance, (geometry, distance) => {
         const shape = bufferKm(geometry, distance, { tolerance: distance / 10 });
         expect(parseGeometry(shape).tag).toBe("ok");
