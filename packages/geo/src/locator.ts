@@ -32,7 +32,7 @@ export type PointLocator = (point: LatLon) => PointLocation;
 const BANDS_PER_EDGE = 3;
 
 /** The index of one part: its edges in bands of latitude. */
-interface BandedPart extends PartBox {
+export interface BandedPart extends PartBox {
   /** The x and y of each position: x at `2 * i` and y at `2 * i + 1`. The edge `i` goes from the position `i` to `i + 1`. */
   readonly xy: Float64Array;
   /** The ring of each edge: 0 is the exterior, and the next rings are holes. */
@@ -71,7 +71,7 @@ function bandCount(edges: number, height: number, spans: number): number {
 }
 
 /** This function gives the index of one part. The positions are valid, and each ring is closed. */
-function bandedPart(part: Part): BandedPart {
+export function bandedPart(part: Part): BandedPart {
   let positions = 0;
   for (const ring of part.rings) positions += ring.length;
   const xy = new Float64Array(2 * positions);
@@ -129,7 +129,7 @@ function bandedPart(part: Part): BandedPart {
  * in the order of the rings. So each run of edges of one ring gives the parity of that ring. A ring with no edge in
  * the band does not contain the point.
  */
-function inBands(part: BandedPart, x: number, y: number, dx: number): PointLocation {
+export function inBands(part: BandedPart, x: number, y: number, dx: number): PointLocation {
   const band = bandOf(part, y);
   const { xy, ringOf, entries } = part;
   const end = part.starts[band + 1] as number;

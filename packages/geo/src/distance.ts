@@ -38,21 +38,31 @@
  *   its nearest points inside the two edges. A property test compares the result with a dense sample of two edges in
  *   each CI run.
  *
- * The cost: the function examines each position of one geometry against each part of the other geometry. A bound of
- * the latitudes skips each part and each edge that is too far. So the time is in proportion to the product of the
- * numbers of positions in the worst case. An index of the edges replaces this method when a consumer needs large
- * inputs.
+ * The cost: each geometry gets one index of its points and edges, a tree of boxes on the sphere. The measure looks at
+ * the nearest boxes first, and the tests of a common point look only at the boxes that meet. So the time grows as
+ * n log n for two areas with n positions each, and not as n x n. The worst case has many pairs with almost the
+ * same distance, for example a very small ring at the center of a circle.
+ *
+ * Why the index does not change a result:
+ *
+ * - The value of a position and an edge does not depend on the pairs that the function examined before it.
+ * - The bound of a box has a margin for the rounding, so it is not more than the value of each edge in the box.
+ * - Thus the function skips only pairs that cannot change the smallest value. A property test compares the result with
+ *   the smallest `distanceToGeometryKm` of all positions, with no tolerance.
  *
  * @packageDocumentation
  */
 
+import { type Boxes, type BoxTree, boxTree, rootBox, smallestPair, someItem } from "./box-tree.ts";
 import { checkGeometry, type Geometry } from "./geojson.ts";
+import { type BandedPart, bandedPart, inBands } from "./locator.ts";
 import {
   checkGeometryLongitudes,
   edgesMeet,
   onLine,
   overlappingShifts,
   partOf,
+  shiftsInto,
   type Part,
   type Ring,
   type Rings,
@@ -315,11 +325,54 @@ function edgeBound(viewer: Viewer, from: Position, to: Position): number {
   return Math.max(boxBound(viewer, a, b), probeValue(viewer, a, b));
 }
 
+/** The margin of `gapFloor` for the rounding of a difference of two degrees, in degrees. The rounding is less than 1e-12. */
+const FLOOR_DEGREES = 1e-11;
+
+/** The margin of `gapFloor` for the rounding of the cosine of a latitude. */
+const FLOOR_COSINE = 1e-15;
+
+/** This function gives a cosine that is less than the cosine of each latitude from `minY` to `maxY`, or 0. */
+const cosFloor = (minY: number, maxY: number): number => Math.max(0, Math.min(Math.cos(minY * RADIANS), Math.cos(maxY * RADIANS)) - FLOOR_COSINE);
+
+/**
+ * This function gives a haversine value that is less than the value of each pair of points with these differences, or 0.
+ * The latitudes differ by `latGap` degrees or more. The longitudes differ by a value from `p` to `q`, with `p` from -180
+ * to 180. The function `cosines` gives a product of the two cosines that is not too large.
+ *
+ * The margins are more than the rounding. Thus the result is also less than each value of `edgeValue` and of
+ * `haversineOf` for such a pair, in floating point.
+ */
+function gapFloor(latGap: number, p: number, q: number, cosines: () => number): number {
+  // The gap of the longitudes is the distance from the range to the nearest multiple of 360.
+  const lonGap = (p <= 0 ? Math.max(0, -q) : q >= 360 ? 0 : Math.min(p, 360 - q)) - FLOOR_DEGREES;
+  const value = gapBound(Math.max(0, latGap - FLOOR_DEGREES));
+  return (lonGap > 0 ? value + cosines() * gapBound(lonGap) : value) * (1 - 2 ** -40);
+}
+
+/** This function gives the bound `gapFloor` of the viewer and a box of longitudes and latitudes, in degrees. */
+function boxFloor(viewer: Viewer, minX: number, minY: number, maxX: number, maxY: number): number {
+  const p = reduceLon(minX - viewer.lon);
+  return gapFloor(Math.max(minY - viewer.lat, viewer.lat - maxY), p, p + (maxX - minX), () => viewer.cosLat * cosFloor(minY, maxY));
+}
+
+/** This function gives the bound `boxFloor` of the edge from `a` to `b`. */
+const edgeFloor = (viewer: Viewer, a: Position, b: Position): number =>
+  boxFloor(viewer, Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1]));
+
+/**
+ * This function gives the smallest haversine value from the viewer to the edge from `a` to `b`. The value depends only on
+ * the viewer and the edge. Thus the smallest value of many edges does not depend on their order.
+ */
+const edgeValue = (viewer: Viewer, a: Position, b: Position): number =>
+  edgeMinimum(viewer, a, b, Math.min(haversineOf(viewer, a), haversineOf(viewer, b)));
+
 function ringsMinimum(viewer: Viewer, rings: Rings, best: number): number {
   let result = best;
   for (const ring of rings) {
     for (let index = 0; index + 1 < ring.length; index += 1) {
-      result = edgeMinimum(viewer, ring[index] as Position, ring[index + 1] as Position, result);
+      const a = ring[index] as Position;
+      const b = ring[index + 1] as Position;
+      if (edgeFloor(viewer, a, b) < result) result = Math.min(result, edgeValue(viewer, a, b));
     }
   }
   return result;
@@ -346,7 +399,7 @@ export function viewerAt(position: Position): Viewer {
  * @internal
  */
 export function angleToEdge(viewer: Viewer, a: Position, b: Position): number {
-  return angleOfHaversine(edgeMinimum(viewer, a, b, Math.min(haversineOf(viewer, a), haversineOf(viewer, b))));
+  return angleOfHaversine(edgeValue(viewer, a, b));
 }
 
 /**
@@ -424,24 +477,24 @@ function onShapes(point: LatLon, shapes: Shapes): boolean {
   return locateInParts(shapes.lines, point, onLines) !== "outside";
 }
 
-/** This function gives the latitude gap from the viewer to the extent of a part, in degrees, or 0. */
-const partGap = (viewer: Viewer, part: Part): number => Math.max(0, part.minY - viewer.lat, viewer.lat - part.maxY);
+/** This function gives the bound `boxFloor` of the extent of a part. */
+const partFloor = (viewer: Viewer, part: Part): number => boxFloor(viewer, part.minX, part.minY, part.maxX, part.maxY);
 
 /**
- * This function gives the smallest haversine value from the viewer to a position or an edge of the shapes, or `best`
- * when that is smaller. The bound of the latitudes skips each part that cannot give a smaller value.
+ * This function gives the smallest haversine value from the viewer to a position or an edge of the shapes. The bound of
+ * the extent skips each part that cannot give a smaller value.
  */
-function shapesMinimum(viewer: Viewer, shapes: Shapes, best: number): number {
-  let result = best;
+function shapesMinimum(viewer: Viewer, shapes: Shapes): number {
+  let result = Number.POSITIVE_INFINITY;
   const parts = [...shapes.lines, ...shapes.polygons];
-  // The vertices first: they give a small bound, so the bound of the latitudes skips more parts and edges.
+  // The vertices first: they give a small bound, so the bound of the extents skips more parts and edges.
   for (const position of shapes.points) result = Math.min(result, haversineOf(viewer, position));
   for (const part of parts) {
-    if (gapBound(partGap(viewer, part)) >= result) continue;
+    if (partFloor(viewer, part) >= result) continue;
     for (const ring of part.rings) for (const position of ring) result = Math.min(result, haversineOf(viewer, position));
   }
   for (const part of parts) {
-    if (gapBound(partGap(viewer, part)) < result) result = ringsMinimum(viewer, part.rings, result);
+    if (partFloor(viewer, part) < result) result = ringsMinimum(viewer, part.rings, result);
   }
   return result;
 }
@@ -459,7 +512,7 @@ function angleApart(value: number): number {
 /** This function gives the central angle from a valid point to the shapes, in radians. */
 function angleToShapes(point: LatLon, shapes: Shapes): number {
   if (onShapes(point, shapes)) return 0;
-  return angleApart(shapesMinimum(viewerAt([point.lon, point.lat]), shapes, Number.POSITIVE_INFINITY));
+  return angleApart(shapesMinimum(viewerAt([point.lon, point.lat]), shapes));
 }
 
 /**
@@ -479,15 +532,107 @@ function angleToGeometry(point: LatLon, geometry: Geometry): number {
   return angleToShapes(point, shapesOf(geometry, ""));
 }
 
+/** The index of the shapes of one geometry. */
+interface ShapeIndex {
+  readonly shapes: Shapes;
+  /** The name of each point of `shapes.points`, from `pointKey`. */
+  readonly points: ReadonlySet<string>;
+  readonly polygons: readonly BandedPart[];
+  /** The two ends of each item of the tree. The first items are the points, with two equal ends. The next items are the edges. */
+  readonly from: readonly Position[];
+  readonly to: readonly Position[];
+  readonly tree: BoxTree;
+  readonly touchesNorthPole: boolean;
+  readonly touchesSouthPole: boolean;
+}
+
+/** This function gives a name of a position. Two positions have the same name when they are the same point of the sphere. */
+const pointKey = (position: Position): string => (Math.abs(position[1]) === 90 ? `${position[1]}` : `${position[1]},${normalizeLon(position[0])}`);
+
+/** This function gives the index of the shapes. */
+function shapeIndex(shapes: Shapes): ShapeIndex {
+  const parts = [...shapes.lines, ...shapes.polygons];
+  const from: Position[] = [...shapes.points];
+  const to: Position[] = [...shapes.points];
+  for (const part of parts) {
+    for (const ring of part.rings) {
+      for (let index = 0; index + 1 < ring.length; index += 1) {
+        from.push(ring[index] as Position);
+        to.push(ring[index + 1] as Position);
+      }
+    }
+  }
+  const boxes = new Float64Array(4 * from.length);
+  from.forEach((a, item) => {
+    const b = to[item] as Position;
+    // A point can have each finite longitude, and an edge keeps its longitudes from -540 to 540.
+    const isPoint = item < shapes.points.length;
+    const x = isPoint ? normalizeLon(a[0]) : a[0];
+    const end = isPoint ? x : b[0];
+    boxes.set([Math.min(x, end), Math.min(a[1], b[1]), Math.max(x, end), Math.max(a[1], b[1])], 4 * item);
+  });
+  return {
+    shapes,
+    points: new Set(shapes.points.map(pointKey)),
+    polygons: shapes.polygons.map(bandedPart),
+    from,
+    to,
+    tree: boxTree(boxes),
+    touchesNorthPole: parts.some((part) => part.maxY === 90),
+    touchesSouthPole: parts.some((part) => part.minY === -90),
+  };
+}
+
+/** The margin of a test of a box after a move by a multiple of 360, in degrees. The rounding of the move is less than 1e-12. */
+const MOVE_DEGREES = 1e-9;
+
 /**
- * This function gives `true` when an edge of one part meets an edge of the other part, or when the two parts touch
- * one pole. The part `b` moves by each multiple of 360 that makes the extents meet. The test is exact.
+ * This function gives `true` when the point is on the shapes of the index or in a polygon of them. The test is exact,
+ * and it gives the result of `onShapes`.
  */
-function partEdgesMeet(a: Part, b: Part): boolean {
-  if (a.maxY < b.minY || b.maxY < a.minY) return false;
+function onIndex(position: Position, index: ShapeIndex): boolean {
+  if (index.points.has(pointKey(position))) return true;
+  const lat = position[1];
   // All the longitudes of a pole are one point.
-  if ((a.maxY === 90 && b.maxY === 90) || (a.minY === -90 && b.minY === -90)) return true;
-  return overlappingShifts(a.minX, a.maxX, b.minX, b.maxX).some((shift) => edgesMeet(a, b, shift));
+  if (lat === 90) return index.touchesNorthPole;
+  if (lat === -90) return index.touchesSouthPole;
+  const lon = normalizeLon(position[0]);
+  if (locateInParts(index.polygons, { lat, lon }, inBands) !== "outside") return true;
+  const root = rootBox(index.tree);
+  if (index.shapes.lines.length === 0 || root === undefined) return false;
+  return shiftsInto(lon, root[0], root[2]).some((shift) =>
+    someItem(
+      index.tree,
+      (minX, minY, maxX, maxY) => minY <= lat && lat <= maxY && Math.max(minX - (lon + shift), lon + shift - maxX) <= MOVE_DEGREES,
+      (item) => item >= index.shapes.points.length && onLine([index.from[item] as Position, index.to[item] as Position], lon, lat, 0 - shift),
+    ),
+  );
+}
+
+/**
+ * This function gives `true` when an edge of `a` meets an edge of `b`. It also gives `true` when a line or a polygon of
+ * each of the two shapes touches one pole. The shapes `b` move by each multiple of 360 that makes the extents meet. The test is exact.
+ */
+function indexEdgesMeet(a: ShapeIndex, b: ShapeIndex): boolean {
+  // All the longitudes of a pole are one point.
+  if ((a.touchesNorthPole && b.touchesNorthPole) || (a.touchesSouthPole && b.touchesSouthPole)) return true;
+  const rootA = rootBox(a.tree);
+  const rootB = rootBox(b.tree);
+  if (rootA === undefined || rootB === undefined) return false;
+  return overlappingShifts(rootA[0], rootA[2], rootB[0], rootB[2]).some((shift) => {
+    for (let edge = a.shapes.points.length; edge < a.from.length; edge += 1) {
+      const own = partOf([[a.from[edge] as Position, a.to[edge] as Position]]);
+      const west = own.minX - shift - MOVE_DEGREES;
+      const east = own.maxX - shift + MOVE_DEGREES;
+      const meets = someItem(
+        b.tree,
+        (minX, minY, maxX, maxY) => Math.max(minX, west) <= Math.min(maxX, east) && Math.max(minY, own.minY) <= Math.min(maxY, own.maxY),
+        (item) => item >= b.shapes.points.length && edgesMeet(own, partOf([[b.from[item] as Position, b.to[item] as Position]]), shift),
+      );
+      if (meets) return true;
+    }
+    return false;
+  });
 }
 
 /**
@@ -495,9 +640,11 @@ function partEdgesMeet(a: Part, b: Part): boolean {
  * points, and the first position of each part. The first position of a polygon is on its exterior, so it is a point of
  * the polygon.
  */
-function firstPositionsOn(from: Shapes, to: Shapes): boolean {
-  const on = (position: Position): boolean => onShapes({ lat: position[1], lon: position[0] }, to);
-  return from.points.some(on) || [...from.lines, ...from.polygons].some((part) => on((part.rings[0] as Ring)[0] as Position));
+function firstPositionsOn(from: Shapes, to: ShapeIndex): boolean {
+  return (
+    from.points.some((position) => onIndex(position, to)) ||
+    [...from.lines, ...from.polygons].some((part) => onIndex((part.rings[0] as Ring)[0] as Position, to))
+  );
 }
 
 /**
@@ -506,28 +653,55 @@ function firstPositionsOn(from: Shapes, to: Shapes): boolean {
  * When no edge of `a` meets an edge of `b`, each line and each ring is fully inside or fully outside the other shapes.
  * Then one position of each line and of each exterior decides.
  */
-function sharePoint(a: Shapes, b: Shapes): boolean {
-  const partsB = [...b.lines, ...b.polygons];
-  if ([...a.lines, ...a.polygons].some((partA) => partsB.some((partB) => partEdgesMeet(partA, partB)))) return true;
-  return firstPositionsOn(a, b) || firstPositionsOn(b, a);
+function sharePoint(a: ShapeIndex, b: ShapeIndex): boolean {
+  return indexEdgesMeet(a, b) || firstPositionsOn(a.shapes, b) || firstPositionsOn(b.shapes, a);
 }
 
-/** This function gives the smallest haversine value from a position of `from` to the shapes `to`. */
-function nearestFrom(from: Shapes, to: Shapes): number {
-  let best = Number.POSITIVE_INFINITY;
-  for (const position of from.points) best = shapesMinimum(viewerAt(position), to, best);
-  for (const part of [...from.lines, ...from.polygons]) {
-    for (const ring of part.rings) for (const position of ring) best = shapesMinimum(viewerAt(position), to, best);
-  }
-  return best;
+/**
+ * This function gives a haversine value for two boxes, or 0. It is less than the value of each pair of a point of one
+ * box and a point of the other box. It has the margins of `gapFloor` for the rounding. A longitude difference of two points is in the range
+ * from `p` to `q`, moved by a multiple of 360.
+ */
+function boxPairFloor(a: Boxes, i: number, b: Boxes, j: number): number {
+  const [aMinX, aMinY, aMaxX, aMaxY] = [a[4 * i] as number, a[4 * i + 1] as number, a[4 * i + 2] as number, a[4 * i + 3] as number];
+  const [bMinX, bMinY, bMaxX, bMaxY] = [b[4 * j] as number, b[4 * j + 1] as number, b[4 * j + 2] as number, b[4 * j + 3] as number];
+  const p = reduceLon(bMinX - aMaxX);
+  return gapFloor(Math.max(bMinY - aMaxY, aMinY - bMaxY), p, p + (aMaxX - aMinX) + (bMaxX - bMinX), () => cosFloor(aMinY, aMaxY) * cosFloor(bMinY, bMaxY));
+}
+
+/** This function gives the smallest haversine value of a position of one index and the other index, in the two directions. */
+function nearest(a: ShapeIndex, b: ShapeIndex): number {
+  const valueFrom = (from: ShapeIndex, item: number, to: ShapeIndex, other: number): number => {
+    const measure = (position: Position): number => {
+      const viewer = viewerAt(position);
+      const start = to.from[other] as Position;
+      return other < to.shapes.points.length ? haversineOf(viewer, start) : edgeValue(viewer, start, to.to[other] as Position);
+    };
+    const value = measure(from.from[item] as Position);
+    return item < from.shapes.points.length ? value : Math.min(value, measure(from.to[item] as Position));
+  };
+  return smallestPair(a.tree, b.tree, boxPairFloor, (itemA, itemB) => Math.min(valueFrom(a, itemA, b, itemB), valueFrom(b, itemB, a, itemA)));
+}
+
+/** This function gives the point of shapes that are one point only, or `undefined`. */
+function onlyPoint(shapes: Shapes): LatLon | undefined {
+  const position = shapes.points[0];
+  if (position === undefined || shapes.points.length + shapes.lines.length + shapes.polygons.length > 1) return undefined;
+  return { lat: position[1], lon: position[0] };
 }
 
 function angleBetweenGeometries(a: Geometry, b: Geometry): number {
   const shapesA = shapesOf(a, "a");
   const shapesB = shapesOf(b, "b");
-  if (sharePoint(shapesA, shapesB)) return 0;
-  // The two directions are separate, and the minimum of two values does not depend on their order.
-  return angleApart(Math.min(nearestFrom(shapesA, shapesB), nearestFrom(shapesB, shapesA)));
+  // One point examines each edge one time, so it needs no index. The value of a pair is the same in the two directions.
+  const pointA = onlyPoint(shapesA);
+  if (pointA !== undefined) return angleToShapes(pointA, shapesB);
+  const pointB = onlyPoint(shapesB);
+  if (pointB !== undefined) return angleToShapes(pointB, shapesA);
+  const indexA = shapeIndex(shapesA);
+  const indexB = shapeIndex(shapesB);
+  if (sharePoint(indexA, indexB)) return 0;
+  return angleApart(nearest(indexA, indexB));
 }
 
 /**
@@ -588,8 +762,7 @@ export function distanceToGeometryMeters(
  * The function measures from the positions only. A study of 1,600 pairs of edges supports this method, but it has no
  * proof at this time. A property test with a dense sample holds it in each CI run.
  *
- * The time is in proportion to the product of the numbers of positions in the worst case. For large geometries, an
- * index of the edges is the next step.
+ * The time grows as n log n for two areas with n positions each, because an index of the edges finds the nearest pairs.
  *
  * @param a - The first geometry.
  * @param b - The second geometry.

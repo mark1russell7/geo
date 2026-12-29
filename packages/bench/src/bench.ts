@@ -1,5 +1,6 @@
 /**
- * The bench: `node src/bench.ts --suite <simplify | locate | buffer> --out <folder> [--rounds 7] [--cases <id,id>] [--timeout-ms 180000]`.
+ * The bench: `node src/bench.ts --suite <simplify | locate | buffer | distance> --out <folder> [--rounds 7]
+ * [--cases <id,id>] [--timeout-ms 180000]`.
  *
  * It starts each arm of each pair, case and round in a fresh process with `freshRun` of `@mark1russell7/rigor-bench`.
  * The pairs are (base, head), (base, head-copy) and the A/A pair (base, base). The arm `base` is the version of geo from
@@ -11,7 +12,7 @@
  *
  * It writes the records of each pair to `records-<pair>.jsonl` and the skips to `skipped.json`. It writes the hashes of
  * the results to `hashes.jsonl` and the facts of the computer to `env.json`. The report goes to `report.json` and
- * `report.md`. The workflows `bench-simplify.yml`, `bench-locate.yml` and `bench-buffer.yml` start it in CI. Do not start a full run on a
+ * `report.md`. A workflow for each suite starts it in CI, for example `bench-buffer.yml`. Do not start a full run on a
  * shared computer.
  *
  * The exit code is 1 when a case has no read, or when `head` and `base` give different results on a case. In an
@@ -29,7 +30,7 @@ import { freshRun } from "@mark1russell7/rigor-bench/fresh";
 import { addBudgetRounds, type HashLine, markdown, report, speedFaults, speedReads } from "./report.ts";
 import { suiteOf } from "./suites.ts";
 
-const USAGE = "Usage: node src/bench.ts --suite <simplify | locate | buffer> --out <folder> [--rounds 7] [--cases <id,id>] [--timeout-ms 180000]";
+const USAGE = "Usage: node src/bench.ts --suite <simplify | locate | buffer | distance> --out <folder> [--rounds 7] [--cases <id,id>] [--timeout-ms 180000]";
 const args = process.argv.slice(2);
 const option = (key: string, fallback?: string): string | undefined => {
   const index = args.indexOf(key);
