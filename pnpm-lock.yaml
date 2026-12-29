@@ -267,7 +267,7 @@ importers:
         version: 8.0.0
       '@mark1russell7/predicates':
         specifier: ^0.1.4
-        version: 0.1.8
+        version: 0.1.9
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.12
@@ -291,7 +291,7 @@ importers:
         version: 1.10.1
       '@mark1russell7/predicates':
         specifier: ^0.1.5
-        version: 0.1.8
+        version: 0.1.9
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^8.0.0
@@ -1117,8 +1117,8 @@ packages:
       page-lifecycle-tracker:
         optional: true
 
-  '@mark1russell7/predicates@0.1.8':
-    resolution: {integrity: sha512-28JRJNTTBc0tce+nJG2t2+9V4sRmmoqez+pQkdL38ZE26LoCKJQZLT84W/8i6OlKIohJiMgN7VWPVvLLEECDYA==}
+  '@mark1russell7/predicates@0.1.9':
+    resolution: {integrity: sha512-73mp0Ok9ZazdI4H00LoBdDoZpSnuG0TS7EKi3CcarmD3sow7dmUmPwRBLecXDrXHYIM8VJKbC1EAhachO7aQWQ==}
     engines: {node: '>=22'}
 
   '@mark1russell7/quantity@0.6.2':
@@ -3411,12 +3411,12 @@ snapshots:
   '@mark1russell7/geo@0.3.1':
     dependencies:
       '@mark1russell7/optional': 1.10.1
-      '@mark1russell7/predicates': 0.1.8
+      '@mark1russell7/predicates': 0.1.9
 
   '@mark1russell7/geo@0.4.4':
     dependencies:
       '@mark1russell7/optional': 1.10.1
-      '@mark1russell7/predicates': 0.1.8
+      '@mark1russell7/predicates': 0.1.9
 
   '@mark1russell7/integer@0.1.4': {}
 
@@ -3427,7 +3427,7 @@ snapshots:
       '@mark1russell7/text': 0.0.30
       '@opentelemetry/api': 1.10.0
 
-  '@mark1russell7/predicates@0.1.8': {}
+  '@mark1russell7/predicates@0.1.9': {}
 
   '@mark1russell7/quantity@0.6.2(zod@4.6.7)':
     dependencies:
