@@ -1,6 +1,12 @@
 /**
- * The bench of `@mark1russell7/geo`: the suite `simplify` of `simplifyRegions` (roadmap item R14), the suite `locate`
- * of `pointLocator` (roadmap item R10) and the suite `buffer` of `bufferKm` (roadmap item R16). This entry gives the seeded inputs of the cases, the suites and the
+ * The bench of `@mark1russell7/geo`. Its suites:
+ *
+ * - `simplify` times `simplifyRegions` (roadmap item R14).
+ * - `locate` times `pointLocator` (roadmap item R10).
+ * - `buffer` times `bufferKm` (roadmap item R16).
+ * - `distance` times `distanceBetweenGeometriesKm` (roadmap item R22).
+ *
+ * This entry gives the seeded inputs of the cases, the suites and the
  * report of a run, so the tests can hold them. The scripts `src/bench.ts` and `src/arm.ts` start the run.
  *
  * @packageDocumentation
@@ -19,7 +25,9 @@ export {
   type SampleClasses,
   samplesOf,
 } from "./buffers.ts";
-export { BUFFER, type BudgetClaim, type GrowthClaim, LOCATE, SIMPLIFY, type Suite, type SuiteBase, type SuiteId, SUITES, suiteOf } from "./suites.ts";
+export { PAIR_CASES, pairCaseOf, pairOf, type PairShape, type PairSpec } from "./pairs.ts";
+export { countMath } from "./work.ts";
+export { BUFFER, type BudgetClaim, DISTANCE, type GrowthClaim, LOCATE, SIMPLIFY, type Suite, type SuiteBase, type SuiteId, SUITES, suiteOf } from "./suites.ts";
 export {
   addBudgetRounds,
   type AddedRounds,

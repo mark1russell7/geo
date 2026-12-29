@@ -413,7 +413,7 @@ The function divides each edge into pieces of 1 degree or less. In each piece, i
 
 An edge in longitude and latitude is not a great circle. Thus the nearest points of two edges can both be inside the edges, and not at a position. A study of 1,600 pairs of edges found no such pair. This result is evidence, not a proof. In each CI run, a property test compares each result with a dense sample of two edges.
 
-The time is in proportion to the product of the numbers of positions. A latitude bound skips the parts that are too far. For large geometries, an index of the edges is the next step.
+An index of the edges, a tree of boxes, finds the nearest pairs first. Thus the time grows as n log n for two areas with n positions each. The index does not change a result: a property test compares each result with the plain form, with no tolerance. When one geometry is one point, the function examines each edge one time and makes no index.
 
 ### The shape of a circle
 

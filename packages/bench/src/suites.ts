@@ -1,5 +1,5 @@
 /**
- * This module tells the three suites of the bench as data: the base of each suite, its cases and the claims of its
+ * This module tells the four suites of the bench as data: the base of each suite, its cases and the claims of its
  * report.
  *
  * - The suite `simplify` (roadmap item R14) times `simplifyRegions` on the maps of `map.ts`. Its speed gate holds a
@@ -8,6 +8,8 @@
  *   `pointLocator`, and the base uses `locatePoint`. Its speed gate holds a budget and a growth.
  * - The suite `buffer` (roadmap item R16) times `bufferKm` on the cases of `buffers.ts`. Its speed gate holds a budget and
  *   a growth.
+ * - The suite `distance` (roadmap item R22) times `distanceBetweenGeometriesKm` on the pairs of polygons of `pairs.ts`. It
+ *   reads the growth and has no gate at this time. The ladder `ladders/geo.json` holds the growth of the work.
  *
  * In each suite, a case with a different result in `head` and `base`, or with no result, fails the run.
  *
@@ -16,10 +18,11 @@
 
 import { BUFFER_CASES } from "./buffers.ts";
 import { CASES } from "./map.ts";
+import { PAIR_CASES } from "./pairs.ts";
 import { LOCATE_CASES } from "./shapes.ts";
 
 /** The id of a suite. */
-export type SuiteId = "simplify" | "locate" | "buffer";
+export type SuiteId = "simplify" | "locate" | "buffer" | "distance";
 
 /** A claim of a budget: the median of the arm `head` on one case is at most the limit. */
 export interface BudgetClaim {
@@ -145,11 +148,37 @@ export const BUFFER: Suite = {
   profileCase: "coast-1e3-t0.3",
 };
 
+/**
+ * The suite of R22. Its base is geo 0.4.4, which has the form with no index: it examines each pair of a position and an
+ * edge. Its growth is approximately 100 for each 10 times more vertices of the two polygons.
+ *
+ * - The growth: 15.8 is 10 to the power 1.2. This limit is a claim on the power and not on a time. A cost that grows as
+ *   n log n gives less. A cost that grows as n x n gives approximately 100.
+ * - The suite has no budget and is not enforced. A limit of a time needs 5 CI runs or more. The test of the ladder holds
+ *   the growth of the count of the work, which has no noise.
+ */
+export const DISTANCE: Suite = {
+  id: "distance",
+  title: "The bench of distanceBetweenGeometriesKm (R22)",
+  base: { module: "geo-buffer-base", version: "0.4.4" },
+  cases: PAIR_CASES.map((spec) => spec.id),
+  growth: {
+    sizeOf: (id) => {
+      const spec = PAIR_CASES.find((entry) => entry.id === id);
+      return spec?.shape === "apart" ? spec.vertices : undefined;
+    },
+    maxGrowth: 15.8,
+    describe: "the vertices of each of two coasts side by side",
+  },
+  enforced: false,
+  profileCase: "apart-1e4",
+};
+
 /** The suites, by id. */
-export const SUITES: Readonly<Record<SuiteId, Suite>> = { simplify: SIMPLIFY, locate: LOCATE, buffer: BUFFER };
+export const SUITES: Readonly<Record<SuiteId, Suite>> = { simplify: SIMPLIFY, locate: LOCATE, buffer: BUFFER, distance: DISTANCE };
 
 /** This function gives the suite with the id, or a `RangeError`. */
 export function suiteOf(id: string): Suite {
-  if (id === "simplify" || id === "locate" || id === "buffer") return SUITES[id];
+  if (Object.hasOwn(SUITES, id)) return SUITES[id as SuiteId];
   throw new RangeError(`There is no suite ${id}. The suites: ${Object.keys(SUITES).join(", ")}`);
 }

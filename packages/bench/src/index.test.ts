@@ -11,6 +11,7 @@ import {
   budgetRead,
   budgetRounds,
   caseOf,
+  DISTANCE,
   type HashLine,
   LOCATE,
   mapOf,
@@ -205,7 +206,7 @@ describe("the report", () => {
   });
 });
 
-/** A suite with no budget: the three suites of the bench have one. */
+/** A suite with no budget: it has the cases of `locate`. */
 const { budget: _budget, ...WITHOUT_BUDGET } = LOCATE;
 const NO_BUDGET: Suite = WITHOUT_BUDGET;
 
@@ -214,6 +215,8 @@ describe("the suites", () => {
     expect(suiteOf("simplify")).toBe(SIMPLIFY);
     expect(suiteOf("locate")).toBe(LOCATE);
     expect(suiteOf("buffer")).toBe(BUFFER);
+    expect(suiteOf("distance")).toBe(DISTANCE);
+    expect(() => suiteOf("toString")).toThrow(RangeError);
     expect(() => suiteOf("no-suite")).toThrow(RangeError);
   });
 
@@ -254,6 +257,23 @@ describe("the suites", () => {
     const slow = report(fakePairs(BUFFER.cases, 7, timeOf(1200)), [], BUFFER);
     expect(slow.budget.outcome).toBe("beyond");
     expect(speedFaults(slow, BUFFER.cases, BUFFER)).toEqual([expect.stringContaining('The budget of coast-1e3-t0.3 is "beyond".')]);
+  });
+
+  it("reads the growth of R22 with no gate: a square growth is beyond, and a growth of n log n is within", () => {
+    expect(DISTANCE.enforced).toBe(false);
+    expect(DISTANCE.budget).toBeUndefined();
+    expect(DISTANCE.base).toEqual({ module: "geo-buffer-base", version: "0.4.4" });
+    expect(DISTANCE.cases).toContain(DISTANCE.profileCase);
+    expect(DISTANCE.cases.map((id) => DISTANCE.growth.sizeOf(id))).toEqual([100, 1_000, 10_000, undefined, undefined]);
+    const sizeOf = (id: string): number => DISTANCE.growth.sizeOf(id) ?? 1_000;
+    const run = (cost: (n: number) => number) => report(fakePairs(DISTANCE.cases, 7, (_, id, round) => cost(sizeOf(id)) * (1 + ((round * 7) % 5) / 1000)), [], DISTANCE);
+    const good = run((n) => n * Math.log(n));
+    expect(good.growth.outcome).toBe("within");
+    expect(speedFaults(good, DISTANCE.cases, DISTANCE)).toEqual([]);
+    const square = run((n) => n * n);
+    expect(square.growth.outcome).toBe("beyond");
+    expect(speedFaults(square, DISTANCE.cases, DISTANCE)).toEqual([expect.stringContaining('The growth is "beyond".')]);
+    expect(markdown(good, DISTANCE)).toContain("## The bench of distanceBetweenGeometriesKm (R22)");
   });
 
   it("keeps the limits of the gate of R14", () => {

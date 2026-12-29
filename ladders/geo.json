@@ -1,0 +1,84 @@
+{
+  "format": "rigor-ladder/1",
+  "subject": "geo",
+  "dimensions": [
+    {
+      "name": "vertices",
+      "describe": "One vertex of each of the two polygons of a distance"
+    }
+  ],
+  "rungs": [
+    {
+      "name": "vertices-100",
+      "at": {
+        "vertices": 100
+      },
+      "budgets": [
+        {
+          "kind": "worst",
+          "measure": "calls of Math for each vertex, two coasts side by side",
+          "unit": "calls",
+          "limit": 240,
+          "minDrills": 6
+        },
+        {
+          "kind": "worst",
+          "measure": "calls of Math for each vertex, a disk in a round hole",
+          "unit": "calls",
+          "limit": 1400,
+          "minDrills": 6
+        }
+      ],
+      "test": "packages/bench/src/distance-ladder.test.ts",
+      "locked": true
+    },
+    {
+      "name": "vertices-1000",
+      "at": {
+        "vertices": 1000
+      },
+      "budgets": [
+        {
+          "kind": "worst",
+          "measure": "calls of Math for each vertex, two coasts side by side",
+          "unit": "calls",
+          "limit": 160,
+          "minDrills": 6
+        },
+        {
+          "kind": "worst",
+          "measure": "calls of Math for each vertex, a disk in a round hole",
+          "unit": "calls",
+          "limit": 800,
+          "minDrills": 6
+        }
+      ],
+      "test": "packages/bench/src/distance-ladder.test.ts",
+      "locked": true
+    },
+    {
+      "name": "vertices-10000",
+      "at": {
+        "vertices": 10000
+      },
+      "budgets": [
+        {
+          "kind": "worst",
+          "measure": "calls of Math for each vertex, two coasts side by side",
+          "unit": "calls",
+          "limit": 70,
+          "minDrills": 6
+        },
+        {
+          "kind": "worst",
+          "measure": "calls of Math for each vertex, a disk in a round hole",
+          "unit": "calls",
+          "limit": 1400,
+          "minDrills": 6
+        }
+      ],
+      "test": "packages/bench/src/distance-ladder.test.ts",
+      "locked": true
+    }
+  ]
+}

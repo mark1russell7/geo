@@ -1,6 +1,6 @@
 /**
- * One arm of the bench in its own process: `node src/arm.ts --suite <simplify | locate | buffer> --geo <base | head>
- * --case <id>`. It makes the input of the case and times one use of the function of the suite. Then it prints one JSON
+ * One arm of the bench in its own process: `node src/arm.ts --suite <simplify | locate | buffer | distance>
+ * --geo <base | head> --case <id>`. It makes the input of the case and times one use of the function of the suite. Then it prints one JSON
  * line with the time `ms` and the hash of the result. The time does not include the input, the digest or the hash.
  *
  * - The suite `simplify` times one use of `simplifyRegions` on the map of the case.
@@ -9,8 +9,10 @@
  * - The suite `buffer` times one use of `bufferKm` on the geometry of the case. The hash is of a digest: the class of
  *   each seeded sample out of the band of the tolerance. Thus each correct buffer gives the same hash. A buffer with a
  *   sample on the wrong side stops the arm with an error.
+ * - The suite `distance` times one use of `distanceBetweenGeometriesKm` on the two polygons of the case. The hash is of
+ *   the distance, so the two arms must give the same double.
  * - The arm `base` is the version of `@mark1russell7/geo` from npm that the suite names: 0.3.1 for `simplify` and
- *   `locate`, and 0.4.4 for `buffer`.
+ *   `locate`, and 0.4.4 for `buffer` and `distance`.
  * - The arm `head` is the source of `packages/geo` in this commit.
  *
  * With the variable `BENCH_HASHES`, the arm also adds a line `{ arm, case, hash }` to that file. The bench compares the
@@ -24,14 +26,15 @@ import { canonicalHash } from "@mark1russell7/rigor-generators";
 import type { MultiPolygon, Polygon } from "@mark1russell7/geo";
 import { bufferCaseOf, bufferGeometryOf, classesOf, expectedClasses, samplesOf } from "./buffers.ts";
 import { caseOf, mapOf, TOLERANCE_KM } from "./map.ts";
+import { pairCaseOf, pairOf } from "./pairs.ts";
 import { locateCaseOf, placesOf, polygonOf } from "./shapes.ts";
 import { suiteOf } from "./suites.ts";
 
 type Geo = typeof import("@mark1russell7/geo");
-/** The part of the API of geo that the arms use. geo 0.3.1 has no `pointLocator` and no `bufferKm`. */
-type Used = Pick<Geo, "simplifyRegions" | "locatePoint"> & Partial<Pick<Geo, "pointLocator" | "bufferKm">>;
+/** The part of the API of geo that the arms use. geo 0.3.1 has only the first two functions. */
+type Used = Pick<Geo, "simplifyRegions" | "locatePoint"> & Partial<Pick<Geo, "pointLocator" | "bufferKm" | "distanceBetweenGeometriesKm">>;
 
-const USAGE = "Usage: node src/arm.ts --suite <simplify | locate | buffer> --geo <base | head> --case <id>";
+const USAGE = "Usage: node src/arm.ts --suite <simplify | locate | buffer | distance> --geo <base | head> --case <id>";
 const args = process.argv.slice(2);
 const option = (key: string): string | undefined => {
   const index = args.indexOf(key);
@@ -74,6 +77,12 @@ function workOf(): Work {
         return classes;
       },
     };
+  }
+  if (suite.id === "distance") {
+    const [a, b] = pairOf(pairCaseOf(id as string));
+    const { distanceBetweenGeometriesKm } = geo;
+    if (distanceBetweenGeometriesKm === undefined) throw new Error(`geo ${suite.base.version} has no distanceBetweenGeometriesKm`);
+    return { run: () => distanceBetweenGeometriesKm(a, b) };
   }
   const spec = locateCaseOf(id as string);
   const polygon = polygonOf(spec);
