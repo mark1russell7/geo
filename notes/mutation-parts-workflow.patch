@@ -1,6 +1,6 @@
 The workflow part of the 6 parts of the mutation lane, and the comments of the speed gate of the suite `distance`.
 
-- `mutation.yml` states the 8 jobs and the sum of their minutes. The four parts of the first full run took 371 minutes together, and the cost map gives at most 460 minutes on the slowest runner.
+- `mutation.yml` states the 8 jobs and the sum of their minutes. The four parts of the first full run took 371 minutes together, and the cost map gives at most 480 minutes on the slowest runner.
 - A change of `mutation-costs.json` starts the dry run.
 - The comments of `bench-distance.yml` tell that the suite has a speed gate. The job does not change.
 
@@ -39,7 +39,7 @@ index 6afa6c9..e26ee5b 100644
 -  STATED_REASON: one runner for each of the 4 parts of geo
 +  # The plan, one runner for each of the 6 parts, and the gate.
 +  STATED_JOBS: 8
-+  STATED_JOB_MINUTES: 460
++  STATED_JOB_MINUTES: 480
 +  STATED_REASON: one runner for each of the 6 parts of geo
  
  jobs:

@@ -275,6 +275,7 @@ describe("the suites", () => {
     expect(square.growth.outcome).toBe("beyond");
     expect(speedFaults(square, DISTANCE.cases, DISTANCE)).toEqual([expect.stringContaining('The growth is "beyond".')]);
     expect(markdown(good, DISTANCE)).toContain("## The bench of distanceBetweenGeometriesKm (R22)");
+    expect(markdown(good, DISTANCE)).toContain("The speed gate holds the growth.");
   });
 
   it("reads the times of a CI run of R22: the index is within, and the form of geo 0.4.4 is beyond", () => {
