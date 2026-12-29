@@ -1,6 +1,6 @@
 # The bench of the distance between two areas (R22 of docs/ROADMAP.md): distanceBetweenGeometriesKm of packages/geo against geo 0.4.4.
-# The job is in bench-suite.yml, with the suite distance. It reads the growth of packages/bench/src/suites.ts, and has no speed gate at this time.
-# The job fails when the distance of the head is not the same double as the distance of geo 0.4.4 on a case, or has no read.
+# The job is in bench-suite.yml, with the suite distance. Its speed gate holds the growth of packages/bench/src/suites.ts.
+# The job fails when the distance of the head is not the same double as the distance of geo 0.4.4 on a case, or has no read. It also fails on a fault of the speed gate.
 # Start it on a branch with: gh workflow run bench-distance.yml -R mark1russell7/geo --ref <branch>
 # The input copies starts more benches of the same commit on other runners, for the limit of a gate:
 # gh workflow run bench-distance.yml -R mark1russell7/geo --ref <branch> -f copies='[1,2,3,4,5]'

@@ -259,8 +259,9 @@ describe("the suites", () => {
     expect(speedFaults(slow, BUFFER.cases, BUFFER)).toEqual([expect.stringContaining('The budget of coast-1e3-t0.3 is "beyond".')]);
   });
 
-  it("reads the growth of R22 with no gate: a square growth is beyond, and a growth of n log n is within", () => {
-    expect(DISTANCE.enforced).toBe(false);
+  it("holds the growth of R22: a square growth is beyond, and a growth of n log n is within", () => {
+    expect(DISTANCE.enforced).toBe(true);
+    expect(DISTANCE.growth.maxGrowth).toBe(15.8);
     expect(DISTANCE.budget).toBeUndefined();
     expect(DISTANCE.base).toEqual({ module: "geo-buffer-base", version: "0.4.4" });
     expect(DISTANCE.cases).toContain(DISTANCE.profileCase);
@@ -274,6 +275,16 @@ describe("the suites", () => {
     expect(square.growth.outcome).toBe("beyond");
     expect(speedFaults(square, DISTANCE.cases, DISTANCE)).toEqual([expect.stringContaining('The growth is "beyond".')]);
     expect(markdown(good, DISTANCE)).toContain("## The bench of distanceBetweenGeometriesKm (R22)");
+    expect(markdown(good, DISTANCE)).toContain("The speed gate holds the growth.");
+  });
+
+  it("reads the times of a CI run of R22: the index is within, and the form of geo 0.4.4 is beyond", () => {
+    // The medians in milliseconds of the CI run 52508036076.
+    const index: Record<string, number> = { "apart-1e2": 3, "apart-1e3": 7.3, "apart-1e4": 30.1, "nested-1e3": 17.2, "nested-1e4": 72.5 };
+    const plain: Record<string, number> = { "apart-1e2": 8.4, "apart-1e3": 173.1, "apart-1e4": 15_774.1, "nested-1e3": 104.6, "nested-1e4": 8609 };
+    const read = (times: Record<string, number>) => speedFaults(report(fakePairs(DISTANCE.cases, 7, (_, id, round) => (times[id] as number) * (1 + ((round * 7) % 5) / 100)), [], DISTANCE), DISTANCE.cases, DISTANCE);
+    expect(read(index)).toEqual([]);
+    expect(read(plain)).toEqual([expect.stringContaining('The growth is "beyond".')]);
   });
 
   it("keeps the limits of the gate of R14", () => {

@@ -1,4 +1,4 @@
-# The mutation tests of geo (reusable-mutation.yml, CI.md). The lane file mutation.json cuts the package into 4 parts,
+# The mutation tests of geo (reusable-mutation.yml, CI.md). The lane file mutation.json cuts the package into 6 parts,
 # and each part has its own runner. The lane has no gate yet: the first full run gives the baseline. A run with no score fails.
 # A pull request that changes the lane or the test config starts a dry run: the tests of each part under Stryker, with
 # no mutant. Each other pull request starts the plan only. A person starts a full run on a branch with:
@@ -29,10 +29,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # The plan, one runner for each of the 4 parts, and the gate.
-  STATED_JOBS: 6
-  STATED_JOB_MINUTES: 240
-  STATED_REASON: one runner for each of the 4 parts of geo
+  # The plan, one runner for each of the 6 parts, and the gate.
+  STATED_JOBS: 8
+  STATED_JOB_MINUTES: 480
+  STATED_REASON: one runner for each of the 6 parts of geo
 
 jobs:
   changes:
@@ -49,6 +49,7 @@ jobs:
         with:
           paths: |
             mutation.json
+            mutation-costs.json
             mutation-disables.json
             .github/workflows/mutation.yml
             packages/geo/vitest.mutation.config.ts

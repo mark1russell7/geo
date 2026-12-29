@@ -254,7 +254,7 @@ const fixed = (value: number, digits: number): string => (Number.isFinite(value)
 /** This function gives the report as Markdown for the summary of the run. */
 export function markdown(result: Report, suite: Suite): string {
   const claim = suite.budget;
-  const mode = suite.enforced ? "The speed gate holds the budget and the growth." : "The report only reads the speed claims. They do not fail the run.";
+  const mode = suite.enforced ? `The speed gate holds ${claim === undefined ? "the growth" : "the budget and the growth"}.` : "The report only reads the speed claims. They do not fail the run.";
   const lines = [
     `## ${suite.title}`,
     "",

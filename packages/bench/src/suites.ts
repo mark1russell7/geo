@@ -8,8 +8,8 @@
  *   `pointLocator`, and the base uses `locatePoint`. Its speed gate holds a budget and a growth.
  * - The suite `buffer` (roadmap item R16) times `bufferKm` on the cases of `buffers.ts`. Its speed gate holds a budget and
  *   a growth.
- * - The suite `distance` (roadmap item R22) times `distanceBetweenGeometriesKm` on the pairs of polygons of `pairs.ts`. It
- *   reads the growth and has no gate at this time. The ladder `ladders/geo.json` holds the growth of the work.
+ * - The suite `distance` (roadmap item R22) times `distanceBetweenGeometriesKm` on the pairs of polygons of `pairs.ts`. Its
+ *   speed gate holds a growth. The ladder `ladders/geo.json` holds the growth of the work.
  *
  * In each suite, a case with a different result in `head` and `base`, or with no result, fails the run.
  *
@@ -154,8 +154,11 @@ export const BUFFER: Suite = {
  *
  * - The growth: 15.8 is 10 to the power 1.2. This limit is a claim on the power and not on a time. A cost that grows as
  *   n log n gives less. A cost that grows as n x n gives approximately 100.
- * - The suite has no budget and is not enforced. A limit of a time needs 5 CI runs or more. The test of the ladder holds
- *   the growth of the count of the work, which has no noise.
+ * - The reads of the first 4 CI runs, on 3 models of CPU: the worst high end of a step of `head` is 4.76. The steps of
+ *   `base` are the arm that is slower on purpose: 20 for the first step and 90 for the second. The runs are 52508036076,
+ *   52515367065, 52543292356 and 52548715396.
+ * - The suite has no budget at this time. A limit of a time needs 5 CI runs or more. The test of the ladder holds the
+ *   growth of the count of the work, which has no noise.
  */
 export const DISTANCE: Suite = {
   id: "distance",
@@ -170,7 +173,7 @@ export const DISTANCE: Suite = {
     maxGrowth: 15.8,
     describe: "the vertices of each of two coasts side by side",
   },
-  enforced: false,
+  enforced: true,
   profileCase: "apart-1e4",
 };
 
