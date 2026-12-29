@@ -52,7 +52,7 @@ jobs:
       match: ${{ steps.changes.outputs.match }}
     steps:
       - id: changes
-        uses: mark1russell7/template/.github/actions/changes@9347daa39c940331f40e39677ef6e4fb2546db35 # main
+        uses: mark1russell7/template/.github/actions/changes@cbd0104d93686bd284534eb6cbedd17cfbbba329 # main
         with:
           paths: |
             packages/geo/src/distance.ts
@@ -90,7 +90,7 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@9347daa39c940331f40e39677ef6e4fb2546db35 # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@cbd0104d93686bd284534eb6cbedd17cfbbba329 # main
         with:
           needs: ${{ toJSON(needs) }}
           gate: speed
