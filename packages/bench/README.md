@@ -5,7 +5,7 @@ This private package is the bench of `@mark1russell7/geo`. It compares the sourc
 - The suite `simplify` times `simplifyRegions` (roadmap item R14). Its speed gate holds a budget and a growth.
 - The suite `locate` times `pointLocator` for many places against one large polygon (roadmap item R10). Its speed gate holds a budget and a growth.
 - The suite `buffer` times `bufferKm` (roadmap item R16). Its speed gate holds a budget and a growth.
-- The suite `distance` times `distanceBetweenGeometriesKm` (roadmap item R22). It reads a growth, and it has no speed gate at this time.
+- The suite `distance` times `distanceBetweenGeometriesKm` (roadmap item R22). Its speed gate holds a growth.
 
 The base of `simplify` and `locate` is geo 0.3.1. The base of `buffer` is geo 0.4.4, the last version before the faster buffer. The base of `distance` is geo 0.4.4 too, because that version examines each pair of a position and an edge. The file `src/suites.ts` gives the base, the cases and the claims of each suite.
 
@@ -88,7 +88,7 @@ The file `ladders/geo.json` of the repository is the ladder of geo, in the forma
 
 ## The run
 
-The workflows `bench-simplify.yml`, `bench-locate.yml` and `bench-buffer.yml` start the bench in CI. They use the job of `bench-suite.yml`. The patch `notes/bench-distance-workflow.patch` adds the workflow `bench-distance.yml`. Do not start a full run on a shared computer.
+The workflows `bench-simplify.yml`, `bench-locate.yml`, `bench-buffer.yml` and `bench-distance.yml` start the bench in CI. They use the job of `bench-suite.yml`. Do not start a full run on a shared computer.
 
 ```sh
 gh workflow run bench-locate.yml -R mark1russell7/geo --ref <branch>
@@ -115,7 +115,7 @@ The bench uses `freshRun` of `@mark1russell7/rigor-bench`. Each arm of each pair
 - The budget verdict of `buffer` holds the median of the source on `coast-1e3-t0.3` to 1080 ms. geo 0.4.4 takes 1034 ms on a fast runner. It takes approximately 1500 ms on a slow one.
 - The growth verdict of `buffer` holds the growth of the time on one coast for each 10 times less tolerance to 10. A cost in proportion to the count of the cells gives 10.
 - Each limit of the gate of `buffer` is the worst value of 13 CI runs plus their spread. The runs are on 4 CPU models, from 2026-12-13 to 2026-12-21. The limit is for the slowest model, so it is wide for the fast ones. The ratio of the source to the base is from 0.35 to 0.62 on each model.
-- The growth verdict of `distance` holds the growth of the time for each 10 times more vertices of two coasts to 15.8. This is the power 1.2. The verdict is a read only at this time.
+- The growth verdict of `distance` holds the growth of the time for each 10 times more vertices of two coasts to 15.8. This is the power 1.2. The suite has no budget at this time.
 - The hashes show that the source gives the same result as the base on each case. A different hash or a missing hash fails the job.
 - One gate line shows the speed read on the check of the run. It is an error in an enforced suite, and a warning in a suite that only reads its claims.
 
