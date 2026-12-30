@@ -47,7 +47,7 @@ jobs:
       match: ${{ steps.changes.outputs.match }}
     steps:
       - id: changes
-        uses: mark1russell7/template/.github/actions/changes@2d13d41f28b7fbdbff169ec01644ba94c283360c # main
+        uses: mark1russell7/template/.github/actions/changes@844115e42200b2806af31dcc433e0aa119b4d3bc # main
         with:
           paths: |
             packages/geo/src/simplify.ts
@@ -80,7 +80,7 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@2d13d41f28b7fbdbff169ec01644ba94c283360c # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@844115e42200b2806af31dcc433e0aa119b4d3bc # main
         with:
           needs: ${{ toJSON(needs) }}
           gate: speed
