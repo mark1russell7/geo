@@ -321,8 +321,8 @@ importers:
   packages/site:
     dependencies:
       '@fontsource/barlow':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.2
       '@mark1russell7/geo':
         specifier: workspace:*
         version: link:../geo
@@ -801,8 +801,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/barlow@5.3.1':
-    resolution: {integrity: sha512-DCT5hgbBgsoRyDKOyUfEppybRNfS8VNpyUSt6VhHmkqR1ZcFu4Iq+XJmXY+tnBnnRSDuACs0makE/TT04WMoaA==}
+  '@fontsource/barlow@6.0.2':
+    resolution: {integrity: sha512-nHV8hCo9bT3QlJ6Ds6bC1jmGmfBpj12T3zqDV/4wY/ZERx/KsIjndzZtlBUSqEUuLHGyu7GkvqHOH1ypLS08tQ==}
 
   '@inquirer/ansi@2.1.2':
     resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
@@ -3144,7 +3144,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/barlow@5.3.1': {}
+  '@fontsource/barlow@6.0.2': {}
 
   '@inquirer/ansi@2.1.2': {}
 
